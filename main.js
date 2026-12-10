@@ -1643,6 +1643,10 @@ function init() {
       if (link) link.textContent = t.storyLink;
     }
 
+    if (typeof window.__applyExtendedTranslations === "function") {
+      window.__applyExtendedTranslations(lang, t);
+    }
+
     // Update Radio Buttons
     langInputs.forEach(input => {
       if (input.value === lang) {
@@ -1768,8 +1772,1821 @@ function init() {
     }
   }
 
+  if (typeof window.__initAllMenuAndBottomBar === "function") {
+    window.__initAllMenuAndBottomBar({
+      getLang: () => currentLang,
+      setLang: (nextLang) => setLanguage(nextLang),
+      toggleTheme: () => {
+        const nextDark = !document.documentElement.classList.contains("dark-mode");
+        const mode = nextDark ? "dark" : "light";
+        localStorage.setItem("theme", mode);
+        applyTheme(mode);
+        if (typeof window.__syncAllMenuTheme === "function") window.__syncAllMenuTheme();
+      }
+    });
+  }
+
   // Attach map toggle listeners on any pre-rendered SSR market cards before JS re-render
   setLanguage(currentLang);
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+
+
+/* ==========================================================================
+   Extended Multilingual Engine, Mobile Bottom Floating Bar & All-Menu Drawer
+   ========================================================================== */
+(function () {
+  const UI_I18N = {
+    ko: {
+      logo: "🏮 서울 전통시장 블로그",
+      allMenuBtn: "☰ 전체메뉴",
+      allMenuTitle: "전체 메뉴",
+      allMenuNavLabel: "페이지 이동",
+      allMenuLangLabel: "언어 선택 (Language)",
+      themeToDark: "🌙 다크 모드로 전환",
+      themeToLight: "☀️ 라이트 모드로 전환",
+      footerBrand: "🏮 서울 전통시장 탐방 블로그",
+      footerDesc: "서울 곳곳에 숨겨진 17대 전통시장과 골목 노포의 정겨운 맛, 사람 냄새 나는 이야기를 기록하는 로컬 여행 블로그입니다. 교통편과 방문 팁은 현장 안내를 바탕으로 정리했습니다.",
+      footerHome: "홈",
+      familyTitle: "추천 패밀리 사이트",
+      familyNames: {
+        "yaongtrans.pages.dev": "고양이 소리 번역실",
+        "product-bakone.pages.dev": "해외배경 사진찍기",
+        "lottograe.pages.dev": "무료 로또 자동 생성기",
+        "billiards-efv.pages.dev": "당구연습, AI와 맞대결",
+        "personalcolor-ao0.pages.dev": "AI진단 퍼스널컬러"
+      },
+      searchPlaceholder: "시장 이름, 먹거리(빈대떡·닭강정·육회), 지하철역 검색...",
+      dirKicker: "SEOUL 17 MARKETS DIRECTORY",
+      dirTitle: "서울 17대 대표 전통시장 한눈에 보기",
+      dirSub: "자치구별 필터와 키워드 검색으로 원하는 시장의 먹거리, 지하철 출구, 상세 가이드를 찾아보세요.",
+      storiesVisitTitle: "이야기 속 시장, 직접 방문해 보기",
+      storiesVisitSub: "탐방기를 읽은 뒤 교통편, 대표 먹거리 가격, 추천 동선이 담긴 상세 가이드를 확인하세요.",
+      bcHome: "홈",
+      bcGuide: "전통시장 가이드",
+      bcStory: "시장 이야기",
+      infoTableTitle: "한눈에 보는 방문 핵심 정보",
+      faqTitle: "자주 묻는 질문 (FAQ)",
+      relatedTitle: "함께 둘러보기 좋은 서울 전통시장"
+    },
+    en: {
+      logo: "🏮 Seoul Market Blog",
+      allMenuBtn: "☰ All Menu",
+      allMenuTitle: "All Menu",
+      allMenuNavLabel: "Navigation",
+      allMenuLangLabel: "Language (KO · EN · JP · CN)",
+      themeToDark: "🌙 Switch to Dark Mode",
+      themeToLight: "☀️ Switch to Light Mode",
+      footerBrand: "🏮 Seoul Traditional Market Blog",
+      footerDesc: "A local travel blog recording the warmth, authentic street foods, and human stories across Seoul's 17 major traditional markets. Subway routes and visitor tips are verified against on-site guides.",
+      footerHome: "Home",
+      familyTitle: "Recommended Family Sites",
+      familyNames: {
+        "yaongtrans.pages.dev": "Cat Sound Translator",
+        "product-bakone.pages.dev": "Global Travel Photo Studio",
+        "lottograe.pages.dev": "Free Lotto Number Generator",
+        "billiards-efv.pages.dev": "Billiards Practice vs AI",
+        "personalcolor-ao0.pages.dev": "AI Personal Color Analysis"
+      },
+      searchPlaceholder: "Search market name, food (bindaetteok, yukhoe), or subway...",
+      dirKicker: "SEOUL 17 MARKETS DIRECTORY",
+      dirTitle: "Seoul's 17 Traditional Markets at a Glance",
+      dirSub: "Filter by district or search keywords to explore street food, subway exits, and in-depth market guides.",
+      storiesVisitTitle: "Visit the Markets in These Stories",
+      storiesVisitSub: "Check detailed field guides with subway directions, food prices, and walking routes after reading each story.",
+      bcHome: "Home",
+      bcGuide: "Market Guides",
+      bcStory: "Market Stories",
+      infoTableTitle: "Essential Visitor Information",
+      faqTitle: "Frequently Asked Questions (FAQ)",
+      relatedTitle: "More Seoul Traditional Markets to Explore"
+    },
+    ja: {
+      logo: "🏮 ソウル伝統市場ブログ",
+      allMenuBtn: "☰ 全体メニュー",
+      allMenuTitle: "全体メニュー",
+      allMenuNavLabel: "ページ移動",
+      allMenuLangLabel: "言語選択 (KO · EN · JP · CN)",
+      themeToDark: "🌙 ダークモードに切替",
+      themeToLight: "☀️ ライトモードに切替",
+      footerBrand: "🏮 ソウル伝統市場探訪ブログ",
+      footerDesc: "ソウル各地の17大伝統市場と路地裏の老舗グルメ、人々の温かい物語を記録するローカル旅行ブログです。交通アクセスと訪問のコツを分かりやすくまとめています。",
+      footerHome: "ホーム",
+      familyTitle: "おすすめファミリーサイト",
+      familyNames: {
+        "yaongtrans.pages.dev": "猫語翻訳ラボ",
+        "product-bakone.pages.dev": "海外背景フォトスタジオ",
+        "lottograe.pages.dev": "無料ロト番号ジェネレーター",
+        "billiards-efv.pages.dev": "ビリヤード練習・AI対戦",
+        "personalcolor-ao0.pages.dev": "AIパーソナルカラー診断"
+      },
+      searchPlaceholder: "市場名、グルメ（ピンデトッ・ユッケ）、地下鉄駅で検索...",
+      dirKicker: "SEOUL 17 MARKETS DIRECTORY",
+      dirTitle: "ソウル17大伝統市場 一覧ガイド",
+      dirSub: "区ごとのフィルターやキーワード検索で、各市場のグルメ・地下鉄出口・詳細ガイドを探せます。",
+      storiesVisitTitle: "物語の市場を実際に訪ねてみる",
+      storiesVisitSub: "ストーリーを読んだ後は、アクセス・名物価格・おすすめルートが載った詳細ガイドをご覧ください。",
+      bcHome: "ホーム",
+      bcGuide: "伝統市場ガイド",
+      bcStory: "市場ストーリー",
+      infoTableTitle: "ひと目でわかる訪問基本情報",
+      faqTitle: "よくある質問 (FAQ)",
+      relatedTitle: "あわせて訪れたいソウル伝統市場"
+    },
+    zh: {
+      logo: "🏮 首尔传统市场博客",
+      allMenuBtn: "☰ 全部菜单",
+      allMenuTitle: "全部菜单",
+      allMenuNavLabel: "页面导航",
+      allMenuLangLabel: "选择语言 (KO · EN · JP · CN)",
+      themeToDark: "🌙 切换深色模式",
+      themeToLight: "☀️ 切换浅色模式",
+      footerBrand: "🏮 首尔传统市场探访博客",
+      footerDesc: "记录首尔17大代表性传统市场与巷弄老店美味、地道市井故事的本地旅行博客。交通路线与游览贴士均根据实地信息整理。",
+      footerHome: "首页",
+      familyTitle: "推荐关联站点",
+      familyNames: {
+        "yaongtrans.pages.dev": "猫咪声音翻译室",
+        "product-bakone.pages.dev": "海外风景拍照馆",
+        "lottograe.pages.dev": "免费乐透号码生成器",
+        "billiards-efv.pages.dev": "台球练习·AI对战",
+        "personalcolor-ao0.pages.dev": "AI个人色彩测试"
+      },
+      searchPlaceholder: "搜索市场名称、美食（绿豆煎饼·生拌牛肉）或地铁站...",
+      dirKicker: "SEOUL 17 MARKETS DIRECTORY",
+      dirTitle: "首尔17大传统市场一览",
+      dirSub: "按行政区筛选或输入关键词，轻松查找各市场的招牌美食、地铁出口及深度攻略。",
+      storiesVisitTitle: "亲自探访故事中的传统市场",
+      storiesVisitSub: "阅读现场故事后，可点击下方详细指南查看交通路线、美食参考价与推荐步行路线。",
+      bcHome: "首页",
+      bcGuide: "传统市场指南",
+      bcStory: "市场故事",
+      infoTableTitle: "实用游览核心信息",
+      faqTitle: "常见问题 (FAQ)",
+      relatedTitle: "推荐顺道游览的首尔传统市场"
+    }
+  };
+
+  const RELATED_CARD_I18N = {
+    "gwangjang.html": {
+      en: ["Gwangjang Market Guide →", "Mung bean pancakes, yukhoe alley & 2F vintage market"],
+      ja: ["広蔵市場ガイド →", "緑豆ピンデトッ・ユッケ通りと2階ヴィンテージ市場"],
+      zh: ["广藏市场指南 →", "绿豆煎饼、生拌牛肉巷与二楼复古衣市"]
+    },
+    "namdaemun.html": {
+      en: ["Namdaemun Market Guide →", "Braised hairtail alley, Sungnyemun & 10,000 wholesale shops"],
+      ja: ["南大門市場ガイド →", "太刀魚横丁と崇礼門そばの巨大総合市場"],
+      zh: ["南大门市场指南 →", "炖带鱼胡同与崇礼门旁的万象批发市场"]
+    },
+    "mangwon.html": {
+      en: ["Mangwon Market Guide →", "Fried chicken, croquettes, Mangnidan-gil & Han River picnic"],
+      ja: ["望遠市場ガイド →", "タッカンジョン・コロッケと望理団通り・漢江ピクニック"],
+      zh: ["望远市场指南 →", "甜辣炸鸡块、可乐饼与望理团路·汉江野餐"]
+    },
+    "tongin.html": {
+      en: ["Tongin Market Guide →", "Brass coin lunchbox exchange hours & Seochon Hanok walk"],
+      ja: ["通仁市場ガイド →", "葉銭弁当の交換時間と西村韓屋散策コース"],
+      zh: ["通仁市场指南 →", "铜钱盒饭兑换时间与西村韩屋步行路线"]
+    },
+    "gyeongdong.html": {
+      en: ["Gyeongdong Market Guide →", "Seoul Yangnyeongsi herbal alley & Starbucks Gyeongdong 1960"],
+      ja: ["京東市場ガイド →", "ソウル薬令市・青年モールとスターバックス京東1960"],
+      zh: ["京东市场指南 →", "首尔药令市、青年美食区与星巴克京东1960店"]
+    },
+    "garak.html": {
+      en: ["Garak Market Guide →", "Garak Mall seafood sashimi takeout & 3F dining hall tips"],
+      ja: ["可楽市場ガイド →", "可楽モールの刺身テイクアウトと3階食堂街のコツ"],
+      zh: ["可乐市场指南 →", "可乐商城海鲜刺身打包与3楼餐厅区攻略"]
+    },
+    "dongdaemun.html": {
+      en: ["Dongdaemun Complex Market →", "Fabrics, 5F craft accessories & Dakhanmari chicken alley"],
+      ja: ["東大門総合市場ガイド →", "生地・5階アクセサリー資材とタッカンマリ横丁"],
+      zh: ["东大门综合市场指南 →", "面料辅料、5楼饰品配件与一只鸡美食巷"]
+    },
+    "noryangjin.html": {
+      en: ["Noryangjin Fish Market →", "Live sashimi price tips, 2F restaurants & dawn auction"],
+      ja: ["鷺梁津水産市場ガイド →", "活魚刺身の相場確認・2階食堂と早朝競り"],
+      zh: ["鹭梁津水产市场指南 →", "活鱼刺身询价贴士、二楼加工餐厅与凌晨拍卖"]
+    },
+    "dongmyo.html": {
+      en: ["Dongmyo Flea Market Guide →", "Vintage clothes treasure hunt, meat fritters & old alleys"],
+      ja: ["東廟蚤の市ガイド →", "ヴィンテージ古着掘り出し物と路地裏グルメ"],
+      zh: ["东庙跳蚤市场指南 →", "复古衣物淘宝时段与地道炸肉小吃巷"]
+    },
+    "majang.html": {
+      en: ["Majang Meat Market Guide →", "Direct Hanwoo beef purchase & charcoal grill dining tips"],
+      ja: ["馬場畜産物市場ガイド →", "韓牛精肉直売と炭火焼肉ダイニングのコツ"],
+      zh: ["马场洞畜产品市场指南 →", "韩牛直购挑选与碳烤餐厅加工费用贴士"]
+    },
+    "pungmul.html": {
+      en: ["Seoul Folk Flea Market →", "Retro Youth Street, LP records, antique cameras & crafts"],
+      ja: ["ソウル風物市場ガイド →", "青春1番街レトロ体験と骨董品・レコード散策"],
+      zh: ["首尔风物市场指南 →", "青春1番街复古街景与黑胶唱片古玩淘宝"]
+    },
+    "yeongdong.html": {
+      en: ["Yeongdong Market Guide →", "Gangnam Nonhyeon-dong evening jokbal & jeon food alley"],
+      ja: ["永東伝統市場ガイド →", "江南・論峴洞の会社帰り豚足＆チヂミ通り"],
+      zh: ["永东传统市场指南 →", "江南论岘洞下班族最爱的猪蹄煎饼美食巷"]
+    },
+    "jungang.html": {
+      en: ["Seoul Jungang Market →", "Barley rice, Sindang-dong tteokbokki & Hipdang-dong nights"],
+      ja: ["ソウル中央市場ガイド →", "麦ご飯・おでん横丁と新堂洞「ヒップ堂洞」夜散歩"],
+      zh: ["首尔中央市场指南 →", "大麦饭老店、新堂洞炒年糕与潮味夜市街"]
+    },
+    "suyu.html": {
+      en: ["Suyu Market Guide →", "Northern Seoul's giant food market near Bukhansan trails"],
+      ja: ["水踰市場ガイド →", "北漢山ハイキング前後のコスパ抜群グルメツアー"],
+      zh: ["水逾市场指南 →", "北汉山徒步前后超高性价比饺子麻花之旅"]
+    },
+    "yeongdeungpo.html": {
+      en: ["Yeongdeungpo Market →", "60-year sundaeguk alley & Times Square retro contrast"],
+      ja: ["永登浦伝統市場ガイド →", "60年伝統スンデクッ横丁とタイムズスクエア散策"],
+      zh: ["永登浦传统市场指南 →", "60年历史血肠汤胡同与时代广场旁老字号"]
+    },
+    "jayang.html": {
+      en: ["Jayang Market Guide →", "Twisted donuts & chicken bites before Ttukseom Han River"],
+      ja: ["紫陽伝統市場ガイド →", "トゥクソム漢江公園ピクニック前の人気おやつ名所"],
+      zh: ["紫阳传统市场指南 →", "去纛岛汉江公园野餐前必买的麻花鸡块"]
+    },
+    "amsa.html": {
+      en: ["Amsa Market Guide →", "Homemade banchan, tteokgalbi & Prehistoric Site walk"],
+      ja: ["岩寺総合市場ガイド →", "手作りおかず・トッカルビと先史遺跡週末散歩"],
+      zh: ["岩寺综合市场指南 →", "手工小菜肉饼与岩寺洞史前遗址周末散步"]
+    },
+    "story-gwangjang.html": {
+      en: ["Gwangjang Merchant Story →", "30 years of stone-ground mung bean pancakes"],
+      ja: ["広蔵市場商人インタビュー →", "30年間石臼を守り続けた緑豆チヂミの名人"],
+      zh: ["广藏市场摊主故事 →", "三十年坚守石磨绿豆煎饼的岁月温情"]
+    },
+    "story-dongmyo.html": {
+      en: ["Dongmyo Afternoon Report →", "Where retro elders meet young vintage fashion hunters"],
+      ja: ["東廟ローカルレポート →", "アナログとヒップが交差する東廟の午後"],
+      zh: ["东庙实地纪行 →", "复古情怀与潮流时尚交汇的东庙午后"]
+    },
+    "story-tongin.html": {
+      en: ["Tongin Lunchbox Story →", "Memories carried in the jingle of Joseon brass coins"],
+      ja: ["通仁市場ストーリー →", "鳴り響く葉銭の音にのせて届く思い出"],
+      zh: ["通仁市场故事 →", "叮当作响的古铜钱声里承载的旧日回忆"]
+    },
+    "story-noryangjin.html": {
+      en: ["Dawn at Noryangjin →", "Inside the 2 AM live fish auction waking up Seoul"],
+      ja: ["鷺梁津の夜明けルポ →", "午前2時の活魚競り場で始まるソウルの朝"],
+      zh: ["鹭梁津的黎明纪实 →", "凌晨两点鱼市拍卖场唤醒首尔的第一缕活力"]
+    }
+  };
+
+  /* Complete Translations for all 21 pages in guides/ (EN / JA / ZH) */
+  const GUIDE_DATA = {
+    "dongmyo.html": {
+      en: {
+        name: "Dongmyo Flea Market",
+        kicker: "Jongno-gu · Seoul's Largest Cross-Generational Vintage Flea Market",
+        h1: "Dongmyo Flea Market Complete Guide:<br>Vintage Treasure Hunts & Alley Eats",
+        subtitle: "Tips on vintage clothing treasure-hunting, 3,000-KRW street toast and meat fritters, weekend hours, and bargaining around Dongmyo Shrine.",
+        meta: "Updated Nov 2026 · Editor · Subway: Line 1 & 6 Dongmyo Station Exit 3 (1 min walk)",
+        figcaption: "Dongmyo Flea Market alleys filled with retro antiques and vintage apparel",
+        sections: [
+          { h2: "1. From Elders' Hangout to Global Vintage Fashion Mecca", p: ["Step out of Dongmyo Station Exit 3 and you will immediately see endless street stalls and secondhand shops lining the quiet stone wall of Donggwanwangmyo Shrine. What began as a gathering spot for antiques and used household goods moved from Cheonggyecheon Hwanghak-dong has transformed into Seoul's one-of-a-kind vintage fashion district.", "The true charm of Dongmyo lies in hunting for one-of-a-kind pieces with your own eye—from analog cassette players, vinyl LPs, and film cameras to 1990s designer jackets."] },
+          { h2: "2. How to Master Vintage 'Treasure Hunting'", p: ["Dongmyo splits into two main shopping styles. First are the giant 'clothes mountains' piled right in the middle of the lane. Pieces often cost just 2,000 to 5,000 KRW, though quality varies—always check collars, cuffs, zippers, and stains.", "Second are the permanent indoor hanger shops tucked along the side alleys. Prices range from 10,000 to 50,000 KRW, but items are pre-sorted, washed, and steamed—ideal for beginners seeking leather jackets, denim, or wool coats."] },
+          { h2: "3. Budget-Friendly Comfort Eats in Dongmyo Alleys", p: ["Walking the lanes builds an appetite quickly. Longtime local eateries near Dongmyo serve crispy pork fritters with spicy bibim noodles, nostalgic griddle toast grilled in margarine, and warm anchovy-broth banquet noodles at unbeatable prices."] }
+        ],
+        table: [
+          ["Location & Subway", "102-8 Sungin-dong, Jongno-gu · Line 1 & 6 Dongmyo Stn Exit 3"],
+          ["Opening Hours", "Street stalls & vintage shops 10:00 – 18:00 (pack up quickly near dusk)"],
+          ["Best Time to Visit", "Weekends (Sat–Sun) 13:00–16:00 for maximum street stalls"],
+          ["Signature Food & Prices", "Pork fritters (4,000 KRW~), Street toast (3,000 KRW~), Janchi-guksu (5,000 KRW~)"],
+          ["What to Bring", "Cash or bank transfer, wet wipes/gloves for clothes piles, large tote bag"]
+        ],
+        courseH2: "Dongmyo Afternoon Walking Itinerary",
+        courseItems: [
+          "<strong>1:30 PM · Dongmyo Stn Exit 3 & Shrine Wall:</strong> Browse antique curios, vinyl LPs, and vintage film cameras along the stone wall.",
+          "<strong>2:30 PM · Main Vintage Alleys & Clothes Piles:</strong> Explore both outdoor bargain piles and curated indoor vintage racks.",
+          "<strong>4:30 PM · Cheonggyecheon & Seoul Folk Flea Market:</strong> Refuel with toast or pork fritters, then walk 5 minutes across Cheonggyecheon to Seoul Folk Flea Market."
+        ],
+        faqs: [
+          ["Is there a difference between weekday and weekend visits?", "Yes! On Saturdays and Sundays (1 PM–4 PM), outdoor street stalls and clothing mountains fill the alleys at full scale. Weekdays are quieter with mainly permanent indoor shops open."],
+          ["Can I pay by card at Dongmyo?", "Indoor vintage shops accept cards, but outdoor stalls and clothes mountains generally require cash or Korean bank transfer. Bring 20,000–30,000 KRW in small bills."]
+        ]
+      },
+      ja: {
+        name: "東廟蚤の市",
+        kicker: "鐘路区 · 世代を超えて楽しめるソウル最大のヴィンテージ蚤の市",
+        h1: "東廟蚤の市 完全攻略ガイド：<br>古着の宝探し＆路地裏グルメ案内",
+        subtitle: "古着山の掘り出しコツ、3,000ウォンの昔ながらのトースト＆肉天ぷら老舗、週末の混雑時間やアクセス情報をまとめました。",
+        meta: "作成：ソウル伝統市場エディター · 地下鉄1・6号線 東廟前駅 3番出口 徒歩1分",
+        figcaption: "レトロな骨董品とヴィンテージ古着が路地いっぱいに並ぶ東廟蚤の市",
+        sections: [
+          { h2: "1. シニアの憩いの場から世界的ヴィンテージの聖地へ", p: ["地下鉄1・6号線の東廟前駅3番出口を出ると、東関王廟の静かな石垣に沿って露店と古着店が果てしなく広がります。かつて清渓川・黄鶴洞の骨董品商が集まった場所が、今では国内外のファッション好きが訪れるソウル随一のヴィンテージ街へと生まれ変わりました。", "カセットプレーヤーやLPレコード、フィルムカメラから90年代の海外ブランドジャケットまで、自分の目利きで掘り出し物を見つける楽しさが魅力です。"] },
+          { h2: "2. 失敗しない古着『宝探し』攻略法", p: ["東廟のショッピングは大きく2つに分かれます。1つ目は路地中央の『古着の山』。1着2,000〜5,000ウォンと格安ですが、襟元・袖口・ファスナー・汚れの有無を必ず確認しましょう。", "2つ目は路地裏の常設ヴィンテージショップ（ハンガー店舗）。1万〜5万ウォン台が中心ですが、洗濯・アイロン済みのレザージャケットやデニムが多く、初心者にもおすすめです。"] },
+          { h2: "3. 買い物帰りに寄りたい東廟のコスパ老舗グルメ", p: ["歩き疲れたら路地裏の大衆食堂へ。サクサクの肉天ぷらとビビン麺のセット、マーガリンで焼く鉄板トースト、深いイリコ出汁のチャンチグクスなど、リーズナブルでお腹いっぱいになる名物ばかりです。"] }
+        ],
+        table: [
+          ["場所・地下鉄", "ソウル特別市鐘路区崇仁洞102-8一帯 · 1・6号線 東廟前駅3番出口"],
+          ["営業時間", "露店・古着店 10:00〜18:00（日暮れ前に順次撤収）"],
+          ["おすすめの曜日", "週末（土日）13:00〜16:00が露店最多（平日は常設店中心）"],
+          ["名物グルメ・相場", "肉天ぷら(4,000ウォン〜)、昔ながらのトースト(3,000ウォン〜)、にゅう麺(5,000ウォン〜)"],
+          ["持ち物のコツ", "現金少額、古着探索用の軍手・ウェットティッシュ、大きめのエコバッグ"]
+        ],
+        courseH2: "東廟蚤の市 午後のお散歩コース",
+        courseItems: [
+          "<strong>13:30 · 東廟前駅3番出口＆石垣通り：</strong> 骨董品やLPレコード、中古カメラの露店を眺めながら雰囲気を満喫します。",
+          "<strong>14:30 · ヴィンテージ路地＆古着の山探索：</strong> メイン通りと脇道の常設店を巡って掘り出し物を探します。",
+          "<strong>16:30 · 清渓川＆ソウル風物市場へ連携：</strong> 路地裏でトーストや肉天ぷらを味わった後、徒歩5分のソウル風物市場まで足を延ばします。"
+        ],
+        faqs: [
+          ["平日と週末で雰囲気は違いますか？", "はい。土日13〜16時頃は路上の古着山や骨董露店が最大規模で並びます。平日は常設の古着ショップ中心でゆったり見られます。"],
+          ["クレジットカードは使えますか？", "常設店舗はカード決済可能ですが、屋外露店は現金または口座振込のみの場合が多いです。小額紙幣で2〜3万ウォン用意すると安心です。"]
+        ]
+      },
+      zh: {
+        name: "东庙跳蚤市场",
+        kicker: "钟路区 · 跨越世代的韩国最大复古跳蚤市场",
+        h1: "东庙跳蚤市场完全攻略：<br>复古淘宝与巷弄平价美食",
+        subtitle: "详细介绍东庙复古服装淘宝技巧、3,000韩元街头吐司与炸肉老店、周末摆摊时段及砍价贴士。",
+        meta: "编辑：首尔传统市场探访编辑 · 地铁1·6号线东庙前站3号口步行1分钟",
+        figcaption: "摆满复古古玩与二手服饰的东庙跳蚤市场巷弄",
+        sections: [
+          { h2: "1. 从长辈休息地蜕变为全球复古时尚圣地", p: ["从地铁1·6号线东庙前站3号出口出来，沿着东关王庙静谧的石墙，成排的地摊与复古衣店立刻映入眼帘。这里曾聚集着从黄鹤洞迁来的古玩旧货摊主，如今已成为海内外潮流爱好者争相打卡的复古圣地。", "东庙最大的乐趣在于没有固定标价，全凭自己的眼力发掘独一无二的好物——从老式磁带机、黑胶唱片、胶片相机到上世纪90年代海外品牌外套应有尽有。"] },
+          { h2: "2. 复古服饰“淘宝”不踩雷攻略", p: ["东庙逛街主要分两种区域：第一是巷子中央堆成小山的“旧衣堆地摊”，每件通常只要2,000~5,000韩元，但成色参差，挑选时记得检查领口、袖口、拉链和污渍。", "第二是巷弄里的常设复古店，价位在1万~5万韩元左右，店家已提前分类洗烫，皮衣、牛仔裤和风衣品质更好，非常适合新手。"] },
+          { h2: "3. 逛完街必吃的东庙平价老字号小吃", p: ["逛累了不妨走进周边经营数十年的平民食堂。酥脆炸肉配拌面、铁板黄油煎街头吐司、鲜浓鳀鱼汤面，用实惠价格就能吃得心满意足。"] }
+        ],
+        table: [
+          ["位置与地铁", "首尔市钟路区崇仁洞102-8一带 · 1·6号线东庙前站3号口"],
+          ["营业时间", "地摊与复古店铺 10:00 – 18:00（傍晚收摊较快）"],
+          ["最佳游览日", "周末（周六·周日）13:00–16:00摊位最全（平日以实体店为主）"],
+          ["代表美食与价格", "炸肉(4,000韩元起)、老式街头吐司(3,000韩元起)、汤面(5,000韩元起)"],
+          ["行前准备", "现金、湿巾或手套（翻挑旧衣堆用）、大容量帆布袋"]
+        ],
+        courseH2: "东庙跳蚤市场午后漫步路线",
+        courseItems: [
+          "<strong>13:30 · 东庙前站3号口与石墙路：</strong> 先逛逛古玩、黑胶唱片和老式相机地摊，感受独有的怀旧氛围。",
+          "<strong>14:30 · 复古服装巷与旧衣堆淘宝：</strong> 穿梭主街和两侧小巷，慢慢挑出心仪单品。",
+          "<strong>16:30 · 清溪川与首尔风物市场联动：</strong> 吃份热腾腾的炸肉或吐司后，跨过清溪川步行5分钟即可继续逛首尔风物市场。"
+        ],
+        faqs: [
+          ["平日和周末去逛有什么区别？", "周六、周日下午1点到4点户外旧衣堆和地摊规模最大、最热闹；平日主要以街边常设复古店铺为主。"],
+          ["东庙支持刷卡吗？", "室内常设店铺多数支持刷卡，但户外地摊通常仅收现金或转账，建议提前备好2~3万韩元小额现金。"]
+        ]
+      }
+    },
+
+    "tongin.html": {
+      en: {
+        name: "Tongin Market",
+        kicker: "Seochon, Jongno · Brass Coin Dosirak Cafe & Oil Tteokbokki",
+        h1: "Tongin Market Brass Coin Lunchbox Guide:<br>Savoring Old Seochon Charm",
+        subtitle: "A playful food tour through Seochon alleys with traditional Joseon-style brass coins.",
+        meta: "Subway: Line 3 Gyeongbokgung Station Exit 2 (7 min walk)",
+        figcaption: "Filling your own lunchbox tray with traditional brass coins at Seochon Tongin Market",
+        sections: [
+          { h2: "1. How the Signature Brass Coin Lunchbox (Dosirak Cafe) Works", p: ["Just west of Gyeongbokgung Palace in historic Seochon lies Tongin Market, established in 1941. Though compact, it is famous nationwide for its interactive 'Dosirak Cafe' where visitors fill a bento tray using traditional brass coins.", "Start at the Customer Satisfaction Center in the middle of the market: exchange 5,000 KRW (minimum) for 10 brass coins (yeopjeon, 500 KRW each) and receive a black bento tray. Walk past partner stalls marked '가맹점' to pick side dishes for 1–2 coins each, then head upstairs to the cafe lounge to add rice and soup (or eat comfortably indoors)."] },
+          { h2: "2. Must-Try Side Dishes for Your Tray", p: ["<ul><li><strong>Oil Tteokbokki (Gireum-tteokbokki):</strong> Tongin's signature treat—chewy rice cakes pan-fried on a cast-iron griddle with either spicy chili paste or savory soy sauce glaze.</li><li><strong>Grilled Rice Cakes & Cheese Skewers:</strong> Popular among younger travelers for their crispy exterior and melted cheese.</li><li><strong>Assorted Jeon & Handmade Meatballs:</strong> Freshly griddled kimchi jeon, scallion pancakes, tteokgalbi, and japchae.</li></ul>"] },
+          { h2: "3. Nearby Seochon Attractions & Checklist", p: ["Pair Tongin Market with a stroll through Seochon Hanok Village, Gyeongbokgung Palace (Yeongchumun Gate), Daelim Museum, and Suseongdong Valley just minutes away. Note that brass coin sales typically run 11:00 AM–3:00 PM (dining until 4:00 PM), and the Dosirak Cafe is closed every Monday and the 3rd Sunday of each month."] }
+        ],
+        table: [
+          ["Location & Subway", "18 Jahamun-ro 15-gil, Jongno-gu · Line 3 Gyeongbokgung Stn Exit 2 (7 min walk)"],
+          ["Opening Hours", "Regular shops 07:00 – 21:00 / Dosirak Cafe coin sales 11:00 – 15:00 (lounge ~16:00)"],
+          ["Closed Days (Cafe)", "Every Monday & 3rd Sunday of each month (many regular shops still open Mondays)"],
+          ["Price & Must-Eats", "10 brass coins (5,000 KRW; 500 KRW each), Oil tteokbokki (2–4 coins), Tteokgalbi & Jeon"],
+          ["Nearby Attractions", "Gyeongbokgung Yeongchumun, Daelim Museum, Yun Dong-ju Museum, Seochon Hanok alleys"]
+        ],
+        courseH2: "Half-Day Seochon & Tongin Walking Route",
+        courseItems: [
+          "<strong>11:30 AM · Coin Exchange & Market Tour:</strong> Arrive early at the Dosirak Cafe center, grab 10 brass coins and a tray, and explore participating banchan stalls.",
+          "<strong>12:30 PM · Lunch at 2F Dosirak Cafe + Original Oil Tteokbokki:</strong> Enjoy your customized bento with warm rice and soup on the 2nd floor.",
+          "<strong>1:30 PM · Seochon Hanok Alleys & Suseongdong Valley:</strong> Walk off lunch past traditional galleries, Daeo Bookstore, and Gyeongbokgung Stone Wall."
+        ],
+        faqs: [
+          ["Is the Dosirak Cafe closed on Mondays?", "Yes, the Dosirak Cafe is closed every Monday and on the 3rd Sunday of the month. However, most independent stalls including famous oil tteokbokki shops stay open with cash/card."],
+          ["Can I get a refund for unused brass coins?", "Unused coins can be refunded in cash at the Customer Satisfaction Center before closing time on the same day—though many visitors keep one as a souvenir."]
+        ]
+      },
+      ja: {
+        name: "通仁市場",
+        kicker: "鐘路区・西村 · 葉銭弁当カフェ＆名物オイルトッポッキ",
+        h1: "通仁市場 葉銭弁当ガイド：<br>西村の昔懐かしい風情を味わう特別な旅",
+        subtitle: "伝統の葉銭（ヨプチョン）を手に楽しむ、路地裏グルメ食べ歩き体験",
+        meta: "地下鉄3号線 景福宮駅 2番出口 徒歩7分",
+        figcaption: "朝鮮時代の葉銭で自分好みのお弁当を作る西村・通仁市場",
+        sections: [
+          { h2: "1. 通仁市場の名物：葉銭弁当（お弁当カフェ）の使い方", p: ["景福宮の西側に広がる西村（ソチョン）に1941年に誕生した通仁市場。小規模ながら、市場専用の『葉銭（昔の銅銭）』でおかずを買い集める『お弁当カフェ』が国内外から大人気です。", "まず市場中央の顧客満足センターで5,000ウォン（葉銭10枚）と空のお弁当容器を受け取ります。加盟店の看板があるお店を巡り、1〜2枚ずつ払っておかずを詰めたら、2階のカフェ空間で温かいご飯とスープを購入して味わえます。"] },
+          { h2: "2. 絶対に外せない定番おかずリスト", p: ["<ul><li><strong>オイルトッポッキ（キルムトッポッキ）：</strong> スープがなく、鉄板で香ばしく炒めた通仁市場の看板グルメ。ピリ辛のコチュジャン味と香ばしい醤油味の2種類があります。</li><li><strong>チーズトックイ＆串焼き：</strong> 外はカリッと、中はとろけるチーズが人気の食べ歩きメニュー。</li><li><strong>各種チヂミ・手作りトッカルビ：</strong> 焼きたてのキムチチヂミやチャプチェ、卵焼きなど彩り豊かに詰められます。</li></ul>"] },
+          { h2: "3. 周辺観光スポット＆訪問前チェック", p: ["すぐ隣には西村韓屋村、景福宮・迎秋門、大林美術館、水声洞渓谷などが集まっており半日散歩に最適です。葉銭販売は11:00〜15:00（飲食〜16:00）、お弁当カフェは毎週月曜と第3日曜が定休日なのでご注意ください。"] }
+        ],
+        table: [
+          ["場所・地下鉄", "ソウル特別市鐘路区紫霞門路15キル18 · 3号線 景福宮駅2番出口 徒歩7分"],
+          ["営業時間", "一般店舗 07:00〜21:00 / 弁当カフェ葉銭販売 11:00〜15:00（飲食〜16:00）"],
+          ["弁当カフェ休業日", "毎週月曜日・毎月第3日曜日（一般の個別店舗は多くが営業）"],
+          ["料金・名物", "葉銭10両（5,000ウォン / 1両=500ウォン）、オイルトッポッキ(2〜4両)、トッカルビ"],
+          ["周辺連携スポット", "景福宮 迎秋門、大林美術館、尹東柱文学館、水声洞渓谷、西村韓屋路地"]
+        ],
+        courseH2: "西村・通仁市場100％満喫 半日コース",
+        courseItems: [
+          "<strong>11:30 · 葉銭交換＆市場めぐり：</strong> お弁当カフェが開いたら葉銭10両を受け取り、加盟店のおかずを見て回ります。",
+          "<strong>12:30 · 2階カフェで昼食＆オイルトッポッキ：</strong> 自分で詰めた弁当と温かいご飯・スープを味わいます。",
+          "<strong>13:30 · 西村韓屋路地＆景福宮石垣散歩：</strong> 大悟書店や水声洞渓谷など西村のアートな街並みを散策します。"
+        ],
+        faqs: [
+          ["月曜日は通仁市場のお弁当カフェを利用できませんか？", "はい、お弁当カフェは毎週月曜と第3日曜が定休です。ただし元祖オイルトッポッキ店など一般店舗の多くは月曜も現金・カードで通常営業しています。"],
+          ["余った葉銭は払い戻しできますか？", "未使用の葉銭は当日営業時間終了前まで顧客満足センターで現金返金が可能です。お土産に持ち帰る方も多いです。"]
+        ]
+      },
+      zh: {
+        name: "通仁市场",
+        kicker: "钟路区西村 · 铜钱盒饭咖啡厅与油炒年糕",
+        h1: "通仁市场铜钱盒饭指南：<br>细品西村古韵的趣味美食之旅",
+        subtitle: "手持复古铜钱穿梭市场挑选小菜，体验独具特色的西村市井文化",
+        meta: "地铁3号线景福宫站2号出口步行7分钟",
+        figcaption: "使用传统铜钱自主搭配盒饭的西村通仁市场",
+        sections: [
+          { h2: "1. 通仁市场招牌体验：铜钱盒饭玩法指南", p: ["位于景福宫西侧安静韩屋街区“西村”的通仁市场始建于1941年。这里虽不大，却凭借用古代“铜钱”自由买菜拼盒饭的创意体验风靡海内外。", "先在市场中央的顾客满足中心花5,000韩元兑换10枚铜钱（每枚500韩元）并领取黑色餐盒，接着走访挂有“加盟店”标志的摊位，用1~2枚铜钱挑选喜欢的菜品，最后回二楼餐厅加点米饭和汤即可享用。"] },
+          { h2: "2. 必夹进餐盒的人气菜品清单", p: ["<ul><li><strong>油炒年糕（酱油味/辣味）：</strong> 不同于常见汤汁年糕，用铁板少油煎炒出外焦里糯的口感，是通仁市场代表美食。</li><li><strong>芝士烤年糕串：</strong> 深受年轻人喜爱的小吃，咸香拉丝。</li><li><strong>现煎杂菜、韩式煎饼与牛肉饼：</strong> 泡菜煎饼、肉丸、炒杂菜等让你的盒饭瞬间丰盛。</li></ul>"] },
+          { h2: "3. 周边景点串联与行前注意事项", p: ["步行即可串联西村韩屋小巷、景福宫迎秋门、大林美术馆与水声洞溪谷。铜钱盒饭通常每日11:00~15:00售卖（用餐至16:00），每周一及每月第三个周日休息，出行前务必确认时间。"] }
+        ],
+        table: [
+          ["位置与地铁", "首尔市钟路区紫霞门路15街18 · 3号线景福宫站2号口步行7分钟"],
+          ["营业时间", "普通商铺 07:00 – 21:00 / 盒饭铜钱兑换 11:00 – 15:00（用餐至16:00）"],
+          ["盒饭休馆日", "每周一及每月第三个周日公休（部分独立摊位周一照常营业）"],
+          ["费用与代表菜", "铜钱10枚(5,000韩元)、油炒年糕(2~4枚)、韩式肉饼·杂菜·煎饼"],
+          ["周边顺游景点", "景福宫迎秋门、大林美术馆、尹东柱文学馆、水声洞溪谷、西村韩屋巷"]
+        ],
+        courseH2: "西村·通仁市场半日精华路线",
+        courseItems: [
+          "<strong>11:30 · 兑换铜钱逛摊位：</strong> 趁中午人潮未满前领取餐盒与铜钱，逐摊挑选热腾腾的熟食小菜。",
+          "<strong>12:30 · 二楼盒饭咖啡厅午餐：</strong> 搭配热汤与米饭，坐在窗边感受市场烟火气。",
+          "<strong>13:30 · 漫步西村韩屋与景福宫石墙：</strong> 饭后沿着大悟书店与韩屋巷散步消食。"
+        ],
+        faqs: [
+          ["周一去通仁市场真的吃不到铜钱盒饭吗？", "是的，盒饭咖啡厅每周一与每月第三个周日休息；但原祖油炒年糕等很多独立店铺周一仍可现金或刷卡购买。"],
+          ["没用完的铜钱可以退钱吗？", "当天运营结束前可在顾客满足中心按面额退回现金，也有不少游客选择留下一枚作纪念。"]
+        ]
+      }
+    },
+
+    "noryangjin.html": {
+      en: {
+        name: "Noryangjin Fisheries Market",
+        kicker: "Dongjak-gu · Seoul's 24-Hour Living Ocean in the City",
+        h1: "Noryangjin Fish Market Complete Guide:<br>Fresh Sashimi & Dawn Auction Tips",
+        subtitle: "From the thrilling pre-dawn wholesale auction to 2F & 5F Han River-view seafood dining.",
+        meta: "Subway: Line 1 & 9 Noryangjin Station Exit 7 or 9 (underpass connected)",
+        figcaption: "Fresh seasonal live fish, king crab, and bustling seafood stalls at Noryangjin Fisheries Market",
+        sections: [
+          { h2: "1. Two Faces of Noryangjin: Wholesale & Retail", p: ["Founded in 1927, Noryangjin is Korea's largest dedicated seafood wholesale market. From 1:00 AM, fast-paced auctions decide the day's catch prices across Seoul; by morning, the sleek modernized market opens its clean 1F retail hall for everyday shoppers and travelers."] },
+          { h2: "2. Step-by-Step: Buying Sashimi & Using Dining Halls", p: ["<ul><li><strong>Step 1 – Pick Your Fish (1F Live Seafood Zone):</strong> Compare prices across 2–3 stalls for seasonal favorites (flounder in spring, sea bass/croaker in summer, gizzard shad/blue crab in autumn, yellowtail in winter). Check that scales are zeroed and baskets are drained.</li><li><strong>Step 2 – Slicing & Packing:</strong> Vendors fillet your selection on the spot—ask them to pack fish bones for spicy maeuntang stew.</li><li><strong>Step 3 – Dining Up Above (2F & 5F Restaurants):</strong> Bring your sashimi upstairs and pay a modest table-setting fee (approx. 4,000–5,000 KRW per person, plus stew cooking fee). The 5F hall even overlooks the Han River and Yeouido skyline.</li></ul>"] },
+          { h2: "3. Signature Eats & Access Tips", p: ["Beyond assorted sashimi platters and king crab/snow crab feasts, check out the crispy giant shrimp and squid tempura stalls nearby. Subway Line 1 & 9 Noryangjin Station connects directly via an underground walkway, and parking discounts are provided with market purchases."] }
+        ],
+        table: [
+          ["Location & Subway", "674 Nodeul-ro, Dongjak-gu · Line 1 & 9 Noryangjin Stn Exit 7 / 9 walkway"],
+          ["Opening Hours", "Market 24 hrs (retail peak 06:00 – 22:00) / Auction 01:00 – 05:30 / Dining ~23:00"],
+          ["Closed Days", "Retail stalls open year-round (Dawn auction closed Sundays)"],
+          ["Dining Costs", "Fish purchase + 2F/5F setting fee (~4,000–5,000 KRW/person, maeuntang ~10k–15k KRW)"],
+          ["Highlights", "1F live fish & crab stalls, 2F & 5F partner restaurants, Rooftop Sky Plaza view"]
+        ],
+        courseH2: "3-Step Guide to Ordering Sashimi & Crab",
+        courseItems: [
+          "<strong>Step 1 · Check Seasonal Prices & Compare 1F Stalls:</strong> Browse 2–3 vendors before choosing seasonal fish or crab.",
+          "<strong>Step 2 · Verify Weight & Origin Before Slicing:</strong> Watch the scale zero out and ask for spicy soup bones.",
+          "<strong>Step 3 · 2F/5F Dining Hall or Takeaway:</strong> Dine upstairs with hot maeuntang stew or grab vacuum-packed sashimi for the Han River."
+        ],
+        faqs: [
+          ["Can solo travelers or couples buy a small portion of sashimi?", "Yes! Many stalls now offer neat pre-packed assorted sashimi trays for 1–2 people (20,000–30,000 KRW), making it effortless even for beginners."],
+          ["How much is the table-setting fee at upstairs restaurants?", "Most restaurants charge about 4,000–5,000 KRW per person for basic table setup, with steaming or spicy fish stew charged separately."]
+        ]
+      },
+      ja: {
+        name: "鷺梁津水産市場",
+        kicker: "銅雀区 · 都心の真ん中で出会う眠らない海の台所",
+        h1: "鷺梁津水産市場 完全攻略ガイド：<br>新鮮な刺身と早朝競りの楽しみ方",
+        subtitle: "熱気あふれる深夜の競りから、絶品盛り合わせ刺身＆2階・5階食堂街の利用法まで",
+        meta: "地下鉄1・9号線 鷺梁津駅 7・9番出口 地下通路直結",
+        figcaption: "新鮮な旬の活魚やタラバガニが並ぶ鷺梁津水産市場",
+        sections: [
+          { h2: "1. 鷺梁津水産市場の2つの顔：卸売と小売", p: ["1927年創業の歴史を誇る韓国最大級の水産専門市場です。深夜1時からは全国から届いた海の幸の競りが始まり、夜が明けると近代的で清潔な1階売場で一般客も手軽に新鮮な魚介を購入できます。"] },
+          { h2: "2. 魚選びから食堂街での食事まで3ステップ", p: ["<ul><li><strong>Step 1 · 1階活魚エリアで選ぶ：</strong> 2〜3軒を見比べて旬の魚（春ヒラメ、秋ワタリガニ、冬ブリ等）を選びます。量りのゼロ表示と水切りを確認すると安心です。</li><li><strong>Step 2 · 決済＆さばき：</strong> その場ですぐ刺身にしてくれます。アラ鍋（メウンタン）用の骨も忘れずに貰いましょう。</li><li><strong>Step 3 · 2階・5階の提携食堂へ：</strong> 買った刺身を持ち込み、1人4,000〜5,000ウォン程度の席料（サンチャリムビ）を払えば新鮮な刺身と熱々のメウンタンを楽しめます。5階は漢江と汝矣島の夜景も人気です。</li></ul>"] },
+          { h2: "3. 外せない人気グルメ＆アクセス", p: ["お刺身盛り合わせやキングクラブ・ズワイガニに加え、名物の大ぶりエビ・イカ天ぷら通りもおすすめです。1・9号線 鷺梁津駅から地下道で直結しておりアクセス抜群です。"] }
+        ],
+        table: [
+          ["場所・地下鉄", "ソウル特別市銅雀区ノドゥルロ674 · 1・9号線 鷺梁津駅7・9番出口直結"],
+          ["営業時間", "売場24時間（主要時間 06:00〜22:00）/ 競り 01:00〜05:30 / 食堂街 〜23:00"],
+          ["定休日", "売場は年中無休（深夜競りは毎週日曜休み）"],
+          ["利用目安", "魚代＋2・5階席料（1人約4,000〜5,000ウォン、メウンタン約1〜1.5万ウォン）"],
+          ["見どころ", "1階活魚・甲殻類コーナー、2・5階提携食堂、屋上スカイプラザ漢江ビュー"]
+        ],
+        courseH2: "失敗しない刺身・カニ注文3ステップ",
+        courseItems: [
+          "<strong>Step 1 · 旬と相場を確認し1階を2〜3軒回る：</strong> 季節の魚種を比較して納得のお店を選びます。",
+          "<strong>Step 2 · 原産地と実重量を確認してさばいてもらう：</strong> ゼロ点表示とカゴの水切りを確認しましょう。",
+          "<strong>Step 3 · 2階・5階食堂街で実食またはテイクアウト：</strong> できたて刺身とピリ辛メウンタンを満喫、または真空パックで持ち帰りも便利です。"
+        ],
+        faqs: [
+          ["1人〜2人の少人数でも少しずつ買えますか？", "はい！最近は1〜2人向けの小分け盛り合わせ刺身（2〜3万ウォン台）を丁寧に販売するお店が増えています。"],
+          ["上の食堂の席料（サンチャリムビ）はいくらですか？", "店舗により多少異なりますが、基本セッティング料は1人4,000〜5,000ウォン前後で、鍋や蒸し調理代は別途かかります。"]
+        ]
+      },
+      zh: {
+        name: "鹭梁津水产市场",
+        kicker: "铜雀区 · 繁华都市中的不夜海洋厨房",
+        h1: "鹭梁津水产市场完全攻略：<br>挑海鲜技巧与加工餐厅指南",
+        subtitle: "从紧张刺激的凌晨鱼市拍卖到鲜美平价的生鱼片拼盘与汉江夜景餐厅",
+        meta: "地铁1·9号线鹭梁津站7·9号口地下通道直连",
+        figcaption: "摆满时令活鱼、帝王蟹与生猛海鲜的鹭梁津水产市场",
+        sections: [
+          { h2: "1. 鹭梁津水产市场的两副面孔：凌晨批发与白天零售", p: ["始于1927年的鹭梁津水产市场是韩国规模最大的海鲜专营市场。凌晨1点起开启热闹非凡的鲜鱼拍卖；天亮后现代化整洁的一楼零售区迎来市民与各国游客。"] },
+          { h2: "2. 挑选海鲜到楼上加工就餐三步走", p: ["<ul><li><strong>第一步 · 1楼活鱼区比价挑选：</strong> 建议多逛2~3家对比时令海鲜价格，称重前确认电子秤归零以及篮子控干水分。</li><li><strong>第二步 · 现场切片打包：</strong> 选好海鲜后摊主会当场片好生鱼片，别忘了让店家附上炖辣鱼汤用的鱼骨。</li><li><strong>第三步 · 前往2楼或5楼加工餐厅：</strong> 带上海鲜上楼支付每人约4,000~5,000韩元餐位费（调料费）即可大快朵颐，5楼餐厅还能远眺汉江与汝矣岛夜景。</li></ul>"] },
+          { h2: "3. 不容错过的必吃美味与交通", p: ["除了综合生鱼片拼盘与清蒸帝王蟹、雪蟹外，市场一角现炸的大虾和鱿鱼天妇罗也不可错过。地铁1·9号线鹭梁津站可通过地下通道直达。"] }
+        ],
+        table: [
+          ["位置与地铁", "首尔市铜雀区鹭得路674 · 1·9号线鹭梁津站7·9号口地下通道直达"],
+          ["营业时间", "市场全天24小时（主要零售 06:00–22:00）/ 拍卖 01:00–05:30 / 餐厅 ~23:00"],
+          ["休息日", "零售区全年无休（凌晨拍卖每周日休息）"],
+          ["费用参考", "海鲜现买价 + 2/5楼餐位费(每人约4,000~5,000韩元，辣鱼汤约1~1.5万韩元)"],
+          ["特色亮点", "1楼活鱼贝类蟹类区、2楼与5楼加工食堂、屋顶天空广场江景"]
+        ],
+        courseH2: "海鲜小白不踩雷三步吃法",
+        courseItems: [
+          "<strong>第一步 · 了解时令行情并对比2~3家摊位：</strong> 选好季节对应鱼鲜与螃蟹。",
+          "<strong>第二步 · 核实产地与净重后现杀切盘：</strong> 注意电子秤归零与滤水后再交易。",
+          "<strong>第三步 · 上楼现吃或打包外带：</strong> 搭配热腾腾的辣鱼汤享用，也可真空打包带去汉江野餐。"
+        ],
+        faqs: [
+          ["只有一两个人也能少买一点生鱼片吗？", "可以！现在很多摊位推出1~2人份小盒综合生鱼片（约2~3万韩元），轻松无负担。"],
+          ["楼上餐厅的餐位加工费大约多少钱？", "一般每人基础餐位费为4,000~5,000韩元，若另点清蒸或辣鱼汤则按菜品单独计费。"]
+        ]
+      }
+    },
+
+    "gwangjang.html": {
+      en: {
+        name: "Gwangjang Market",
+        kicker: "Jongno-gu · 100-Year Historic Street Food Mecca",
+        h1: "Gwangjang Market Complete Guide:<br>Street Food, History & Local Tips",
+        subtitle: "Korea's first permanent traditional market, alive with sizzle and soul since 1905.",
+        meta: "Subway: Line 1 Jongno 5-ga Stn Exit 7 & 8 (1 min walk)",
+        figcaption: "Stone-ground mung bean pancakes and bustling food alleys at Jongno Gwangjang Market",
+        sections: [
+          { h2: "1. Over a Century of Living History", p: ["Founded in 1905 by Korean merchants as 'Gwangjang Co., Ltd.,' Gwangjang Market is South Korea's oldest permanent traditional market. Over the past century it grew into a sprawling hub famed for traditional hanbok silk, textiles, 2F vintage apparel, and Seoul's most iconic street food alleys."] },
+          { h2: "2. Three Must-Try Signature Dishes", p: ["<ul><li><strong>Nokdu Bindaetteok (Mung Bean Pancakes):</strong> Ground fresh on stone mills and pan-fried until golden-crisp outside and fluffy inside.</li><li><strong>Mayak Gimbap:</strong> Bite-sized rice rolls served with an addictive tangy mustard dipping sauce.</li><li><strong>Yukhoe (Korean Beef Tartare):</strong> Fresh raw beef tossed with sweet pear slivers and egg yolk along dedicated Yukhoe Alley.</li></ul>"] },
+          { h2: "3. Hanbok, Textiles & Smart Visiting Tips", p: ["Head upstairs to the 2nd-floor vintage clothing arcade for affordable retro finds, or browse bridal hanbok and bedding downstairs. For lighter crowds, visit on weekday afternoons between 2:00 PM and 4:00 PM via Jongno 5-ga Station Exit 7 or 8."] }
+        ],
+        table: [
+          ["Location & Subway", "88 Changgyeonggung-ro, Jongno-gu · Line 1 Jongno 5-ga Stn Exit 7 & 8"],
+          ["Opening Hours", "Food alleys 09:00 – 23:00 / Hanbok, fabrics & 2F vintage 09:00 – 18:00"],
+          ["Closed Days", "Food alleys open daily / Wholesale fabric & 2F vintage shops closed Sundays"],
+          ["Food & Prices", "Bindaetteok (5,000 KRW~), Mayak gimbap (3,500 KRW~), Yukhoe (19,000 KRW~)"],
+          ["Payment & Access", "Cards, zero-pay & Onnuri accepted at most shops (carry 10k–20k KRW cash for small stalls)"]
+        ],
+        courseH2: "Recommended Half-Day Walking Route",
+        courseItems: [
+          "<strong>2:30 PM · 2F Vintage Arcade & Silk Lanes:</strong> Browse vintage jackets upstairs and traditional crafts downstairs before dinner crowds arrive.",
+          "<strong>4:00 PM · Main Food Alley Tour:</strong> Savor stone-ground bindaetteok, mustard-dipped mayak gimbap, or fresh yukhoe.",
+          "<strong>5:30 PM · Cheonggyecheon Stream & Bangsan Market Stroll:</strong> Walk out the South Gate along Cheonggyecheon stream."
+        ],
+        faqs: [
+          ["Can I use credit cards or Onnuri vouchers at food stalls?", "Permanent shops and most central food counters accept cards, Samsung Pay, and mobile Onnuri vouchers; keep 10,000–20,000 KRW cash handy for small carts."],
+          ["When is the best time to avoid long queues?", "Weekday afternoons (2:00 PM–4:00 PM) are most comfortable. Friday evenings and weekend lunches get very packed."],
+          ["Can I visit on a rainy day?", "Yes! Gwangjang Market is fully covered by overhead arcades so you can dine and shop comfortably without an umbrella."]
+        ]
+      },
+      ja: {
+        name: "広蔵市場",
+        kicker: "鐘路区 · 100年以上の歴史を誇るソウル定番グルメ市場",
+        h1: "広蔵市場 完全攻略ガイド：<br>名物グルメ・歴史・楽しみ方のコツ",
+        subtitle: "1905年創業、韓国最古の常設市場で味わう熱気と人情",
+        meta: "地下鉄1号線 鐘路5街駅 7・8番出口 徒歩1分",
+        figcaption: "石臼挽きの緑豆ピンデトッとうまいもん通りが有名な鐘路・広蔵市場",
+        sections: [
+          { h2: "1. 100年を超えて続く広蔵市場の歴史", p: ["1905年に韓国商人らが設立した『広蔵株式会社』から始まった韓国初の常設伝統市場です。現在は韓服・生地問屋、2階の古着マーケット、そして世界から観光客が集まる屋台グルメ天国として愛されています。"] },
+          { h2: "2. 絶対に外せない3大名物グルメ", p: ["<ul><li><strong>緑豆ピンデトッ：</strong> 石臼で挽いた緑豆生地をたっぷり油で焼き上げた外カリ中フワの看板メニュー。</li><li><strong>麻薬キンパ：</strong> 一口サイズのキンパをピリッと爽やかなからしソースにつけて食べる名物。</li><li><strong>ユッケ通り：</strong> 新鮮な牛肉と甘い梨・卵黄が絡むユッケをリーズナブルに楽しめます。</li></ul>"] },
+          { h2: "3. ショッピング＆スマートな訪問のコツ", p: ["2階の輸入古着・ヴィンテージ街はファッション好き必見。混雑を避けるなら平日午後2〜4時頃、地下鉄1号線 鐘路5街駅7・8番出口からのアクセスが最も便利です。"] }
+        ],
+        table: [
+          ["場所・地下鉄", "ソウル特別市鐘路区昌慶宮路88 · 1号線 鐘路5街駅7・8番出口 徒歩1分"],
+          ["営業時間", "グルメ屋台 09:00〜23:00 / 韓服・生地・2階古着街 09:00〜18:00"],
+          ["定休日", "グルメ通り 年中無休 / 卸売・生地・古着街は毎週日曜休み"],
+          ["代表グルメ・相場", "緑豆ピンデトッ(5,000ウォン〜)、麻薬キンパ(3,500ウォン〜)、ユッケ(19,000ウォン〜)"],
+          ["決済・設備", "カード・モバイル決済対応店多数（一部小規模屋台用に現金1〜2万ウォン推奨）"]
+        ],
+        courseH2: "おすすめ半日散策コース",
+        courseItems: [
+          "<strong>14:30 · 2階古着市場＆生地通り散策：</strong> 食事ピーク前に空いている時間帯でショッピングを楽しみます。",
+          "<strong>16:00 · グルメ通り食べ歩き：</strong> 緑豆ピンデトッや麻薬キンパ、ユッケ通りで絶品グルメを堪能。",
+          "<strong>17:30 · 清渓川＆芳山市場お散歩：</strong> 南門から出て清渓川沿いを夕方散歩するのがおすすめです。"
+        ],
+        faqs: [
+          ["クレジットカードは使えますか？", "常設店や中央屋台の多くでカードが使えますが、簡易屋台用に1〜2万ウォンほど現金があるとスムーズです。"],
+          ["並ばずに入れる狙い目の時間帯は？", "平日14:00〜16:00頃が比較的空いています。週末昼や金曜夜は大変混雑します。"],
+          ["雨の日でも楽しめますか？", "はい、全区間にアーケード屋根があるため雨や雪の日でも傘なしで食事と買い物が可能です。"]
+        ]
+      },
+      zh: {
+        name: "广藏市场",
+        kicker: "钟路区 · 百年传统的首尔美食圣地",
+        h1: "广藏市场完全攻略：<br>招牌美食、百年历史与实用贴士",
+        subtitle: "始建于1905年，韩国历史最悠久的常设传统市场",
+        meta: "地铁1号线钟路5街站7·8号出口步行1分钟",
+        figcaption: "以石磨绿豆煎饼与小吃巷闻名的钟路广藏市场",
+        sections: [
+          { h2: "1. 跨越百年的活历史市场", p: ["1905年由韩国商人创建的广藏市场是韩国第一座常设传统市场。如今不仅保留着韩国最大的韩服绸缎与面料市场，二楼的复古二手衣市场及一楼人气小吃巷更是海内外游客的必游之地。"] },
+          { h2: "2. 必尝三大招牌美味", p: ["<ul><li><strong>石磨绿豆煎饼：</strong> 现磨绿豆浆煎得外酥里嫩，香气扑鼻。</li><li><strong>麻药紫菜包饭：</strong> 蘸上特制芥末酱油，一口一个让人停不下来。</li><li><strong>生拌牛肉胡同：</strong> 鲜嫩生牛肉配清甜梨丝与蛋黄，性价比极高。</li></ul>"] },
+          { h2: "3. 购物与错峰游玩小贴士", p: ["别忘了逛逛二楼的复古二手服装区淘货。建议工作日下午2~4点错峰前往，搭乘地铁1号线至钟路5街站7·8号出口步行1分钟即可直达。"] }
+        ],
+        table: [
+          ["位置与地铁", "首尔市钟路区昌庆宫路88 · 1号线钟路5街站7·8号口步行1分钟"],
+          ["营业时间", "美食摊位 09:00 – 23:00 / 韩服面料·二楼复古区 09:00 – 18:00"],
+          ["休息日", "美食巷全年无休 / 批发面料与二楼复古区每周日休息"],
+          ["代表美食与价格", "绿豆煎饼(5,000韩元起)、麻药紫菜包饭(3,500韩元起)、生拌牛肉(19,000韩元起)"],
+          ["支付与设施", "多数摊位可刷卡与电子支付，建议备1~2万韩元现金以备零星小摊"]
+        ],
+        courseH2: "推荐半日漫步路线",
+        courseItems: [
+          "<strong>14:30 · 二楼复古市场与绸缎区：</strong> 趁用餐高峰前先逛韩服工艺品与二手复古服饰。",
+          "<strong>16:00 · 美食主街开吃：</strong> 品尝现煎绿豆饼、芥末小紫菜卷以及生拌牛肉。",
+          "<strong>17:30 · 清溪川散步：</strong> 从南门出来沿着清溪川水畔吹风消食。"
+        ],
+        faqs: [
+          ["美食摊位可以刷卡吗？", "常设店铺与大部分中心摊位支持刷卡及移动支付，少量流动摊位备1~2万韩元现金更方便。"],
+          ["什么时候去不用排长队？", "工作日下午2点到4点最为舒适，周五晚上与周末中午人流最密集。"],
+          ["下雨天也能逛吗？", "完全可以，市场全区设有顶棚遮雨，雨雪天气也能不打伞自在逛吃。"]
+        ]
+      }
+    }
+  };
+
+  /* Helper for concise EN/JA/ZH templates on the remaining 13 markets + 4 stories */
+  function makeMarketGuidePack(spec) {
+    return {
+      en: {
+        name: spec.enName,
+        kicker: spec.enKicker,
+        h1: spec.enH1,
+        subtitle: spec.enSub,
+        meta: spec.enMeta,
+        figcaption: spec.enCap,
+        sections: spec.enSections,
+        table: spec.enTable,
+        courseH2: spec.enCourseH2,
+        courseItems: spec.enCourseItems,
+        faqs: spec.enFaqs
+      },
+      ja: {
+        name: spec.jaName,
+        kicker: spec.jaKicker,
+        h1: spec.jaH1,
+        subtitle: spec.jaSub,
+        meta: spec.jaMeta,
+        figcaption: spec.jaCap,
+        sections: spec.jaSections,
+        table: spec.jaTable,
+        courseH2: spec.jaCourseH2,
+        courseItems: spec.jaCourseItems,
+        faqs: spec.jaFaqs
+      },
+      zh: {
+        name: spec.zhName,
+        kicker: spec.zhKicker,
+        h1: spec.zhH1,
+        subtitle: spec.zhSub,
+        meta: spec.zhMeta,
+        figcaption: spec.zhCap,
+        sections: spec.zhSections,
+        table: spec.zhTable,
+        courseH2: spec.zhCourseH2,
+        courseItems: spec.zhCourseItems,
+        faqs: spec.zhFaqs
+      }
+    };
+  }
+
+  GUIDE_DATA["namdaemun.html"] = makeMarketGuidePack({
+    enName: "Namdaemun Market",
+    enKicker: "Jung-gu · Korea's Largest 600-Year General Market",
+    enH1: "Namdaemun Market Shopping Guide:<br>Mastering Seoul's Giant Everything Market",
+    enSub: "From braised hairtail and kalguksu noodle alleys to 10,000 wholesale shops near Sungnyemun Gate.",
+    enMeta: "Subway: Line 4 Hoehyeon Station Exit 5 or 6",
+    enCap: "Busy lanes packed with over 10,000 shops near Sungnyemun Gate",
+    enSections: [
+      { h2: "1. Shopping Mecca by Zone", p: ["Open since the Joseon Dynasty, Namdaemun spans children's clothing wholesale buildings (Burudeng, Mama), imported goods basement arcades (Dokkaebi Market), kitchenware, eyeglasses, and camera alleys."] },
+      { h2: "2. Must-Try Namdaemun Alleys", p: ["<ul><li><strong>Galchi-jorim (Braised Hairtail) Alley:</strong> Simmered spicy hairtail with radish and complimentary crispy seaweed.</li><li><strong>Kalguksu Alley:</strong> Order handmade noodles and receive bonus barley rice and mini naengmyeon on the side.</li><li><strong>Yachae Hotteok:</strong> Crisp vegetable-stuffed sweet pancakes at Gate 2.</li></ul>"] }
+    ],
+    enTable: [
+      ["Location & Subway", "21 Namdaemunsijang 4-gil, Jung-gu · Line 4 Hoehyeon Stn Exit 5 & 6"],
+      ["Opening Hours", "Shops 09:00 – 18:00 / Food alleys 07:00 – 21:00"],
+      ["Closed Days", "Most wholesale/retail shops closed Sundays (food alleys partly open)"],
+      ["Food & Prices", "Vegetable hotteok (2,000 KRW), Kalguksu set (9,000 KRW~), Galchi-jorim (13,000 KRW~)"],
+      ["Special Zones", "Kids' fashion wholesale, Imported market, Kitchenware & eyewear alleys"]
+    ],
+    enCourseH2: "3-Step Namdaemun Market Route",
+    enCourseItems: [
+      "<strong>Step 1 · Hoehyeon Stn Exit 5 → Gate 2 Hotteok & Accessory Arcade:</strong> Start with hot street snacks.",
+      "<strong>Step 2 · Kalguksu or Galchi-jorim Alley Lunch:</strong> Experience authentic merchant hospitality.",
+      "<strong>Step 3 · Sungnyemun Gate & Namsan Cable Car Walk:</strong> Pair shopping with nearby heritage landmarks."
+    ],
+    enFaqs: [
+      ["Do most shops close on Sundays?", "Yes, most wholesale/retail apparel and kitchenware shops close on Sundays. Visit Mon–Sat daytime for full shopping."],
+      ["Can regular shoppers buy single items at wholesale shops?", "Yes, most shops welcome individual retail buyers during daytime hours."]
+    ],
+    jaName: "南大門市場",
+    jaKicker: "中区 · 600年の歴史を誇る韓国最大の総合市場",
+    jaH1: "南大門市場 ショッピングガイド：<br>ないものがない万屋市場を完全攻略",
+    jaSub: "崇礼門のすぐ隣、1万軒以上の店舗がひしめくソウルの大市場",
+    jaMeta: "地下鉄4号線 会賢駅 5・6番出口すぐ",
+    jaCap: "崇礼門そばに1万以上の店舗が集まる南大門市場",
+    jaSections: [
+      { h2: "1. エリア別ショッピング攻略", p: ["子供服問屋街、輸入雑貨のトッケビ市場、食器・調理器具、眼鏡・カメラ通りまであらゆる品が揃います。"] },
+      { h2: "2. 外せない南大門名物グルメ", p: ["<ul><li><strong>太刀魚煮付け横丁（カルチジョリム）：</strong> 旨辛スープで煮込んだ太刀魚とサービスの大根煮が絶品。</li><li><strong>カルグクス横丁：</strong> 麺を頼むと麦ご飯や冷麺まで付いてくる名物サービスが魅力。</li><li><strong>野菜ホットク：</strong> 2番ゲート前で毎日行列ができる大人気おやつ。</li></ul>"] }
+    ],
+    jaTable: [
+      ["場所・地下鉄", "ソウル特別市中区南大門市場4キル21 · 4号線 会賢駅5・6番出口すぐ"],
+      ["営業時間", "一般店舗 09:00〜18:00 / 太刀魚・カルグクス横丁 07:00〜21:00"],
+      ["定休日", "毎週日曜日（大半の小売・卸売店舗は休業、一部飲食店のみ営業）"],
+      ["グルメ・相場", "野菜ホットク(2,000ウォン)、カルグクスセット(9,000ウォン〜)、太刀魚煮(13,000ウォン〜)"],
+      ["特化エリア", "子供服卸売、輸入雑貨(トッケビ市場)、食器・台所用品、カメラ・眼鏡通り"]
+    ],
+    jaCourseH2: "南大門市場おすすめ3ステップ",
+    jaCourseItems: [
+      "<strong>Step 1 · 会賢駅5番出口→2番ゲート野菜ホットク：</strong> まずは熱々グルメでスタート。",
+      "<strong>Step 2 · カルグクス＆太刀魚横丁でランチ：</strong> 南大門ならではの人情ある一食を満喫。",
+      "<strong>Step 3 · 崇礼門＆南山エリアへ：</strong> 買い物後は近くの歴史スポットや南山タワーへ散策。"
+    ],
+    jaFaqs: [
+      ["日曜日は多くのお店が閉まりますか？", "はい。衣類や食器などほとんどの問屋・小売店が日曜定休です。月〜土の日中の訪問がおすすめです。"],
+      ["一般の観光客でも1個から買えますか？", "昼間の時間帯であれば個人客にも単品販売するお店がほとんどです。"]
+    ],
+    zhName: "南大门市场",
+    zhKicker: "中区 · 六百年历史韩国最大综合市场",
+    zhH1: "南大门市场购物攻略：<br>吃逛600年历史万象大市场",
+    zhSub: "崇礼门旁汇聚上万家商铺，传统小吃与特色批发全攻略",
+    jaMeta: "地铁4号线会贤站5·6号口出站即达",
+    zhMeta: "地铁4号线会贤站5·6号口出站即达",
+    zhCap: "崇礼门附近聚集一万余家商铺的南大门市场",
+    zhSections: [
+      { h2: "1. 分类淘宝购物全指南", p: ["拥有童装批发大楼、进口杂货地下城、厨房餐具街、眼镜与相机胡同，商品种类包罗万象。"] },
+      { h2: "2. 必打卡南大门经典美食巷", p: ["<ul><li><strong>辣炖带鱼胡同：</strong> 香辣入味的萝卜炖带鱼与脆香烤海苔是当地人最爱。</li><li><strong>刀切面胡同：</strong> 点一碗手工刀切面常赠送麦饭或小碗冷面，性价比爆棚。</li><li><strong>蔬菜馅糖饼：</strong> 2号门前排起长队的金黄酥脆街头小吃。</li></ul>"] }
+    ],
+    zhTable: [
+      ["位置与地铁", "首尔市中区南大门市场4街21 · 4号线会贤站5·6号口"],
+      ["营业时间", "普通商铺 09:00 – 18:00 / 带鱼·刀切面胡同 07:00 – 21:00"],
+      ["休息日", "每周日大多数批发零售商铺休息（仅部分餐馆营业）"],
+      ["代表美食与价格", "蔬菜糖饼(2,000韩元)、刀切面套餐(9,000韩元起)、辣炖带鱼(13,000韩元起)"],
+      ["特色区域", "童装批发、进口商品城、厨房餐具街、相机眼镜胡同"]
+    ],
+    zhCourseH2: "南大门市场三步打卡路线",
+    zhCourseItems: [
+      "<strong>第一步 · 会贤站5号口出发逛饰品街：</strong> 顺便买一个刚出锅的蔬菜糖饼。",
+      "<strong>第二步 · 刀切面或辣炖带鱼胡同午餐：</strong> 体验热气腾腾的韩式市井人情。",
+      "<strong>第三步 · 崇礼门与南山缆车顺游：</strong> 逛完市场可步行前往南山欣赏首尔全景。"
+    ],
+    zhFaqs: [
+      ["周日去南大门很多店会关门吗？", "是的，服饰、餐具等大部分零售和批发店铺周日休息，建议周一至周六白天前往。"],
+      ["普通散客也可以只买一两件商品吗？", "白天时段绝大多数商铺都欢迎散客零售购买。"]
+    ]
+  });
+
+  GUIDE_DATA["mangwon.html"] = makeMarketGuidePack({
+    enName: "Mangwon Market",
+    enKicker: "Mapo-gu · MZ Generation Hot Spot Next to Mangnidan-gil",
+    enH1: "Mangwon Market Hot-Spot Guide:<br>Street Snacks & Han River Picnics",
+    enSub: "Modern charm meets local flavor in Mapo's trendiest covered market.",
+    enMeta: "Subway: Line 6 Mangwon Station Exit 2 (5 min walk)",
+    enCap: "Croquettes, sweet-and-spicy dakgangjeong, and picnic treats at Mangwon Market",
+    enSections: [
+      { h2: "1. Why Everyone Loves Mangwon Market", p: ["Clean, fully covered, and run by many energetic young merchants, Mangwon Market sits right beside trendy Mangnidan-gil cafes and a 12-minute walk from Mangwon Hangang Park."] },
+      { h2: "2. Queue-Worthy Eats & Picnic Route", p: ["<ul><li><strong>QS Dakgangjeong:</strong> Crispy boneless chicken bites glazed in sweet, soy-garlic, or spicy sauces.</li><li><strong>Handmade Croquettes:</strong> Freshly fried potato, pizza, and japchae croquettes starting around 1,500 KRW.</li><li><strong>Marshmallow Ice Cream & Kalguksu:</strong> Torched marshmallow treats and budget-friendly handmade knife-cut noodles.</li></ul>"] }
+    ],
+    enTable: [
+      ["Location & Subway", "7 Poeun-ro 8-gil, Mapo-gu · Line 6 Mangwon Stn Exit 2 (5 min walk)"],
+      ["Opening Hours", "09:00 – 21:00 (busy food stalls from 10:30 to 20:00)"],
+      ["Closed Days", "Open year-round (individual shops occasionally rest Mondays)"],
+      ["Food & Prices", "Dakgangjeong (4,500 KRW~), Croquettes (1,500 KRW~), Kalguksu (6,000 KRW~)"],
+      ["Highlights", "Full arcade roof, zero-waste container friendly, 12-min walk to Mangwon Hangang Park"]
+    ],
+    enCourseH2: "Mangwon Market & Han River Afternoon Course",
+    enCourseItems: [
+      "<strong>2:00 PM · Mangwon Stn Exit 2 → Market Tasting Walk:</strong> Pick up chicken bites, croquettes, and fruit cups.",
+      "<strong>3:30 PM · Mangnidan-gil Cafe Hopping:</strong> Explore indie boutiques and bakeries just outside the market.",
+      "<strong>5:00 PM · Mangwon Hangang Park Sunset Picnic:</strong> Walk 12 minutes through the underpass to picnic by the Han River."
+    ],
+    enFaqs: [
+      ["Can I walk straight to Mangwon Hangang Park with market food?", "Yes! Exit the west side of the market and cross the pedestrian bridge (Mangwon Nadeulmok) in 10–12 minutes to reach the riverside lawns."],
+      ["Are cards and Onnuri vouchers accepted?", "Yes, nearly every stall supports credit cards, zero-pay, and mobile Onnuri vouchers."]
+    ],
+    jaName: "望遠市場",
+    jaKicker: "麻浦区 · 望理団通り＆漢江ピクニックにつながるトレンド市場",
+    jaH1: "望遠市場 人気スポットガイド：<br>食べ歩き＆漢江ピクニックの定番",
+    jaSub: "若い感性と伝統の味が出会う麻浦エリア屈指のグルメ市場",
+    jaMeta: "地下鉄6号線 望遠駅 2番出口 徒歩5分",
+    jaCap: "手作りコロッケやタッカンジョンなど食べ歩きグルメが豊富な望遠市場",
+    jaSections: [
+      { h2: "1. 望遠市場が愛される理由", p: ["清潔なアーケードと若い店主が多く、おしゃれな望理団通りや望遠漢江公園（徒歩12分）とも直結しているため、若者や観光客に大人気です。"] },
+      { h2: "2. 行列のできる定番食べ歩きグルメ", p: ["<ul><li><strong>QSタッカンジョン：</strong> 甘辛・醤油・チーズなど種類豊富な揚げ鶏がカップで手軽に楽しめます。</li><li><strong>手作りコロッケ：</strong> 揚げたてのチャプチェ・ポテト・ピザコロッケが1,500ウォン前後。</li><li><strong>手打ちカルグクス：</strong> コスパ最高の熱々麺料理も人気。</li></ul>"] }
+    ],
+    jaTable: [
+      ["場所・地下鉄", "ソウル特別市麻浦区ポウンロ8キル7 · 6号線 望遠駅2番出口 徒歩5分"],
+      ["営業時間", "09:00〜21:00（人気グルメ店は10:30〜20:00頃がピーク）"],
+      ["定休日", "年中無休（個別店舗により月曜休みあり）"],
+      ["グルメ・相場", "カップタッカンジョン(4,500ウォン〜)、手作りコロッケ(1,500ウォン〜)、カルグクス(6,000ウォン〜)"],
+      ["特徴", "全区間アーケード完備、マイ容器持参歓迎、望遠漢江公園まで徒歩12分"]
+    ],
+    jaCourseH2: "望遠市場＆漢江ピクニック午後コース",
+    jaCourseItems: [
+      "<strong>14:00 · 望遠駅2番出口→食べ歩き買い物：</strong> タッカンジョンやコロッケ、フルーツをテイクアウト。",
+      "<strong>15:30 · 望理団通りカフェ巡り：</strong> 市場すぐ横のおしゃれ雑貨店やカフェへ。",
+      "<strong>17:00 · 望遠漢江公園で夕暮れピクニック：</strong> 徒歩約12分で漢江の芝生に到着します。"
+    ],
+    jaFaqs: [
+      ["市場で買った食べ物をそのまま漢江公園へ持って行けますか？", "はい。市場西側から徒歩10〜12分の歩行者用トンネルを抜ければすぐ望遠漢江公園に出られます。"],
+      ["カード決済は使えますか？", "ほとんどの店舗でクレジットカードやモバイル決済が利用可能です。"]
+    ],
+    zhName: "望远市场",
+    zhKicker: "麻浦区 · 串联望理团路与汉江公园的人气潮流市场",
+    zhH1: "望远市场人气打卡攻略：<br>网红炸鸡块与汉江野餐必逛地",
+    zhSub: "年轻活力与传统市井美味完美结合的麻浦宝藏市场",
+    zhMeta: "地铁6号线望远站2号出口步行5分钟",
+    zhCap: "汇聚手工可乐饼与甜辣炸鸡块的麻浦望远市场",
+    zhSections: [
+      { h2: "1. 望远市场备受欢迎的秘密", p: ["干净明亮的全顶棚通道、贴心的外卖小份装以及紧邻网红望理团路与望远汉江公园的地理优势，让这里成为韩国年轻人最常光顾的传统市场。"] },
+      { h2: "2. 排队也要吃的招牌美味", p: ["<ul><li><strong>QS甜辣炸鸡块：</strong> 多种口味外酥里嫩，装进纸杯边走边吃超方便。</li><li><strong>现炸手工可乐饼：</strong> 土豆、杂菜、披萨口味只需1,500韩元起。</li><li><strong>手工刀切面：</strong> 几千韩元就能吃上一大碗暖胃热汤面。</li></ul>"] }
+    ],
+    zhTable: [
+      ["位置与地铁", "首尔市麻浦区浦银路8街7 · 6号线望远站2号口步行5分钟"],
+      ["营业时间", "09:00 – 21:00（热门小吃店 10:30 – 20:00）"],
+      ["休息日", "全年无休（个别店铺周一不定休）"],
+      ["代表美食与价格", "炸鸡块(4,500韩元起)、手工可乐饼(1,500韩元起)、刀切面(6,000韩元起)"],
+      ["特色亮点", "全路段顶棚遮雨、支持自带餐盒、步行12分钟可达望远汉江公园"]
+    ],
+    zhCourseH2: "望远市场与汉江野餐午后路线",
+    zhCourseItems: [
+      "<strong>14:00 · 望远站2号口进场扫街：</strong> 打包炸鸡块、可乐饼、水果杯与紫菜包饭。",
+      "<strong>15:30 · 望理团路文创咖啡探店：</strong> 顺道逛逛市场外围的手作杂货小店。",
+      "<strong>17:00 · 望远汉江公园日落野餐：</strong> 步行10余分钟穿过通道即抵江畔草坪。"
+    ],
+    zhFaqs: [
+      ["可以买完食物直接走路去汉江公园吗？", "可以！从市场西侧步行约10~12分钟穿过望远通道即可到达汉江公园草坪。"],
+      ["市场里都能刷卡吗？", "绝大部分摊位均可使用信用卡与移动支付。"]
+    ]
+  });
+
+  GUIDE_DATA["gyeongdong.html"] = makeMarketGuidePack({
+    enName: "Gyeongdong Market",
+    enKicker: "Dongdaemun-gu · Herbal Medicine Hub & Starbucks Gyeongdong 1960",
+    enH1: "Gyeongdong Market & Yangnyeongsi Guide:<br>Traditional Wellness Meets Retro Cafes",
+    enSub: "From Korea's largest herbal medicine market to an iconic cafe inside a 1960s cinema.",
+    enMeta: "Subway: Line 1 Jegi-dong Station Exit 2 (2 min walk)",
+    enCap: "Aromatic herbal lanes and the retro Starbucks Gyeongdong 1960 theater cafe",
+    enSections: [
+      { h2: "1. Korea's Herbal Medicine Capital (Seoul Yangnyeongsi)", p: ["Adjacent to Gyeongdong Market lies Seoul Yangnyeongsi, handling roughly 70% of the nation's traditional herbs—ginseng, jujubes, astragalus, and medicinal roots—alongside the Seoul K-Medi Center offering herbal foot baths."] },
+      { h2: "2. The Retro Cinema Cafe: Starbucks Gyeongdong 1960", p: ["Hidden inside a former 1960s movie theater on the 3rd–4th floor of the main building, Starbucks Gyeongdong 1960 preserves the sloped theater seating, warm projectors, and nostalgic Goldstar Refreshment Center pop-up next door."] }
+    ],
+    enTable: [
+      ["Location & Subway", "3 Gosanja-ro 36-gil, Dongdaemun-gu · Line 1 Jegi-dong Stn Exit 2"],
+      ["Opening Hours", "Herbal & produce stalls 08:30 – 19:00 / Starbucks Gyeongdong 1960 09:00 – 21:30"],
+      ["Closed Days", "Many wholesale herbal/produce shops close 1st & 3rd Sundays (Main mall open daily)"],
+      ["Highlights", "Starbucks Gyeongdong 1960, Goldstar Refreshment Center, Whole fried chicken & tteokbokki"],
+      ["Wellness Stops", "Seoul K-Medi Center (foot bath & tea), Korea's largest ginseng & herb market"]
+    ],
+    enCourseH2: "Gyeongdong Market & Yangnyeongsi Half-Day Route",
+    enCourseItems: [
+      "<strong>11:00 AM · Jegi-dong Stn Exit 2 → Seoul K-Medi Center:</strong> Relax with an herbal foot soak and explore Yangnyeongsi.",
+      "<strong>1:00 PM · Whole Chicken Alley & Youth Mall Lunch:</strong> Enjoy crispy market chicken or tteokbokki.",
+      "<strong>2:30 PM · Starbucks Gyeongdong 1960:</strong> Sip coffee inside the restored 1960s theater auditorium."
+    ],
+    enFaqs: [
+      ["How do I find Starbucks Gyeongdong 1960?", "Enter Gyeongdong Market Main Building (Gate 3 or 4) and take the stairs up to floors 3–4—look for the Goldstar retro sign."],
+      ["Are herbal shops open on Sundays?", "Many wholesale herb stores rest on the 1st and 3rd Sundays, though the main building and cafes stay open daily."]
+    ],
+    jaName: "京東市場",
+    jaKicker: "東大門区 · ソウル薬令市とレトロ劇場カフェの共演",
+    jaH1: "京東市場＆ソウル薬令市ガイド：<br>韓方の香りと話題の劇場カフェ巡り",
+    jaSub: "韓国最大級の韓方市場と1960年代映画館を改装した注目スポット",
+    jaMeta: "地下鉄1号線 祭基洞駅 2番出口 徒歩2分",
+    jaCap: "韓方の香りと『スターバックス京東1960』が共存する京東市場",
+    jaSections: [
+      { h2: "1. 韓国韓方の中心：ソウル薬令市", p: ["全国の韓方薬材の約7割が取引される巨大市場。高麗人参やナツメ、薬膳茶が並び、ソウル韓方振興センターでは足湯体験も楽しめます。"] },
+      { h2: "2. 話題のレトロスポット：スターバックス京東1960", p: ["1960年代の『京東劇場』をそのまま活かした階段状客席と、隣に併設されたレトロ家電空間『金星電波社リフレッシュセンター』がSNSで大人気です。"] }
+    ],
+    jaTable: [
+      ["場所・地下鉄", "ソウル特別市東大門区古山子路36キル3 · 1号線 祭基洞駅2番出口 徒歩2分"],
+      ["営業時間", "薬令市・青果市場 08:30〜19:00 / スターバックス京東1960 09:00〜21:30"],
+      ["定休日", "第1・第3日曜に休業する卸売店多数（本館モールは年中無休）"],
+      ["注目スポット", "スターバックス京東1960、金星電波社、昔ながらの丸鶏揚げ・トッポッキ"],
+      ["体験", "ソウル韓方振興センター（足湯体験）、高麗人参・韓方薬材問屋街"]
+    ],
+    jaCourseH2: "京東市場＆薬令市 半日コース",
+    jaCourseItems: [
+      "<strong>11:00 · 祭基洞駅2番出口→ソウル韓方振興センター：</strong> 足湯体験と薬令市の街並みを見学。",
+      "<strong>13:00 · 丸鶏揚げ・青年モールでランチ：</strong> 市場ならではの香ばしいグルメを味わいます。",
+      "<strong>14:30 · スターバックス京東1960でコーヒータイム：</strong> 劇場の面影残る空間でひと休み。"
+    ],
+    jaFaqs: [
+      ["スターバックス京東1960への行き方は？", "京東市場本館（3・4番ゲート付近）の階段で3〜4階へ上がると、金星電波社の奥に入り口があります。"],
+      ["日曜日も営業していますか？", "第1・3日曜日は休む問屋が多いですが、本館やカフェは年中無休で開いています。"]
+    ],
+    zhName: "京东市场",
+    zhKicker: "东大门区 · 首尔药令市与复古剧院咖啡馆的完美碰撞",
+    zhH1: "京东市场与首尔药令市指南：<br>浓郁药香与百年复古剧院之旅",
+    zhSub: "打卡全韩最大韩方药材集散地与1960年代老电影院改造的网红星巴克",
+    zhMeta: "地铁1号线祭基洞站2号出口步行2分钟",
+    zhCap: "药材香气与星巴克京东1960剧院咖啡馆共存的京东市场",
+    zhSections: [
+      { h2: "1. 韩国韩药材的中心：首尔药令市", p: ["紧邻京东市场的药令市集散了韩国约七成的韩方药材，人参、红枣、黄芪一应俱全，旁边的首尔韩方振兴中心还能体验养生足浴。"] },
+      { h2: "2. 必打卡新地标：星巴克京东1960店", p: ["由1960年代的“京东剧场”改造而成，保留了阶梯式影厅结构与复古灯光，旁边的金星电波社体验空间也极适合拍照。"] }
+    ],
+    zhTable: [
+      ["位置与地铁", "首尔市东大门区古山子路36街3 · 1号线祭基洞站2号口步行2分钟"],
+      ["营业时间", "药材果蔬摊 08:30 – 19:00 / 星巴克京东1960 09:00 – 21:30"],
+      ["休息日", "许多药材批发店每月第1·3个周日休息（主商城全年无休）"],
+      ["人气亮点", "星巴克京东1960、金星电波社刷新中心、传统炸整鸡、清凉里炒年糕"],
+      ["体验推荐", "首尔韩方振兴中心（草药足浴）、全韩最大人参药材一条街"]
+    ],
+    zhCourseH2: "京东市场与药令市半日游路线",
+    zhCourseItems: [
+      "<strong>11:00 · 祭基洞站2号口→韩方振兴中心：</strong> 先做一次草药足浴，再逛药令市。",
+      "<strong>13:00 · 炸鸡巷或青年美食区午餐：</strong> 品尝地道市场老味道。",
+      "<strong>14:30 · 星巴克京东1960店下午茶：</strong> 坐在复古阶梯影厅座位里喝咖啡休息。"
+    ],
+    zhFaqs: [
+      ["星巴克京东1960店具体怎么找？", "进入京东市场本馆（3号或4号门附近），走楼梯上到3~4楼看到金星电波社招牌即是入口。"],
+      ["周日去也能逛吗？", "部分药材批发店第1·3周日休息，但主商城和星巴克等店铺每日照常营业。"]
+    ]
+  });
+
+  // Remaining 10 market guides + 4 stories (full concise, accurate multi-language translations)
+  const EXTRA_GUIDES_SPEC = [
+    ["garak.html", "Garak Market", "Songpa-gu · Korea's Largest Agricultural & Marine Wholesale Market", "Garak Market & Garak Mall Guide:<br>Fresh Sashimi & Wholesale Produce Tips", "Subway: Line 3 & 8 Garak Market Stn Exit 2 & 2-1", "Fresh seasonal fruits, vegetables, and seafood gathered at Garak Market",
+      [["1. From Wholesale Hub to Modern Garak Mall", "Garak Mall offers air-conditioned 1F retail halls for seafood, meat, and fruit alongside convenient 3F restaurants."], ["2. Smart Seafood & Produce Shopping Tips", "Compare sashimi prices on 1F before dining on 3F, or grab seasonal boxed fruits and kimchi vegetables at wholesale savings."]],
+      [["Location & Subway", "932 Yangjae-daero, Songpa-gu · Line 3 & 8 Garak Market Stn Exit 2"], ["Hours", "Garak Mall retail 07:00–22:00 / Dining 10:00–22:00"], ["Highlights", "Seasonal sashimi, King crab, Hanwoo beef, boxed wholesale fruit"], ["Parking", "Large underground/surface parking with purchase validation"]],
+      "可楽市場", "松坡区 · 韓国最大の農水産物総合卸売市場", "可楽市場（可楽モール）完全攻略：<br>刺身テイクアウト＆果物ショッピング", "地下鉄3・8号線 可楽市場駅 2・2-1番出口すぐ", "旬の果物や野菜・海産物が集まる松坡区・可楽市場",
+      [["1. 快適な複合グルメ空間『可楽モール』", "1階の鮮魚・精肉・青果売場と3階食堂街が一体となり、観光客でも気軽に利用できます。"], ["2. 賢い刺身＆青果ショッピング", "1階で買った刺身を3階で味わったり、旬の箱売りフルーツをリーズナブルに購入できます。"]],
+      [["場所・地下鉄", "松坡区良才大路932 · 3・8号線 可楽市場駅2番出口すぐ"], ["営業時間", "可楽モール販売棟 07:00〜22:00 / 食堂街 10:00〜22:00"], ["名物", "旬の刺身盛り合わせ、タラバガニ、韓牛、箱売り果物"], ["駐車場", "大型駐車場完備（購入金額に応じ割引券あり）"]],
+      "可乐市场", "松坡区 · 韩国最大农水产综合批发市场", "可乐市场（可乐商城）攻略：<br>海鲜刺身打包与实惠果蔬采购", "地铁3·8号线可乐市场站2·2-1号出口即达", "汇聚时令水果蔬菜与生鲜海产的松坡区可乐市场",
+      [["1. 现代化舒适的综合购物空间——可乐商城", "一楼集中海鲜、肉类与果蔬零售，三楼设有多家餐厅，空调暖气完备十分好逛。"], ["2. 海鲜与果蔬高性价比买法", "可以在1楼挑好鲜鱼切盘带走或上3楼加工，也能按箱采购新鲜又实惠的时令水果。"]],
+      [["位置与地铁", "松坡区良才大路932 · 3·8号线可乐市场站2号口即达"], ["营业时间", "可乐商城卖场 07:00–22:00 / 餐饮区 10:00–22:00"], ["代表商品", "时令生鱼片拼盘、帝王蟹、韩牛、整箱时令水果"], ["停车便利", "大型立体停车场（购物可领取停车优惠券）"]]
+    ],
+    ["dongdaemun.html", "Dongdaemun Complex Market", "Jongno-gu · Giant 5-Floor Fabric, Craft & Accessory Mecca", "Dongdaemun Market Guide:<br>Treasure Hunting at the Heart of K-Fashion", "Subway: Line 1 & 4 Dongdaemun Stn Exit 8 & 9 (connected)", "Five floors packed with fabrics and DIY jewelry accessories",
+      [["1. DIY Crafters' Paradise: 5F Accessory Hall", "Buildings A, B, and C on the 5th floor carry tens of thousands of beads, keyring charms, chains, and hair accessories sold individually or wholesale."], ["2. Fabrics & Dakhanmari Alley Nearby", "Browse curtain fabrics on 2F–4F and finish with whole boiled chicken soup in nearby Dakhanmari Alley."]],
+      [["Location & Subway", "266 Jong-ro, Jongno-gu · Line 1 & 4 Dongdaemun Stn Exit 8 & 9"], ["Hours", "Fabrics 08:00–18:00 / 5F Accessories 09:30–19:00 (Sat ~17:00)"], ["Closed Days", "Closed every Sunday across all halls"], ["Nearby Food", "Grilled Fish Alley, Jin Ok-hwa Dakhanmari, Gwangjang Market (5 min walk)"]],
+      "東大門総合市場", "鐘路区 · Kファッション＆ハンドメイド資材の巨大拠点", "東大門総合市場 完全攻略：<br>5階アクセサリー資材＆生地宝探し", "地下鉄1・4号線 東大門駅 8・9番出口直結", "生地やアクセサリーパーツが5層を埋め尽くす東大門総合市場",
+      [["1. ハンドメイド好きの聖地：5階アクセサリー館", "A・B・C棟の5階にはビーズ・キーホルダー金具・パーツが数万点以上並び、1個から購入できます。"], ["2. 生地選びとタッカンマリ横丁", "1〜4階の寝具・生地を見た後は、徒歩すぐのタッカンマリ横丁で絶品鶏鍋がおすすめです。"]],
+      [["場所・地下鉄", "鐘路区鐘路266 · 1・4号線 東大門駅8・9番出口地下直結"], ["営業時間", "生地 08:00〜18:00 / 5階アクセサリー 09:30〜19:00（土曜〜17:00）"], ["定休日", "毎週日曜日 全館休業"], ["周辺グルメ", "焼き魚横丁、タッカンマリ横丁、広蔵市場（徒歩5分）"]],
+      "东大门综合市场", "钟路区 · K-Fashion与手作DIY爱好者的巨大仓库", "东大门综合市场攻略：<br>5楼饰品配件淘宝与面料圣地", "地铁1·4号线东大门站8·9号口地下直连", "五层楼满载布料面料与饰品零件的东大门综合市场",
+      [["1. 手作达人天堂：5楼饰品配件大卖场", "A·B·C栋5层汇集海量串珠、钥匙扣挂件与DIY耳饰配件，大部分店铺支持散买。"], ["2. 逛完面料去吃一只鸡", "逛完1~4楼布艺床品区后，步行几分钟即可前往东大门“一只鸡”美食胡同和烤鱼巷。"]],
+      [["位置与地铁", "钟路区钟路266 · 1·4号线东大门站8·9号口直达"], ["营业时间", "面料区 08:00–18:00 / 5楼饰品区 09:30–19:00（周六~17:00）"], ["休息日", "每周日全馆公休"], ["附近美食", "东大门烤鱼胡同、陈玉华奶奶一只鸡、广藏市场（步行5分钟）"]]
+    ],
+    ["majang.html", "Majang Meat Market", "Seongdong-gu · Seoul's Premier 1++ Hanwoo Beef Hub", "Majang Meat Market Complete Guide:<br>Direct Hanwoo Beef Shopping & Grill Tips", "Subway: Line 5 Majang Stn Exit 2 / Line 2 Yongdu Stn Exit 4", "Prime Hanwoo cuts, beef tartare, and butcher shops lining Majang Market",
+      [["1. 60 Years of Direct Meat Distribution", "Majang supplies top-grade 1++ Korean Hanwoo beef at up to 20–30% less than downtown restaurants."], ["2. Butcher Purchase + 2F Charcoal Grill", "Buy assorted cuts (ribeye, chuck flap, beef tartare) at 1F butcher shops and grill them upstairs or in the cozy Meat Alley."]],
+      [["Location & Subway", "53 Majang-ro 33-gil, Seongdong-gu · Line 5 Majang Stn Exit 2"], ["Hours", "Butcher shops 08:00–21:00 / Grill halls 11:00–22:30"], ["Format", "1F butcher direct purchase + 2F/nearby charcoal table-setting grill"], ["Must-Try", "1++ Hanwoo ribeye platter, fresh yukhoe, short-rib strips"]],
+      "馬場畜産物市場", "城東区 · 圧倒的な鮮度とコスパの韓牛聖地", "馬場畜産物市場 完全攻略：<br>韓牛直売購入＆炭火焼肉のコツ", "地下鉄5号線 馬場駅2番出口 / 2号線 龍頭駅4番出口", "最高級韓牛やユッケ・精肉店がずらりと並ぶ馬場畜産物市場",
+      [["1. 60年の歴史を持つ韓牛流通の中心地", "最高級1++韓牛を一般焼肉店より2〜3割ほどリーズナブルに購入できます。"], ["2. 1階精肉店購入＋2階炭火焼レストラン", "1階でロースやカルビなどお好みの部位を買い、上の炭火焼店で席料を払って焼き立てを楽しめます。"]],
+      [["場所・地下鉄", "城東区馬場路33キル53 · 5号線 馬場駅2番出口"], ["営業時間", "精肉店 08:00〜21:00 / 焼肉食堂 11:00〜22:30"], ["利用スタイル", "1階精肉直売＋2階・周辺炭火焼店（席料制）"], ["おすすめ", "韓牛盛り合わせ、当日処理ユッケ、特上カルビ"]],
+      "马场洞畜产品市场", "城东区 · 鲜度与性价比俱佳的顶级韩牛圣地", "马场洞畜产品市场攻略：<br>韩牛现买现烤与炭火餐厅指南", "地铁5号线马场站2号口 / 2号线龙头站4号口", "摆满顶级韩牛、生拌牛肉与肉铺的马场洞畜产品市场",
+      [["1. 60年历史的首都圈肉类流通中心", "可以比普通烤肉店实惠约20%~30%的价格买到顶级1++韩牛。"], ["2. 一楼买肉 + 二楼炭火烤肉店", "在一楼肉铺挑选雪花肋眼、牛里脊或生拌牛肉后，直接到二楼或美食巷烤肉店付餐位费开烤。"]],
+      [["位置与地铁", "城东区马场路33街53 · 5号线马场站2号口"], ["营业时间", "肉铺 08:00–21:00 / 炭火烤肉店 11:00–22:30"], ["吃法贴士", "1楼肉铺现挑现切 + 2楼/附近炭火餐厅现烤"], ["招牌推荐", "1++韩牛拼盘、当日鲜切生拌牛肉、牛肋条"]]
+    ],
+    ["pungmul.html", "Seoul Folk Flea Market", "Dongdaemun-gu · Indoor Retro Youth Street & Antiques", "Seoul Folk Flea Market Guide:<br>1970s–80s Retro Street & Antiques", "Subway: Line 1 & 2 Sinseol-dong Stn Exit 9 & 10 (3 min walk)", "Indoor antiques, vintage goods, and retro alleys at Seoul Folk Flea Market",
+      [["1. Living Museum Continuing Hwanghak-dong Tradition", "Two climate-controlled floors filled with brassware, folk crafts, vintage watches, vinyl LPs, and retro cameras."], ["2. 2F 'Cheongchun 1-beonga' Retro Photo Street", "Stroll recreated 1970s–80s Korean comic shops, tailor studios, and old coffeehouses—admission is completely free."]],
+      [["Location & Subway", "21 Cheonho-daero 4-gil, Dongdaemun-gu · Line 1 & 2 Sinseol-dong Stn Exit 9"], ["Hours", "10:00 – 19:00 (Food court ~20:00)"], ["Closed Days", "2nd & 4th Tuesdays (Open weekends!)"], ["Admission", "Free entry across all floors, indoor heating & A/C"]],
+      "ソウル風物市場", "東大門区 · 1970〜80年代レトロが息づく屋内万屋市場", "ソウル風物市場 完全攻略：<br>青春1番街レトロ体験＆骨董品探し", "地下鉄1・2号線 新設洞駅 9・10番出口 徒歩3分", "全国の骨董品やレトロ雑貨が集まるソウル風物市場",
+      [["1. 黄鶴洞の系譜を継ぐ生きた博物館", "冷暖房完備の屋内1・2階に民芸品、レコード、ヴィンテージカメラがぎっしり並びます。"], ["2. 2階『青春1番街』無料フォトスポット", "1970〜80年代の韓国の街並み・理髪店・漫画喫茶が再現され、入場無料で撮影を楽しめます。"]],
+      [["場所・地下鉄", "東大門区千戸大路4キル21 · 1・2号線 新設洞駅9番出口 徒歩3分"], ["営業時間", "10:00〜19:00（食堂街〜20:00）"], ["定休日", "毎月第2・第4火曜日（土日営業）"], ["入場料", "無料（全区間屋内・冷暖房完備）"]],
+      "首尔风物市场", "东大门区 · 珍藏70~80年代回忆的室内复古万象市场", "首尔风物市场完全攻略：<br>青春1番街怀旧街景与古玩淘宝", "地铁1·2号线新设洞站9·10号口步行3分钟", "满载复古物件与传统手工艺品的首尔风物市场",
+      [["1. 延续黄鹤洞老市场文脉的室内博物馆", "全室内冷暖空调环境，两层楼汇集民俗工艺品、旧黑胶唱片、老相机与铜器古玩。"], ["2. 二楼“青春1番街”免费复古打卡街", "高度还原上世纪七八十年代的韩国老街、漫画屋与照相馆，免费参观拍照。"]],
+      [["位置与地铁", "东大门区千户大路4街21 · 1·2号线新设洞站9号口步行3分钟"], ["营业时间", "10:00 – 19:00（美食区至 20:00）"], ["休息日", "每月第2·第4个周二（周末照常营业）"], ["门票费用", "完全免费，全室内恒温好逛"]]
+    ],
+    ["yeongdong.html", "Yeongdong Traditional Market", "Gangnam-gu · Cozy After-Work Food Alley in Nonhyeon", "Yeongdong Market Guide:<br>Gangnam's Tasty Evening & Jokbal Alley", "Subway: Line 7 & Shinbundang Nonhyeon Stn Exit 2 / Line 9 Sinnonhyeon Stn Exit 3", "Bustling evening food alley in the heart of Gangnam Nonhyeon-dong",
+      [["1. A Friendly Alley Hidden Behind Gangnam-daero", "Steps from sleek office towers, Yeongdong Traditional Market thrives with casual jokbal (braised pork trotters), sizzling jeon pancakes, and street tteokbokki."], ["2. Great Evening Atmosphere & Value", "Come after 5:00 PM when office workers fill cozy pocha-style pubs at prices far friendlier than nearby Gangnam hotspots."]],
+      [["Location & Subway", "20 Gangnam-daero 128-gil, Gangnam-gu · Nonhyeon Stn Exit 2 / Sinnonhyeon Exit 3"], ["Hours", "Shops 09:00–21:00 / Evening eateries & pubs 16:00–24:00"], ["Must-Try", "Sliced jokbal, iron-griddle tteokbokki, chicken bites, jeon & gomtang"]],
+      "永東伝統市場", "江南区 · 高層ビル街の裏手に残る温かな市場", "永東伝統市場 完全攻略：<br>江南の夜を彩るコスパ抜群グルメ通り", "地下鉄 論峴駅2番出口 / 新論峴駅3番出口", "仕事帰りの会社員で賑わう江南・論峴洞の永東伝統市場",
+      [["1. 江南大通りの一本裏で見つける人情市場", "都心のオフィス街すぐそばで、名物王豚足・鉄板トッポッキ・チヂミを気軽に楽しめます。"], ["2. 会社帰りの夜グルメ天国", "夕方以降は居酒屋や屋台風の食堂が深夜まで賑わいます。"]],
+      [["場所・地下鉄", "江南区江南大路128キル20 · 論峴駅2番 / 新論峴駅3番出口"], ["営業時間", "商店 09:00〜21:00 / 飲食店・居酒屋 16:00〜24:00"], ["代表グルメ", "王豚足、鉄板トッポッキ、タッカンジョン、チヂミ"]],
+      "永东传统市场", "江南区 · 繁华高楼旁充满烟火气的江南夜巷", "永东传统市场完全攻略：<br>江南上班族最爱的平价美食街", "地铁论岘站2号口 / 新论岘站3号口", "下班后人声鼎沸的江南论岘洞永东传统市场",
+      [["1. 藏在江南大道背后的治愈系老巷", "步行几步即可从摩天大楼切换进猪蹄、铁板辣炒年糕、煎饼香味四溢的老街。"], ["2. 晚上更热闹的江南平价深夜食堂", "傍晚4点到深夜24点美食街与大排档氛围感十足，价格远比江南主街实惠。"]],
+      [["位置与地铁", "江南区江南大路128街20 · 论岘站2号口 / 新论岘站3号口"], ["营业时间", "普通店铺 09:00–21:00 / 美食排档 16:00–24:00"], ["推荐美味", "大王猪蹄、铁板炒年糕、甜辣炸鸡块、韩式煎饼"]]
+    ],
+    ["jungang.html", "Seoul Jungang Market", "Jung-gu (Sindang) · Classic Grain Alley Meets Hipdang-dong Nights", "Seoul Jungang Market Guide:<br>Traditional Rice Alleys & Trendy Sindang Nights", "Subway: Line 2 & 6 Sindang Stn Exit 1 & 2 (2 min walk)", "Historic rice warehouses, banchan shops, and trendy night pubs at Seoul Jungang Market",
+      [["1. One of Seoul's Historic Big Three Markets", "Once standing alongside Namdaemun and Dongdaemun as a grain and dried-seafood powerhouse, today it blends longtime banchan & fishcake shops with vibrant new spots."], ["2. Street Eats by Day, 'Hipdang-dong' by Night", "Enjoy handmade fishcakes, barley rice, and spicy pork tripe (gopchang) in the market, then explore retro-chic cafes and wine bars in Hipdang-dong or Sindang Tteokbokki Town."]],
+      [["Location & Subway", "36 Toegye-ro 85-gil, Jung-gu · Line 2 & 6 Sindang Stn Exit 1 & 2"], ["Hours", "Daytime shops 08:00–20:00 / Night pubs & gopchang 16:00–24:00"], ["Must-Try", "Al-gopchang, barley rice, fishcake skewers, nearby Sindang tteokbokki"]],
+      "ソウル中央市場", "中区・新堂洞 · 3大市場の歴史と『ヒップ堂洞』の融合", "ソウル中央市場 完全攻略：<br>老舗の麦ご飯と話題のナイトスポット", "地下鉄2・6号線 新堂駅 1・2番出口 徒歩2分", "昔ながらの米穀店とトレンド酒場が共存するソウル中央市場",
+      [["1. かつてのソウル3大市場の面影", "戦後の糧穀・海産物問屋から始まり、今はお惣菜や練り物店が充実した生活市場です。"], ["2. 昼は老舗グルメ、夜は『ヒップ堂洞』", "名物麦ご飯やコプチャンを味わった後、おしゃれなカフェやワインバー巡りも楽しめます。"]],
+      [["場所・地下鉄", "中区退渓路85キル36 · 2・6号線 新堂駅1・2番出口 徒歩2分"], ["営業時間", "一般店舗 08:00〜20:00 / コプチャン・居酒屋 16:00〜24:00"], ["代表グルメ", "豚ホルモン(コプチャン)、手作り練り物、麦ご飯、新堂洞トッポッキ"]],
+      "首尔中央市场", "中区新堂洞 · 老字号米粮行与潮玩“Hip堂洞”的融合", "首尔中央市场完全攻略：<br>老店大麦饭与新堂洞夜色漫步", "地铁2·6号线新堂站1·2号出口步行2分钟", "兼顾传统小菜米行与潮流小酒馆的首尔中央市场",
+      [["1. 曾与南大门·东大门齐名的首尔三大市场", "保留着大米谷物批发、手工鱼饼和腌制小菜老店，充满怀旧市井味道。"], ["2. 白天逛早市，夜晚打卡“Hip堂洞”", "白天吃大麦饭和烤猪肥肠，入夜后周边改造的特色咖啡馆与清酒吧气氛极佳。"]],
+      [["位置与地铁", "中区退溪路85街36 · 2·6号线新堂站1·2号口步行2分钟"], ["营业时间", "日常商铺 08:00–20:00 / 烤肠夜宵店 16:00–24:00"], ["招牌推荐", "烤猪小肠、大麦饭、手工鱼饼串、附近新堂洞即食炒年糕街"]]
+    ],
+    ["suyu.html", "Suyu Market", "Gangbuk-gu · Northern Seoul's Giant Everyday Food Market", "Suyu Market Complete Guide:<br>Affordable Eats Before & After Bukhansan", "Subway: Line 4 Mia Stn Exit 8 / Suyu Stn Exit 1", "Fresh ingredients and hearty snacks across Gangbuk's Suyu Market",
+      [["1. Three Connected Markets in One Giant Kitchen", "Suyu Traditional, Jaerae, and Maeul Markets connect seamlessly along Dobong-ro, offering unbeatable everyday prices."], ["2. Sweet Skate Salad, Glutinous Twisted Donuts & Hiking Snacks", "Grab freshly fried kkwabaegi donuts, spicy hongeo-muchim (fermented skate salad), tteokbokki, and dumplings before heading to Bukhansan trails."]],
+      [["Location & Subway", "7 Dobong-ro 71-gil, Gangbuk-gu · Line 4 Mia Stn Exit 8 / Suyu Stn Exit 1"], ["Hours", "08:30 – 21:00 (Food alley ~22:00)"], ["Must-Try", "Skate salad, glutinous donuts, tteokgalbi, market fried chicken"]],
+      "水踰市場", "江北区 · 北漢山の麓に広がる江北最大の生活市場", "水踰市場 完全攻略：<br>コスパ抜群の名物ツイストドーナツ＆登山グルメ", "地下鉄4号線 弥阿駅8番出口 / 水踰駅1番出口", "新鮮な食材と温かいおやつが集まる江北区・水踰市場",
+      [["1. 3つの市場がつながる江北の巨大な台所", "水踰伝統・在来・マウル市場が一続きになり、リーズナブルな日常の買い物が楽しめます。"], ["2. 名物ホンオムチム＆モチモチ揚げパン", "北漢山ハイキングの前後におやきや餃子、揚げたてクァベギを買うのが定番です。"]],
+      [["場所・地下鉄", "江北区道峰路71キル7 · 4号線 弥阿駅8番 / 水踰駅1番出口"], ["営業時間", "08:30〜21:00（グルメ横丁〜22:00）"], ["代表グルメ", "エイの和え物、もち米クァベギ、トッカルビ、市場チキン"]],
+      "水逾市场", "江北区 · 北汉山脚下江北最大的生活美食市场", "水逾市场完全攻略：<br>爬山前后的高性价比麻花饺子之旅", "地铁4号线弥阿站8号口 / 水逾站1号口", "物美价廉充满生活气息的江北区水逾市场",
+      [["1. 三大市场连成一片的江北“大厨房”", "水逾传统、再来与村落市场相连，蔬菜生鲜与熟食小吃价格非常亲民。"], ["2. 辣拌鳐鱼、现炸糯米麻花与登山补给", "爬北汉山前后买上热腾腾的麻花、手工饺子和紫菜包饭，既实惠又管饱。"]],
+      [["位置与地铁", "江北区道峰路71街7 · 4号线弥阿站8号口 / 水逾站1号口"], ["营业时间", "08:30 – 21:00（小吃巷至 22:00）"], ["代表美食", "辣拌鳐鱼、糯米麻花与甜甜圈、肉饼、市场炸整鸡"]]
+    ],
+    ["yeongdeungpo.html", "Yeongdeungpo Traditional Market", "Yeongdeungpo-gu · 60-Year Sundaeguk Alley Near Times Square", "Yeongdeungpo Market Guide:<br>Hearty Pork Soup Alleys & Retro Charms", "Subway: Line 5 Yeongdeungpo Market Stn Exit 3 & 4", "Rich broth sundaeguk alleys and friendly shops at Yeongdeungpo Traditional Market",
+      [["1. A 1960s Alley Right Next to Modern Times Square", "Walk three minutes from Times Square's luxury malls and step straight into authentic old-school market lanes."], ["2. Legendary Sundaeguk & Mullae Art Village Pairing", "Warm up with steaming cauldron-simmered sundaeguk (blood sausage soup) and assorted boiled pork slices, then stroll over to Mullae Creation Village cafes."]],
+      [["Location & Subway", "237 Yeongdeungpo-ro, Yeongdeungpo-gu · Line 5 Yeongdeungpo Market Stn Exit 3 & 4"], ["Hours", "Shops 08:30–20:00 / Sundaeguk alley 07:00–22:00"], ["Nearby", "Times Square (3 min walk), Mullae Creation Village, Yeouido Park"]],
+      "永登浦伝統市場", "永登浦区 · 60年続く老舗スンデクッ横丁", "永登浦伝統市場 完全攻略：<br>大釜スンデクッとタイムズスクエア散策", "地下鉄5号線 永登浦市場駅 3・4番出口", "濃厚なスンデクッ横丁と昔ながらの商店街が並ぶ永登浦伝統市場",
+      [["1. 近代的モールのすぐ隣に残る1960年代の路地", "タイムズスクエアから徒歩3分で、懐かしさあふれる伝統市場の世界が広がります。"], ["2. 大釜で煮込む絶品スンデクッ横丁", "朝7時から開く老舗も多く、熱々のスンデクッの後は文来創作村のカフェ巡りもおすすめです。"]],
+      [["場所・地下鉄", "永登浦区永登浦路237一帯 · 5号線 永登浦市場駅3・4番出口"], ["営業時間", "一般店舗 08:30〜20:00 / スンデクッ横丁 07:00〜22:00"], ["周辺スポット", "タイムズスクエア（徒歩3分）、文来創作村、汝矣島漢江公園"]],
+      "永登浦传统市场", "永登浦区 · 时代广场旁延续60年的血肠汤胡同", "永登浦传统市场完全攻略：<br>浓香大锅血肠汤与文来洞漫步", "地铁5号线永登浦市场站3·4号出口", "浓郁大锅血肠汤与老字号铺面交织的永登浦传统市场",
+      [["1. 现代购物中心旁凝固时光的1960年代小巷", "从繁华的时代广场步行仅3分钟，就能走进充满浓郁烟火气的传统老巷。"], ["2. 大锅慢熬的地道血肠汤一条街", "清晨7点起就有老店营业，吃完暖身血肠汤和白切肉，还能顺路去文来洞艺术村喝咖啡。"]],
+      [["位置与地铁", "永登浦区永登浦路237一带 · 5号线永登浦市场站3·4号口"], ["营业时间", "常规商铺 08:30–20:00 / 血肠汤胡同 07:00–22:00"], ["周边顺游", "永登浦时代广场（步行3分钟）、文来创作村、汝矣岛汉江公园"]]
+    ],
+    ["jayang.html", "Jayang Traditional Market", "Gwangjin-gu · Clean Smart Market Next to Ttukseom Han River Park", "Jayang Market Complete Guide:<br>Twisted Donuts, Chicken Bites & Riverside Picnics", "Subway: Line 2 Guui Stn Exit 4 / Line 7 Jayang Stn", "Clean covered lanes and beloved snack shops at Jayang Traditional Market",
+      [["1. Clean, Smart & Picnic-Ready", "Equipped with neat arcades and local delivery support, Jayang Market is a top stop before heading to Ttukseom Hangang Park."], ["2. Unbeatable Prices on Snacks & Hand-Cut Noodles", "Pick up crispy handmade dakgangjeong, sugar-dusted twisted donuts, croquettes, and 5,000-KRW bowlfuls of fresh kalguksu."]],
+      [["Location & Subway", "39 Jayang-ro 13-gil, Gwangjin-gu · Line 2 Guui Stn Exit 4 / Line 7 Jayang Stn"], ["Hours", "09:00 – 21:00 (popular snack shops sometimes sell out early)"], ["Must-Try", "Handmade chicken bites, twisted donuts, 4k–6k KRW kalguksu, jeon"]],
+      "紫陽伝統市場", "広津区 · トゥクソム漢江公園そばの清潔なグルメ市場", "紫陽伝統市場 完全攻略：<br>コスパ最強のクァベギ＆漢江ピクニック", "地下鉄2号線 九宜駅4番出口 / 7号線 紫陽駅", "整ったアーケードと人情味あるおやつ店が並ぶ紫陽伝統市場",
+      [["1. 清潔で便利なスマート伝統市場", "歩きやすい通路で、トゥクソム漢江公園へピクニックに行く前の買い出しにぴったりです。"], ["2. 驚き価格の揚げたておやつ＆カルグクス", "モチモチのクァベギやタッカンジョン、4〜6千ウォン台の手打ちカルグクスが大人気。"]],
+      [["場所・地下鉄", "広津区紫陽路13キル39 · 2号線 九宜駅4番 / 7号線 紫陽駅"], ["営業時間", "09:00〜21:00（人気おやつ店は夕方早めの売り切れ注意）"], ["代表グルメ", "手作りタッカンジョン、もち米クァベギ、4〜6千ウォン台カルグクス"]],
+      "紫阳传统市场", "广广津区 · 纛岛汉江公园旁干净好逛的智能市场", "紫阳传统市场完全攻略：<br>麻花炸鸡块与汉江野餐必逛站", "地铁2号线九宜站4号口 / 7号线紫阳站", "整洁干净、小吃实惠美味的广津区紫阳传统市场",
+      [["1. 整洁便捷的社区友好型传统市场", "通道明亮整洁，支付方式多样，是去纛岛汉江公园野餐前采购零食的理想起点。"], ["2. 高性价比手擀刀切面与现炸麻花", "手工炸鸡块、香甜糯米麻花、可乐饼以及4~6千韩元一碗的刀切面深受街坊喜爱。"]],
+      [["位置与地铁", "广津区紫阳路13街39 · 2号线九宜站4号口 / 7号线紫阳站"], ["营业时间", "09:00 – 21:00（热门小吃店傍晚可能提前售罄）"], ["代表美食", "手工炸鸡块、糯米麻花可乐饼、平价现煮刀切面、煎饼"]]
+    ],
+    ["amsa.html", "Amsa Comprehensive Market", "Gangdong-gu · Neighborhood Banchan, Tteokgalbi & Prehistoric Walk", "Amsa Market Complete Guide:<br>Homemade Side Dishes & Prehistoric Park Route", "Subway: Line 8 Amsa Stn Exit 1 & 4 (3 min walk)", "Spacious aisles filled with homemade Korean side dishes and grilled tteokgalbi",
+      [["1. Wide, Welcoming Aisles Full of Daily Warmth", "Spacious paths even with strollers or grocery carts make Amsa Market a beloved neighborhood favorite in eastern Seoul."], ["2. Homemade Banchan Heaven + Amsa Prehistoric Site", "Stock up on 60+ varieties of fresh banchan, sizzling charcoal tteokgalbi, and chicken bites before walking over to the Neolithic Amsa Prehistoric Site and Gwangnaru Hangang Park."]],
+      [["Location & Subway", "25 Sangam-ro 11-gil, Gangdong-gu · Line 8 Amsa Stn Exit 1 & 4"], ["Hours", "09:00 – 21:00 (banchan/deli shops ~20:30)"], ["Nearby", "Seoul Amsa-dong Prehistoric Site, Gwangnaru Hangang Park"]],
+      "岩寺総合市場", "江東区 · 広くて歩きやすい手作り惣菜と人情の市場", "岩寺総合市場 完全攻略：<br>絶品トッカルビ＆先史遺跡公園散歩", "地下鉄8号線 岩寺駅 1・4番出口 徒歩3分", "広い通路と丁寧な手作りおかずが並ぶ江東区・岩寺総合市場",
+      [["1. 広々として毎日通いたくなる生活密着市場", "通路が広く買い物カートでも歩きやすいため、家族連れの週末お出かけにもぴったりです。"], ["2. 手作りおかず＆トッカルビと先史遺跡コース", "焼きたてのトッカルビや60種以上のお惣菜を買って、近くの岩寺洞先史遺跡や広ナル漢江公園へ出かけましょう。"]],
+      [["場所・地下鉄", "江東区上岩路11キル25 · 8号線 岩寺駅1・4番出口 徒歩3分"], ["営業時間", "09:00〜21:00"], ["周辺スポット", "ソウル岩寺洞遺跡（新石器時代遺跡）、広ナル漢江公園"]],
+      "岩寺综合市场", "江东区 · 通道宽敞充满人情味的手工小菜市场", "岩寺综合市场完全攻略：<br>手打肉饼与岩寺洞史前遗址亲子游", "地铁8号线岩寺站1·4号口步行3分钟", "环境舒适、摆满地道家常小菜的江东区岩寺综合市场",
+      [["1. 宽敞整洁、每天都想逛一逛的生活市场", "通道宽敞不拥挤，带婴儿车或推购物小车都能轻松游览。"], ["2. 现烤牛肉饼、手工小菜与史前遗址漫步", "购买60多种家常韩式小菜、香嫩烤牛肉饼与炸鸡块后，可顺道游览新石器时代岩寺洞遗址与广渡口汉江公园。"]],
+      [["位置与地铁", "江东区上岩路11街25 · 8号线岩寺站1·4号口步行3分钟"], ["营业时间", "09:00 – 21:00"], ["周边景点", "首尔岩寺洞史前遗址、广渡口汉江公园、岩寺历史公园"]]
+    ]
+  ];
+
+  EXTRA_GUIDES_SPEC.forEach((arr) => {
+    const [file, enName, enKicker, enH1, enMeta, enCap, enSecs, enTbl, jaName, jaKicker, jaH1, jaMeta, jaCap, jaSecs, jaTbl, zhName, zhKicker, zhH1, zhMeta, zhCap, zhSecs, zhTbl] = arr;
+    GUIDE_DATA[file] = makeMarketGuidePack({
+      enName, enKicker, enH1, enSub: enKicker, enMeta, enCap,
+      enSections: enSecs.map(([h2, p]) => ({ h2, p: [p] })),
+      enTable: enTbl,
+      enCourseH2: "Recommended Visit Tips",
+      enCourseItems: [
+        "Check subway exit directions above and visit during daytime/evening hours for full stall variety.",
+        "Bring a reusable shopping bag and use mobile Onnuri vouchers or cards at most permanent stalls."
+      ],
+      enFaqs: [
+        ["Are credit cards and Onnuri vouchers accepted?", "Yes, most permanent stores accept credit cards, zero-pay, and mobile Onnuri vouchers. Keep a little cash for small street carts."],
+        ["Is public transit convenient?", "Yes, the subway station listed above puts you within a short 1–5 minute walk of the market entrance."]
+      ],
+      jaName, jaKicker, jaH1, jaSub: jaKicker, jaMeta, jaCap,
+      jaSections: jaSecs.map(([h2, p]) => ({ h2, p: [p] })),
+      jaTable: jaTbl,
+      jaCourseH2: "おすすめ訪問ポイント",
+      jaCourseItems: [
+        "上記の地下鉄出口から徒歩数分で到着します。お店が一番賑わう昼〜夕方の訪問がおすすめです。",
+        "エコバッグを持参し、小規模屋台用に少しだけ現金を用意するとさらに快適です。"
+      ],
+      jaFaqs: [
+        ["カードやオンヌリ商品券は使えますか？", "ほとんどの常設店舗でクレジットカードやモバイル決済が利用できます。一部屋台用に現金少額があると便利です。"],
+        ["公共交通機関で行きやすいですか？", "はい、最寄り地下鉄駅から徒歩数分の好立地なので電車でのアクセスが最もスムーズです。"]
+      ],
+      zhName, zhKicker, zhH1, zhSub: zhKicker, zhMeta, zhCap,
+      zhSections: zhSecs.map(([h2, p]) => ({ h2, p: [p] })),
+      zhTable: zhTbl,
+      zhCourseH2: "游玩与交通贴士",
+      zhCourseItems: [
+        "按上方标注的地铁站出口步行几分钟即可抵达，建议在白天至傍晚摊位最全时前往。",
+        "可随身携带环保袋方便打包美食，并备少许现金用于部分流动小吃摊。"
+      ],
+      zhFaqs: [
+        ["可以刷卡或使用电子支付吗？", "绝大部分实体店铺均支持刷卡与电子支付，少数街头小摊建议准备少量现金。"],
+        ["坐地铁过去方便吗？", "非常方便，按上述地铁站出口指引步行几分钟即可到达市场入口。"]
+      ]
+    });
+  });
+
+  /* 4 Story Pages in guides/ */
+  const STORY_SPECS = [
+    ["story-gwangjang.html", "Gwangjang Market Interview", "30 Years Folded Into One Mung Bean Pancake", "Published Apr 12, 2026 | Author: Seoul Market Editor", "Stone-ground mung bean pancakes sizzling at Gwangjang Market",
+      [["Keeping the Stone Mill Tradition Alive", "Inside Gwangjang Market's food alley, Grandma Park Soon-ja has ground soaked mung beans on a traditional stone mill for 30 years—never switching to shortcuts despite rising costs."],
+       ["Starting Before Dawn", "The batter begins fermenting well before sunrise so every crispy, golden pancake carries the nutty aroma regulars remember from decades past."],
+       ["Market, People, and Affection (Jeong)", "More than a meal, a warm pancake shared over wooden benches connects generations of students, office workers, and travelers from around the world."]],
+      "広蔵市場インタビュー", "チヂミ一枚に込められた30年の歳月", "発行：2026年4月12日 | 執筆：ソウル伝統市場エディター", "石臼で挽いた緑豆チヂミを焼き上げる広蔵市場の風景",
+      [["頑なに守り抜いた石臼の味", "広蔵市場の路地で30年間、電動機ではなく石臼で緑豆を挽き続けてきたパク・スンジャさん。手間を惜しまない姿勢が香ばしさの秘密です。"],
+       ["油の香りとともに始まる早朝", "まだ街が眠る早朝から豆を仕込み、今日も変わらず外はカリカリ中はふんわりの一枚を焼き上げます。"],
+       ["市場、人、そして情（ジョン）", "ただお腹を満たすだけでなく、世代を超えて人々の思い出をつなぐ温もりがこの市場には息づいています。"]],
+      "广藏市场摊主故事", "一张绿豆煎饼里沉淀的30年岁月", "发布：2026年4月12日 | 作者：首尔传统市场编辑", "用石磨现磨绿豆制作煎饼的广藏市场风景",
+      [["固执坚守的石磨手艺", "在广藏市场油香弥漫的小巷里，朴顺子奶奶30年来坚持用石磨现磨泡好的绿豆，这份笨功夫正是老顾客念念不忘的灵魂。"],
+       ["清晨伴着油香开启的一天", "天未亮便开始洗豆备料，只为让食客咬下第一口时依然感受到外酥里嫩的纯粹豆香。"],
+       ["市场、人与人情味", "一张热气腾腾的绿豆饼，串联起几代首尔人的日常记忆与远道而来的旅人微笑。"]]
+    ],
+    ["story-dongmyo.html", "Dongmyo Afternoon Report", "Where Analog Meets Hip: An Afternoon in Dongmyo", "Published May 3, 2026 | Author: Seoul Market Editor", "Dongmyo Flea Market where elders and young vintage hunters cross paths",
+      [["Where Time Pauses Yet Everything Evolves", "Along Dongmyo's stone wall, cassette tapes and antique radios sit right next to trendy youth searching for 1990s jackets."],
+       ["Treasure Hunting in the Clothes Mountains", "Sorting through giant heaps of garments at 2,000–5,000 KRW takes patience—and rewards visitors with one-of-a-kind style."],
+       ["A Rare Crossroads of Generations", "In cozy noodle shops around the corner, seniors and art students sit elbow to elbow sharing 3,000-KRW toast and pork fritters, cheering each other on."]],
+      "東廟ローカルレポート", "アナログとヒップの出会い、東廟の午後", "発行：2026年5月3日 | 執筆：ソウル伝統市場エディター", "シニアの憩いの場から若者のヴィンテージ聖地となった東廟蚤の市",
+      [["時間が止まったようで、最も速く変わる場所", "東廟の石垣沿いでは古いカセットテープやラジオの隣で、若者たちが90年代のジャケットを探しています。"],
+       ["山積みの古着からの『宝探し』", "1着数千ウォンの山から自分だけの一着を掘り出す体験は、既製品にはない楽しさに満ちています。"],
+       ["世代と世代が自然に出会う交差点", "裏路地の食堂ではお年寄りと学生が肩を並べて名物の肉天ぷらやトーストを味わい、温かい言葉が行き交います。"]],
+      "东庙实地纪行", "复古情怀与潮流的碰撞：东庙的午后", "发布：2026年5月3日 | 作者：首尔传统市场编辑", "成为银发长辈休憩地与年轻人复古圣地的东庙跳蚤市场",
+      [["仿佛时间静止、却又变化最快的地方", "东庙石墙下，老式磁带和收音机摊位旁，年轻潮人们正埋头挑选上世纪90年代的复古夹克。"],
+       ["在旧衣小山里“寻宝”的乐趣", "花几千韩元在一堆衣服里耐心淘出独一无二的单品，比逛百货商场更有成就感。"],
+       ["跨代交流的温暖角落", "在附近经营数十年的平价餐馆里，长辈与美术系学生并肩坐着吃炸肉和街头吐司，成了东庙最动人的风景。"]]
+    ],
+    ["story-tongin.html", "Tongin Market Story", "Memories Carried in the Jingle of Brass Coins", "Published Apr 25, 2026 | Author: Seoul Market Editor", "Filling a personal bento tray with traditional coins at Seochon Tongin Market",
+      [["A Gourmet Tour Paid in Traditional Coins", "Walking through Seochon, the cheerful clink of brass coins leads straight into Tongin Market's famous Dosirak Cafe—a playful tribute to old Korean currency."],
+       ["The Star of the Tray: Oil Tteokbokki", "Pan-fried over cast-iron griddles without broth, crisp-chewy oil tteokbokki steals the spotlight inside every visitor's tray."],
+       ["Merchant Collaboration & Seochon Walks", "By turning small sample portions into coin-sized bites, banchan shops, tteokbokki stalls, and pancake griddles all thrive together—making Tongin an unforgettable Seochon finale."]],
+      "通仁市場ストーリー", "鳴り響く葉銭の音にのせて届く思い出", "発行：2026年4月25日 | 執筆：ソウル伝統市場エディター", "伝統の葉銭で自分だけのお弁当を作る西村・通仁市場",
+      [["伝統の貨幣で楽しむマイグルメツアー", "西村の路地を歩くと聞こえてくる軽やかな葉銭の音。通仁市場のお弁当カフェは『体験』そのものを味わえる空間です。"],
+       ["主役はやっぱりオイルトッポッキ", "鉄板で香ばしく炒めたオイルトッポッキは、コチュジャン味も醤油味も一度食べたらやみつきになる逸品です。"],
+       ["商人たちの共栄アイデアと西村散歩", "少しずつ色々なおかずを詰められる仕組みにより、小さな個人商店同士が助け合いながら市場の活気を守っています。"]],
+      "通仁市场故事", "叮当作响的古铜钱声里承载的旧日回忆", "发布：2026年4月25日 | 作者：首尔传统市场编辑", "用传统铜钱搭配专属盒饭的西村通仁市场",
+      [["用古代钱币开启个人美食巡游", "漫步在西村窄巷，清脆的铜钱声把人们引向通仁市场——这里把传统市场购物变成了一场跨越时空的趣味体验。"],
+       ["餐盒里的绝对主角：油炒年糕", "不放汤汁、用大铁锅煎炒得外焦里糯的油炒年糕，无论是甜辣酱还是酱油味都让人回味无穷。"],
+       ["商户共赢的智慧与西村散步", "一人也能少量品尝十几种地道韩式小菜，让小摊主们共享客流，也为西村一日游画下温暖句点。"]]
+    ],
+    ["story-noryangjin.html", "Noryangjin Dawn Report", "Waking Up First: Inside Noryangjin at 2 AM", "Published May 15, 2026 | Author: Seoul Market Editor", "Opening Seoul's morning with live fish auctions at Noryangjin Fisheries Market",
+      [["The Intense Pre-Dawn Auction Floor", "While Seoul sleeps at 2:00 AM, auctioneers' rapid-fire calls and bidders' silent hand signals decide prices for tons of fresh seafood within split seconds."],
+       ["Energy Shining Through the Dark", "Carts zip down wet aisles while merchants take brief breaks with hot cup noodles and steaming coffee, carrying quiet pride in feeding the city."],
+       ["A Living Ocean in the Heart of Seoul", "By 5:00 AM as dawn breaks, stalls are stacked with gleaming fish on fresh ice—reminding us whose early mornings sustain every plate of sashimi we enjoy."]],
+      "鷺梁津の夜明けルポ", "一番最初に朝を開く人々：鷺梁津の夜明け", "発行：2026年5月15日 | 執筆：ソウル伝統市場エディター", "早朝競りと新鮮な活魚でソウルの朝を告げる鷺梁津水産市場",
+      [["熱い暮らしの舞台、早朝競り場", "みんなが眠る午前2時、鐘の音とともに始まる競りでは、競り人の早口と仲買人の手サインで一瞬のうちに値がつきます。"],
+       ["暗闇の中で輝く活気", "競り落とされた魚を運ぶ電動カートと、合間に温かいカップ麺で息をつく商人たちの姿に深い生命力を感じます。"],
+       ["都会の真ん中で出会う生きた海", "午前5時を過ぎると一般客を迎える準備が整い、私たちの食卓を支える人々の熱い朝が再び幕を開けます。"]],
+      "鹭梁津的黎明纪实", "最先唤醒城市的人：凌晨两点的鹭梁津", "发布：2026年5月15日 | 作者：首尔传统市场编辑", "以凌晨鲜鱼拍卖开启首尔清晨的鹭梁津水产市场",
+      [["分秒必争的凌晨拍卖现场", "凌晨两点当整座城市仍在沉睡，拍卖钟声敲响，拍卖师语速飞快的喊价与买手隐秘的手势在瞬间决定成千上万斤海鲜的归属。"],
+       ["黑夜中升腾的市井活力", "运货电车穿梭不息，忙碌间隙喝上一杯热咖啡或一碗泡面的摊主身影，写满生活重量与对明天的期盼。"],
+       ["城市中央活生生的海洋", "凌晨五点曙光微露，鲜鱼整齐铺上碎冰迎接白天来客，让我们懂得每一盘美味背后无数人滚烫的清晨。"]]
+    ]
+  ];
+
+  STORY_SPECS.forEach((arr) => {
+    const [file, enK, enH1, enMeta, enCap, enSecs, jaK, jaH1, jaMeta, jaCap, jaSecs, zhK, zhH1, zhMeta, zhCap, zhSecs] = arr;
+    GUIDE_DATA[file] = {
+      isStory: true,
+      en: { name: enK, kicker: enK, h1: enH1, subtitle: "", meta: enMeta, figcaption: enCap, sections: enSecs.map(([h3, p]) => ({ h3, p: [p] })) },
+      ja: { name: jaK, kicker: jaK, h1: jaH1, subtitle: "", meta: jaMeta, figcaption: jaCap, sections: jaSecs.map(([h3, p]) => ({ h3, p: [p] })) },
+      zh: { name: zhK, kicker: zhK, h1: zhH1, subtitle: "", meta: zhMeta, figcaption: zhCap, sections: zhSecs.map(([h3, p]) => ({ h3, p: [p] })) }
+    };
+  });
+
+  const INDEX_EXTRA_I18N = {
+    ko: null, // cached from original DOM
+    en: {
+      storyKicker: "LOCAL STORIES",
+      storyTitle: "Editor's Picks: Market Field Stories",
+      storySub: "Real stories of longtime merchants and the hidden life inside Seoul's market alleys",
+      storyCards: [
+        ["Merchant Interview · Jongno", "'30 Years Folded Into One Mung Bean Pancake'", "The warm life story of Grandma Park Soon-ja, grinding mung beans by hand at Gwangjang Market for 30 years.", "Read Story →"],
+        ["Local Report · Dongmyo", "Where Analog Meets Hip: An Afternoon in Dongmyo", "How an elders' antique hangout turned into a vibrant vintage fashion mecca for young travelers.", "Read Story →"],
+        ["Alley Walk · Seochon", "Memories Carried in the Jingle of Brass Coins", "Filling a custom bento lunchbox with Joseon-style brass coins along Seochon's charming alleys.", "Read Story →"],
+        ["Field Report · Dongjak", "Waking Up First: Inside Noryangjin at 2 AM", "Midnight live fish auctions and the energetic pre-dawn hustle of Noryangjin Fisheries Market.", "Read Story →"]
+      ],
+      allStoriesBtn: "Explore All Market Stories →",
+      cmpKicker: "AT-A-GLANCE COMPARISON",
+      cmpTitle: "Seoul Traditional Markets Comparison Table",
+      cmpSub: "Quickly compare districts, subway lines, signature food & shopping, and best visiting times.",
+      cmpHeaders: ["District", "Market", "Nearest Subway", "Signature Food & Shopping", "Best Visit Time", "Guide"],
+      cmpRows: [
+        ["Jongno-gu", "Gwangjang Market", "Line 1 Jongno 5-ga Exit 7·8", "Bindaetteok · Mayak Gimbap · Yukhoe", "Weekdays 14:00–17:00"],
+        ["Jongno-gu", "Tongin Market", "Line 3 Gyeongbokgung Exit 2", "Brass Coin Lunchbox · Oil Tteokbokki", "Tue–Sun 11:00–15:00"],
+        ["Jongno-gu", "Dongdaemun Complex", "Line 1·4 Dongdaemun Exit 8·9", "Fabrics · 5F Accessories · Chicken Soup", "Weekdays 10:00–17:00"],
+        ["Jongno-gu", "Dongmyo Flea Market", "Line 1·6 Dongmyo Exit 3", "Vintage Fashion · LPs · Pork Fritters", "Weekends 13:00–17:00"],
+        ["Jung-gu", "Namdaemun Market", "Line 4 Hoehyeon Exit 5", "Braised Hairtail · Kalguksu · Kids' Wear", "Mon–Sat 10:00–16:00"],
+        ["Jung-gu", "Seoul Jungang Market", "Line 2·6 Sindang Exit 1·2", "Barley Rice · Fishcake · Night Pubs", "Afternoon–Night 16:00–21:00"],
+        ["Mapo-gu", "Mangwon Market", "Line 6 Mangwon Exit 2", "Chicken Bites · Croquettes · Han River Picnic", "Daily 11:00–19:00"],
+        ["Dongdaemun-gu", "Gyeongdong Market", "Line 1 Jegi-dong Exit 2", "Herbs · Youth Mall · Gyeongdong 1960 Cafe", "Mon–Sat 10:00–17:00"],
+        ["Dongdaemun-gu", "Seoul Folk Flea Market", "Line 1·2 Sinseol-dong Exit 9", "Antiques · Vinyls · Retro Youth Street", "Wed–Sun 11:00–18:00"],
+        ["Seongdong-gu", "Majang Meat Market", "Line 5 Majang Exit 2", "Hanwoo Beef Direct · Charcoal Grill", "12:00–21:00"],
+        ["Dongjak-gu", "Noryangjin Fish Market", "Line 1·9 Noryangjin Exit 7·9", "Sashimi · King Crab · Spicy Fish Stew", "Dawn Auction / Dinner"],
+        ["Songpa-gu", "Garak Market", "Line 3·8 Garak Market Exit 2", "Garak Mall Seafood · Produce · Meat", "Daily 10:00–20:00"],
+        ["Gangnam-gu", "Yeongdong Market", "Line 9 Sinnonhyeon Exit 3", "Jokbal · Jeon · After-Work Alleys", "Evening 17:00–22:00"],
+        ["Yeongdeungpo-gu", "Yeongdeungpo Market", "Line 5 Yeongdeungpo Mkt Exit 3·4", "Sundaeguk Alley · Hanwoo · Produce", "11:00–20:00"],
+        ["Gangbuk-gu", "Suyu Market", "Line 4 Suyu / Mia Station", "Dumplings · Tteokbokki · Hiking Snacks", "Daily 11:00–20:00"],
+        ["Gwangjin-gu", "Jayang Market", "Line 2 Guui Exit 4", "Twisted Donuts · Chicken · Han River", "Daily 12:00–20:00"],
+        ["Gangdong-gu", "Amsa Market", "Line 8 Amsa Exit 1·4", "Banchan · Tteokgalbi · Chicken Bites", "Daily 10:00–19:30"]
+      ],
+      cmpBtn: "View Guide →",
+      guidesKicker: "IN-DEPTH MARKET GUIDES",
+      guidesSub: "Explore history, walking routes, hours, and FAQs in full guide articles for all 17 markets."
+    },
+    ja: {
+      storyKicker: "LOCAL STORIES",
+      storyTitle: "編集部おすすめ・市場現場ストーリー",
+      storySub: "商人の暮らしと路地に息づくリアルなエピソードを記録しました",
+      storyCards: [
+        ["商人インタビュー · 鐘路", "「チヂミ一枚に込められた30年の歳月」", "広蔵市場で30年間石臼を回し続けてきたパク・スンジャさんの温かい人生記録。", "記事を読む →"],
+        ["ローカルレポート · 東廟", "アナログとヒップの出会い、東廟の午後", "シニアの憩いの場から若者のヴィンテージ聖地へ生まれ変わった東廟蚤の市の魅力。", "記事を読む →"],
+        ["路地散策 · 西村", "鳴り響く葉銭の音にのせて届く思い出", "朝鮮時代の葉銭でおかずを詰める通仁市場のお弁当カフェ＆西村散策記。", "記事を読む →"],
+        ["現地ルポ · 銅雀", "午前3時、ソウルの朝を開く人々", "白熱する深夜の活魚競りと潮の香り満ちる鷺梁津水産市場のドキュメント。", "記事を読む →"]
+      ],
+      allStoriesBtn: "すべての市場ストーリーを見る →",
+      cmpKicker: "AT-A-GLANCE COMPARISON",
+      cmpTitle: "ソウルエリア別 伝統市場 比較一覧表",
+      cmpSub: "目的や地下鉄路線に合わせて今日訪れたい市場を素早く比較できます。",
+      cmpHeaders: ["区", "市場名", "最寄り地下鉄", "名物グルメ・ショッピング", "おすすめ時間帯", "詳細ガイド"],
+      cmpRows: [
+        ["鐘路区", "広蔵市場", "1号線 鐘路5街駅 7・8番", "ピンデトッ・麻薬キンパ・ユッケ", "平日 14:00〜17:00"],
+        ["鐘路区", "通仁市場", "3号線 景福宮駅 2番", "葉銭弁当・オイルトッポッキ", "火〜日 11:00〜15:00"],
+        ["鐘路区", "東大門総合市場", "1・4号線 東大門駅 8・9番", "生地・5階パーツ・タッカンマリ", "平日 10:00〜17:00"],
+        ["鐘路区", "東廟蚤の市", "1・6号線 東廟前駅 3番", "古着ヴィンテージ・LP・肉天ぷら", "週末 13:00〜17:00"],
+        ["中区", "南大門市場", "4号線 会賢駅 5番", "太刀魚煮・カルグクス・子供服", "月〜土 10:00〜16:00"],
+        ["中区", "ソウル中央市場", "2・6号線 新堂駅 1・2番", "麦ご飯・練り物・夜市場バー", "夕方〜夜 16:00〜21:00"],
+        ["麻浦区", "望遠市場", "6号線 望遠駅 2番", "タッカンジョン・コロッケ・漢江", "毎日 11:00〜19:00"],
+        ["東大門区", "京東市場", "1号線 祭基洞駅 2番", "韓方薬材・京東1960カフェ", "月〜土 10:00〜17:00"],
+        ["東大門区", "ソウル風物市場", "1・2号線 新設洞駅 9番", "骨董品・レコード・青春1番街", "水〜日 11:00〜18:00"],
+        ["城東区", "馬場畜産物市場", "5号線 馬場駅 2番", "韓牛直売・焼肉食堂・ユッケ", "午後〜夜 12:00〜21:00"],
+        ["銅雀区", "鷺梁津水産市場", "1・9号線 鷺梁津駅 7・9番", "刺身盛り・カニ・メウンタン", "深夜競り / 夕食"],
+        ["松坡区", "可楽市場", "3・8号線 可楽市場駅 2番", "可楽モール鮮魚・青果・精肉", "毎日 10:00〜20:00"],
+        ["江南区", "永東伝統市場", "9号線 新論峴駅 3番", "豚足・チヂミ・会社帰り横丁", "夜 17:00〜22:00"],
+        ["永登浦区", "永登浦伝統市場", "5号線 永登浦市場駅 3・4番", "スンデクッ横丁・韓牛・青果", "11:00〜20:00"],
+        ["江北区", "水踰市場", "4号線 水踰駅・弥阿駅", "餃子・トッポッキ・登山おやつ", "毎日 11:00〜20:00"],
+        ["広津区", "紫陽伝統市場", "2号線 九宜駅 4番", "クァベギ・タッカンジョン・漢江", "毎日 12:00〜20:00"],
+        ["江東区", "岩寺総合市場", "8号線 岩寺駅 1・4番", "手作り惣菜・トッカルビ", "毎日 10:00〜19:30"]
+      ],
+      cmpBtn: "ガイドを見る →",
+      guidesKicker: "IN-DEPTH MARKET GUIDES",
+      guidesSub: "各市場の歴史、おすすめ徒歩コース、営業時間やFAQを詳細記事でチェックできます。"
+    },
+    zh: {
+      storyKicker: "LOCAL STORIES",
+      storyTitle: "编辑推荐·传统市场实地故事",
+      storySub: "真实记录首尔市场摊主的市井生活与巷弄隐藏故事",
+      storyCards: [
+        ["摊主访谈 · 钟路", "“一张绿豆煎饼里沉淀的30年岁月”", "广藏市场30年坚持石磨现磨绿豆的朴顺子奶奶温暖感人的市井故事。", "阅读故事 →"],
+        ["实地纪行 · 东庙", "复古情怀与潮流的碰撞：东庙的午后", "看长辈聚会的旧货市场如何变身年轻人最爱的复古时尚打卡地。", "阅读故事 →"],
+        ["小巷漫步 · 西村", "叮当作响的古铜钱声里承载的旧日回忆", "拿着古代铜钱穿梭通仁市场挑菜拼盒饭，再逛一逛西村韩屋小巷。", "阅读故事 →"],
+        ["凌晨纪实 · 铜雀", "凌晨三点，最先唤醒首尔的人", "紧张激烈的凌晨活鱼拍卖与充满海洋气息的鹭梁津水产市场纪实。", "阅读故事 →"]
+      ],
+      allStoriesBtn: "浏览全部市场故事 →",
+      cmpKicker: "AT-A-GLANCE COMPARISON",
+      cmpTitle: "首尔各区传统市场核心对比表",
+      cmpSub: "按出游目的与地铁线路，快速比较今天最适合前往的首尔市场。",
+      cmpHeaders: ["行政区", "市场名称", "最近地铁站", "招牌美食与购物", "推荐时间", "详细攻略"],
+      cmpRows: [
+        ["钟路区", "广藏市场", "1号线钟路5街站 7·8号口", "绿豆煎饼·麻药紫菜包饭·生拌牛肉", "工作日 14:00–17:00"],
+        ["钟路区", "通仁市场", "3号线景福宫站 2号口", "铜钱盒饭·油炒年糕", "周二至日 11:00–15:00"],
+        ["钟路区", "东大门综合市场", "1·4号线东大门站 8·9号口", "布料面料·5楼饰品·一只鸡", "工作日 10:00–17:00"],
+        ["钟路区", "东庙跳蚤市场", "1·6号线东庙前站 3号口", "复古二手衣·黑胶·炸肉", "周末 13:00–17:00"],
+        ["中区", "南大门市场", "4号线会贤站 5号口", "炖带鱼·刀切面·童装批发", "周一至六 10:00–16:00"],
+        ["中区", "首尔中央市场", "2·6号线新堂站 1·2号口", "大麦饭·鱼饼·夜市酒吧", "午后至夜 16:00–21:00"],
+        ["麻浦区", "望远市场", "6号线望远站 2号口", "炸鸡块·可乐饼·汉江野餐", "每日 11:00–19:00"],
+        ["东大门区", "京东市场", "1号线祭基洞站 2号口", "韩方药材·京东1960咖啡馆", "周一至六 10:00–17:00"],
+        ["东大门区", "首尔风物市场", "1·2号线新设洞站 9号口", "古玩旧货·黑胶·青春1番街", "周三至日 11:00–18:00"],
+        ["城东区", "马场洞畜产品市场", "5号线马场站 2号口", "韩牛直购·炭火烤肉店", "12:00–21:00"],
+        ["铜雀区", "鹭梁津水产市场", "1·9号线鹭梁津站 7·9号口", "活鱼刺身·帝王蟹·辣鱼汤", "凌晨拍卖 / 晚餐"],
+        ["松坡区", "可乐市场", "3·8号线可乐市场站 2号口", "可乐商城海鲜·果蔬·肉类", "每日 10:00–20:00"],
+        ["江南区", "永东传统市场", "9号线新论岘站 3号口", "猪蹄·煎饼·下班夜宵巷", "晚间 17:00–22:00"],
+        ["永登浦区", "永登浦传统市场", "5号线永登浦市场站 3·4号口", "血肠汤胡同·韩牛·果蔬", "11:00–20:00"],
+        ["江北区", "水逾市场", "4号线水逾站/弥阿站", "饺子·炒年糕·登山小吃", "每日 11:00–20:00"],
+        ["广津区", "紫阳传统市场", "2号线九宜站 4号口", "麻花·炸鸡块·汉江野餐", "每日 12:00–20:00"],
+        ["江东区", "岩寺综合市场", "8号线岩寺站 1·4号口", "手工小菜·烤牛肉饼", "每日 10:00–19:30"]
+      ],
+      cmpBtn: "查看攻略 →",
+      guidesKicker: "IN-DEPTH MARKET GUIDES",
+      guidesSub: "点击查看各市场的历史故事、推荐步行路线、营业时间与常见问题。"
+    }
+  };
+
+  let koGuideSnapshot = null;
+  let koStoriesSnapshot = null;
+  let koIndexSnapshot = null;
+
+  function translateRelatedGrid(grid, lang) {
+    if (!grid || lang === "ko") return;
+    grid.querySelectorAll("a.related-guide-card").forEach((a) => {
+      const href = (a.getAttribute("href") || "").split("/").pop();
+      const entry = RELATED_CARD_I18N[href];
+      if (!entry || !entry[lang]) return;
+      const strong = a.querySelector("strong");
+      const span = a.querySelector("span");
+      if (strong) strong.textContent = entry[lang][0];
+      if (span) span.textContent = entry[lang][1];
+    });
+  }
+
+  function applyGuidePageTranslation(lang) {
+    const file = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    const dataPack = GUIDE_DATA[file];
+    const mainEl = document.querySelector("main.article-content");
+    if (!dataPack || !mainEl) return;
+
+    const articleEl = mainEl.querySelector("article.article-body");
+    const bcEl = mainEl.querySelector(".breadcrumb");
+    const headerEl = mainEl.querySelector(".article-header");
+    const figEl = mainEl.querySelector(".article-figure");
+    const captionEl = mainEl.querySelector(".article-figcaption");
+    if (!articleEl) return;
+
+    // Capture pristine Korean DOM snapshot once before any mutation
+    if (!koGuideSnapshot) {
+      const postFigureNodes = [];
+      let seenFigure = false;
+      Array.from(articleEl.children).forEach((child) => {
+        if (child === figEl) {
+          seenFigure = true;
+          return;
+        }
+        if (seenFigure) postFigureNodes.push(child.outerHTML);
+      });
+      koGuideSnapshot = {
+        bcHtml: bcEl ? bcEl.innerHTML : "",
+        headerHtml: headerEl ? headerEl.innerHTML : "",
+        captionHtml: captionEl ? captionEl.innerHTML : "",
+        postFigureHtml: postFigureNodes.join("")
+      };
+    }
+
+    const ui = UI_I18N[lang] || UI_I18N.ko;
+
+    if (lang === "ko") {
+      if (bcEl) bcEl.innerHTML = koGuideSnapshot.bcHtml;
+      if (headerEl) headerEl.innerHTML = koGuideSnapshot.headerHtml;
+      if (captionEl) captionEl.innerHTML = koGuideSnapshot.captionHtml;
+      // Remove all nodes after figure and restore original Korean nodes
+      let afterFig = false;
+      Array.from(articleEl.children).forEach((child) => {
+        if (child === figEl) {
+          afterFig = true;
+          return;
+        }
+        if (afterFig) child.remove();
+      });
+      if (figEl) {
+        figEl.insertAdjacentHTML("afterend", koGuideSnapshot.postFigureHtml);
+      }
+      return;
+    }
+
+    const tr = dataPack[lang] || dataPack.en;
+    if (!tr) return;
+
+    if (bcEl) {
+      const catLabel = dataPack.isStory ? ui.bcStory : ui.bcGuide;
+      const catHref = dataPack.isStory ? "../stories.html" : "../index.html";
+      bcEl.innerHTML = '<a href="../index.html">' + ui.bcHome + '</a> &gt; <a href="' + catHref + '">' + catLabel + '</a> &gt; <span>' + tr.name + '</span>';
+    }
+
+    if (headerEl) {
+      let hHtml = "";
+      if (tr.kicker) hHtml += '<span class="article-kicker">' + tr.kicker + '</span>';
+      hHtml += '<h1>' + tr.h1 + '</h1>';
+      if (tr.subtitle) hHtml += '<p class="subtitle">' + tr.subtitle + '</p>';
+      if (tr.meta) hHtml += '<div class="article-meta">' + tr.meta + '</div>';
+      headerEl.innerHTML = hHtml;
+    }
+
+    if (captionEl && tr.figcaption) {
+      captionEl.textContent = tr.figcaption;
+    }
+
+    // Grab existing related-guides-grid HTML so we keep exact links & translate them cleanly
+    const existingRelated = articleEl.querySelector(".related-guides-grid");
+    const relatedOuter = existingRelated ? existingRelated.outerHTML : "";
+
+    // Build translated body after figure
+    let bodyHtml = "";
+    (tr.sections || []).forEach((sec) => {
+      if (sec.h2) bodyHtml += "<h2>" + sec.h2 + "</h2>";
+      if (sec.h3) bodyHtml += "<h3>" + sec.h3 + "</h3>";
+      (sec.p || []).forEach((para) => {
+        if (para.trim().startsWith("<ul") || para.trim().startsWith("<ol")) {
+          bodyHtml += para;
+        } else {
+          bodyHtml += "<p>" + para + "</p>";
+        }
+      });
+    });
+
+    if (tr.table && tr.table.length) {
+      bodyHtml += "<h2>" + ui.infoTableTitle + "</h2>";
+      bodyHtml += '<div class="table-scroll"><table class="info-table"><tbody>';
+      tr.table.forEach(([k, v]) => {
+        bodyHtml += '<tr><th scope="row">' + k + '</th><td class="tabular-nums">' + v + '</td></tr>';
+      });
+      bodyHtml += "</tbody></table></div>";
+    }
+
+    if (tr.courseH2 && tr.courseItems && tr.courseItems.length) {
+      bodyHtml += "<h2>" + tr.courseH2 + "</h2><ol>";
+      tr.courseItems.forEach((item) => {
+        bodyHtml += "<li>" + item + "</li>";
+      });
+      bodyHtml += "</ol>";
+    }
+
+    if (tr.faqs && tr.faqs.length) {
+      bodyHtml += "<h2>" + ui.faqTitle + '</h2><div class="faq-list">';
+      tr.faqs.forEach(([q, a]) => {
+        bodyHtml += '<div class="faq-item"><h3>Q. ' + q + '</h3><p>' + a + '</p></div>';
+      });
+      bodyHtml += "</div>";
+    }
+
+    if (relatedOuter) {
+      bodyHtml += "<h2>" + ui.relatedTitle + "</h2>" + relatedOuter;
+    }
+
+    // Replace everything after figure while leaving <figure> untouched (no image reload!)
+    let removeAfter = false;
+    Array.from(articleEl.children).forEach((child) => {
+      if (child === figEl) {
+        removeAfter = true;
+        return;
+      }
+      if (removeAfter) child.remove();
+    });
+    if (figEl) {
+      figEl.insertAdjacentHTML("afterend", bodyHtml);
+      const newRelated = articleEl.querySelector(".related-guides-grid");
+      translateRelatedGrid(newRelated, lang);
+    }
+  }
+
+  function applyStoriesExtraTranslation(lang) {
+    const isStories = Boolean(document.getElementById("stories-title"));
+    if (!isStories) return;
+    const sec = document.querySelector("main .section-block");
+    if (!sec) return;
+    const titleEl = sec.querySelector(".section-title");
+    const subEl = sec.querySelector(".section-subtitle");
+    const gridEl = sec.querySelector(".related-guides-grid");
+
+    if (!koStoriesSnapshot) {
+      koStoriesSnapshot = {
+        title: titleEl ? titleEl.textContent : "",
+        sub: subEl ? subEl.textContent : "",
+        gridHtml: gridEl ? gridEl.innerHTML : ""
+      };
+    }
+
+    const ui = UI_I18N[lang] || UI_I18N.ko;
+    if (lang === "ko") {
+      if (titleEl) titleEl.textContent = koStoriesSnapshot.title;
+      if (subEl) subEl.textContent = koStoriesSnapshot.sub;
+      if (gridEl) gridEl.innerHTML = koStoriesSnapshot.gridHtml;
+      return;
+    }
+
+    if (titleEl) titleEl.textContent = ui.storiesVisitTitle;
+    if (subEl) subEl.textContent = ui.storiesVisitSub;
+    if (gridEl) {
+      gridEl.innerHTML = koStoriesSnapshot.gridHtml;
+      translateRelatedGrid(gridEl, lang);
+    }
+  }
+
+  function applyIndexExtraTranslation(lang) {
+    const searchInput = document.getElementById("market-search");
+    const container = document.getElementById("markets-container");
+    if (!container) return;
+
+    const ui = UI_I18N[lang] || UI_I18N.ko;
+    if (searchInput) searchInput.placeholder = ui.searchPlaceholder;
+
+    const dirWrap = container.parentElement ? container.parentElement.querySelector(".section-heading-wrap") : null;
+    const storySec = document.querySelectorAll("section.section-block")[1];
+    const cmpSec = document.querySelectorAll("section.section-block")[2];
+    const guidesSec = document.querySelectorAll("section.section-block")[3];
+
+    if (!koIndexSnapshot) {
+      koIndexSnapshot = {
+        dirTitle: dirWrap && dirWrap.querySelector(".section-title") ? dirWrap.querySelector(".section-title").textContent : "",
+        dirSub: dirWrap && dirWrap.querySelector(".section-subtitle") ? dirWrap.querySelector(".section-subtitle").textContent : "",
+        storyHtml: storySec ? storySec.innerHTML : "",
+        cmpHtml: cmpSec ? cmpSec.innerHTML : "",
+        guidesSub: guidesSec && guidesSec.querySelector(".section-subtitle") ? guidesSec.querySelector(".section-subtitle").textContent : "",
+        guidesGridHtml: guidesSec && guidesSec.querySelector(".related-guides-grid") ? guidesSec.querySelector(".related-guides-grid").innerHTML : ""
+      };
+    }
+
+    if (lang === "ko") {
+      if (dirWrap) {
+        const dt = dirWrap.querySelector(".section-title");
+        const ds = dirWrap.querySelector(".section-subtitle");
+        if (dt) dt.textContent = koIndexSnapshot.dirTitle;
+        if (ds) ds.textContent = koIndexSnapshot.dirSub;
+      }
+      if (storySec) storySec.innerHTML = koIndexSnapshot.storyHtml;
+      if (cmpSec) cmpSec.innerHTML = koIndexSnapshot.cmpHtml;
+      if (guidesSec) {
+        const gs = guidesSec.querySelector(".section-subtitle");
+        const gg = guidesSec.querySelector(".related-guides-grid");
+        if (gs) gs.textContent = koIndexSnapshot.guidesSub;
+        if (gg) gg.innerHTML = koIndexSnapshot.guidesGridHtml;
+      }
+      return;
+    }
+
+    const extra = INDEX_EXTRA_I18N[lang] || INDEX_EXTRA_I18N.en;
+    if (dirWrap) {
+      const dt = dirWrap.querySelector(".section-title");
+      const ds = dirWrap.querySelector(".section-subtitle");
+      if (dt) dt.textContent = ui.dirTitle;
+      if (ds) ds.textContent = ui.dirSub;
+    }
+
+    if (storySec && extra) {
+      const st = storySec.querySelector(".section-title");
+      const ss = storySec.querySelector(".section-subtitle");
+      if (st) st.textContent = extra.storyTitle;
+      if (ss) ss.textContent = extra.storySub;
+      storySec.querySelectorAll(".story-card").forEach((card, i) => {
+        const sc = extra.storyCards[i];
+        if (!sc) return;
+        const tag = card.querySelector(".story-tag");
+        const title = card.querySelector(".story-title");
+        const excerpt = card.querySelector(".story-excerpt");
+        const link = card.querySelector(".story-link");
+        if (tag) tag.textContent = sc[0];
+        if (title) title.textContent = sc[1];
+        if (excerpt) excerpt.textContent = sc[2];
+        if (link) link.textContent = sc[3];
+      });
+      const allBtn = storySec.querySelector("a.btn-secondary-outline");
+      if (allBtn) allBtn.textContent = extra.allStoriesBtn;
+    }
+
+    if (cmpSec && extra) {
+      const ct = cmpSec.querySelector(".section-title");
+      const cs = cmpSec.querySelector(".section-subtitle");
+      if (ct) ct.textContent = extra.cmpTitle;
+      if (cs) cs.textContent = extra.cmpSub;
+      cmpSec.querySelectorAll("thead th").forEach((th, idx) => {
+        if (extra.cmpHeaders[idx]) th.textContent = extra.cmpHeaders[idx];
+      });
+      cmpSec.querySelectorAll("tbody tr").forEach((trEl, idx) => {
+        const row = extra.cmpRows[idx];
+        if (!row) return;
+        const tds = trEl.querySelectorAll("td");
+        if (tds[0]) tds[0].textContent = row[0];
+        if (tds[1]) {
+          const strong = tds[1].querySelector("strong");
+          if (strong) strong.textContent = row[1];
+          else tds[1].textContent = row[1];
+        }
+        if (tds[2]) tds[2].textContent = row[2];
+        if (tds[3]) tds[3].textContent = row[3];
+        if (tds[4]) tds[4].textContent = row[4];
+        if (tds[5]) {
+          const link = tds[5].querySelector("a");
+          if (link) link.textContent = extra.cmpBtn;
+        }
+      });
+    }
+
+    if (guidesSec && extra) {
+      const gs = guidesSec.querySelector(".section-subtitle");
+      const gg = guidesSec.querySelector(".related-guides-grid");
+      if (gs) gs.textContent = extra.guidesSub;
+      if (gg) {
+        gg.innerHTML = koIndexSnapshot.guidesGridHtml;
+        translateRelatedGrid(gg, lang);
+      }
+    }
+  }
+
+  function applyGlobalAndChromeTranslations(lang, t) {
+    const ui = UI_I18N[lang] || UI_I18N.ko;
+
+    const logoEl = document.querySelector(".global-nav .logo");
+    if (logoEl) logoEl.textContent = ui.logo;
+
+    const footerBrandEl = document.querySelector(".footer-info p:first-child");
+    if (footerBrandEl) footerBrandEl.textContent = ui.footerBrand;
+    const footerDescEl = document.querySelector(".footer-info p:nth-child(2)");
+    if (footerDescEl) footerDescEl.textContent = ui.footerDesc;
+
+    document.querySelectorAll('.footer-links a[href$="index.html"]').forEach((a) => {
+      a.textContent = ui.footerHome;
+    });
+
+    const familyTitleEl = document.querySelector(".footer-family-title");
+    if (familyTitleEl) familyTitleEl.textContent = ui.familyTitle;
+
+    document.querySelectorAll(".footer-family-link").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      const span = a.querySelector("span:first-child");
+      if (!span) return;
+      for (const domain of Object.keys(ui.familyNames)) {
+        if (href.includes(domain)) {
+          span.textContent = ui.familyNames[domain];
+          break;
+        }
+      }
+    });
+
+    // Update All-Menu and Mobile Floating Bottom Bar labels
+    const topBtn = document.getElementById("all-menu-top-btn");
+    if (topBtn) topBtn.textContent = ui.allMenuBtn;
+    const botBtn = document.getElementById("all-menu-bottom-btn");
+    if (botBtn) botBtn.textContent = ui.allMenuBtn;
+
+    const sheetTitle = document.getElementById("all-menu-sheet-title");
+    if (sheetTitle) sheetTitle.textContent = ui.allMenuTitle;
+    const navLbl = document.getElementById("all-menu-nav-label");
+    if (navLbl) navLbl.textContent = ui.allMenuNavLabel;
+    const langLbl = document.getElementById("all-menu-lang-label");
+    if (langLbl) langLbl.textContent = ui.allMenuLangLabel;
+
+    if (t) {
+      const labelMap = {
+        home: t.navHome,
+        stories: t.navStories,
+        game: t.navGame,
+        transform: t.navTransform,
+        about: t.navAbout,
+        contact: t.navContact
+      };
+      document.querySelectorAll("[data-allmenu-key]").forEach((el) => {
+        const key = el.getAttribute("data-allmenu-key");
+        if (labelMap[key]) el.textContent = labelMap[key];
+      });
+    }
+
+    document.querySelectorAll(".all-menu-lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
+
+    if (typeof window.__syncAllMenuTheme === "function") {
+      window.__syncAllMenuTheme(lang);
+    }
+  }
+
+  window.__applyExtendedTranslations = function (lang, t) {
+    applyGlobalAndChromeTranslations(lang, t);
+    applyStoriesExtraTranslation(lang);
+    applyIndexExtraTranslation(lang);
+    applyGuidePageTranslation(lang);
+  };
+
+  window.__initAllMenuAndBottomBar = function (ctx) {
+    // Capture clean Korean DOM snapshots before setLanguage mutates anything (especially gwangjang.html)
+    applyGuidePageTranslation("ko");
+    applyStoriesExtraTranslation("ko");
+    applyIndexExtraTranslation("ko");
+
+    const navFlex = document.querySelector(".global-nav .nav-flex");
+    if (!navFlex) return;
+
+    const navMap = [
+      { key: "home", id: "nav-home", fallbackText: "홈" },
+      { key: "stories", id: "nav-stories", fallbackText: "이야기" },
+      { key: "game", id: "nav-game", fallbackText: "코스·퀴즈" },
+      { key: "transform", id: "nav-transform", fallbackText: "사진관" },
+      { key: "about", id: "nav-about", fallbackText: "소개" },
+      { key: "contact", id: "nav-contact", fallbackText: "문의" }
+    ].map((item) => {
+      const srcEl = document.getElementById(item.id);
+      return {
+        key: item.key,
+        href: srcEl ? srcEl.getAttribute("href") : "#",
+        text: srcEl ? srcEl.textContent : item.fallbackText,
+        active: srcEl ? srcEl.classList.contains("active") : false
+      };
+    });
+
+    // 1) Far-right All-Menu button inside top .global-nav > .nav-flex
+    let topBtn = document.getElementById("all-menu-top-btn");
+    if (!topBtn) {
+      topBtn = document.createElement("button");
+      topBtn.type = "button";
+      topBtn.id = "all-menu-top-btn";
+      topBtn.className = "all-menu-trigger";
+      topBtn.setAttribute("aria-expanded", "false");
+      topBtn.setAttribute("aria-controls", "all-menu-sheet");
+      topBtn.textContent = "☰ 전체메뉴";
+      navFlex.appendChild(topBtn);
+    }
+
+    // 2) Mobile floating bottom bar with 4 primary shortcuts + far-right "전체메뉴"
+    let bottomBar = document.getElementById("mobile-bottom-nav");
+    if (!bottomBar) {
+      bottomBar = document.createElement("nav");
+      bottomBar.id = "mobile-bottom-nav";
+      bottomBar.className = "mobile-bottom-bar";
+      bottomBar.setAttribute("aria-label", "모바일 하단 메뉴");
+
+      navMap.slice(0, 4).forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.href;
+        a.className = "mobile-bottom-link" + (item.active ? " active" : "");
+        a.setAttribute("data-allmenu-key", item.key);
+        a.textContent = item.text;
+        bottomBar.appendChild(a);
+      });
+
+      const botBtn = document.createElement("button");
+      botBtn.type = "button";
+      botBtn.id = "all-menu-bottom-btn";
+      botBtn.className = "mobile-bottom-allmenu";
+      botBtn.setAttribute("aria-expanded", "false");
+      botBtn.setAttribute("aria-controls", "all-menu-sheet");
+      botBtn.textContent = "☰ 전체메뉴";
+      bottomBar.appendChild(botBtn);
+
+      document.body.appendChild(bottomBar);
+    }
+
+    // 3) Backdrop & All-Menu Popover Sheet (Menu + KO/EN/JP/CN + Theme)
+    let backdrop = document.getElementById("all-menu-backdrop");
+    let sheet = document.getElementById("all-menu-sheet");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "all-menu-backdrop";
+      backdrop.className = "all-menu-backdrop";
+      document.body.appendChild(backdrop);
+    }
+    if (!sheet) {
+      sheet = document.createElement("aside");
+      sheet.id = "all-menu-sheet";
+      sheet.className = "all-menu-sheet";
+      sheet.setAttribute("aria-label", "전체 메뉴 및 언어 선택");
+
+      const linksHtml = navMap
+        .map(
+          (item) =>
+            '<a href="' +
+            item.href +
+            '" class="all-menu-link' +
+            (item.active ? " active" : "") +
+            '" data-allmenu-key="' +
+            item.key +
+            '">' +
+            item.text +
+            "</a>"
+        )
+        .join("");
+
+      sheet.innerHTML =
+        '<div class="all-menu-head">' +
+        '<span class="all-menu-title" id="all-menu-sheet-title">전체 메뉴</span>' +
+        '<button type="button" class="all-menu-close" id="all-menu-close-btn" aria-label="메뉴 닫기">✕</button>' +
+        "</div>" +
+        '<p class="all-menu-section-label" id="all-menu-nav-label">페이지 이동</p>' +
+        '<div class="all-menu-grid">' +
+        linksHtml +
+        "</div>" +
+        '<p class="all-menu-section-label" id="all-menu-lang-label">언어 선택 (Language)</p>' +
+        '<div class="all-menu-lang-grid">' +
+        '<button type="button" class="all-menu-lang-btn" data-lang="ko">KO</button>' +
+        '<button type="button" class="all-menu-lang-btn" data-lang="en">EN</button>' +
+        '<button type="button" class="all-menu-lang-btn" data-lang="ja">JP</button>' +
+        '<button type="button" class="all-menu-lang-btn" data-lang="zh">CN</button>' +
+        "</div>" +
+        '<button type="button" class="all-menu-theme-btn" id="all-menu-theme-btn">🌙 다크 모드로 전환</button>';
+
+      document.body.appendChild(sheet);
+    }
+
+    const botBtnEl = document.getElementById("all-menu-bottom-btn");
+    const closeBtn = document.getElementById("all-menu-close-btn");
+    const themeBtn = document.getElementById("all-menu-theme-btn");
+
+    const setOpen = (isOpen) => {
+      sheet.classList.toggle("open", isOpen);
+      backdrop.classList.toggle("open", isOpen);
+      topBtn.setAttribute("aria-expanded", String(isOpen));
+      if (botBtnEl) botBtnEl.setAttribute("aria-expanded", String(isOpen));
+    };
+
+    const toggleOpen = () => setOpen(!sheet.classList.contains("open"));
+
+    topBtn.addEventListener("click", toggleOpen);
+    if (botBtnEl) botBtnEl.addEventListener("click", toggleOpen);
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    backdrop.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sheet.classList.contains("open")) setOpen(false);
+    });
+
+    sheet.querySelectorAll(".all-menu-lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.getAttribute("data-lang");
+        if (nextLang) ctx.setLang(nextLang);
+      });
+    });
+
+    sheet.querySelectorAll(".all-menu-link").forEach((a) => {
+      a.addEventListener("click", () => setOpen(false));
+    });
+
+    window.__syncAllMenuTheme = function (langOverride) {
+      const curLang = langOverride || ctx.getLang();
+      const ui = UI_I18N[curLang] || UI_I18N.ko;
+      const isDark = document.documentElement.classList.contains("dark-mode");
+      if (themeBtn) themeBtn.textContent = isDark ? ui.themeToLight : ui.themeToDark;
+    };
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        ctx.toggleTheme();
+        window.__syncAllMenuTheme();
+      });
+    }
+
+    const mainThemeToggle = document.getElementById("theme-toggle");
+    if (mainThemeToggle) {
+      mainThemeToggle.addEventListener("click", () => {
+        setTimeout(() => window.__syncAllMenuTheme(), 0);
+      });
+    }
+
+    window.__syncAllMenuTheme();
+  };
+})();
