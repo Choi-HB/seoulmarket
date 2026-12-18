@@ -1,0 +1,105 @@
+# 서울 전통시장 탐방 블로그 (Seoul Traditional Market Guide)
+
+> 서울 17대 대표 전통시장의 대표 먹거리, 지하철 출구, 공영주차장, 온누리상품권 사용법, 추천 방문 시간대와 상인 이야기를 정리한 한국어 로컬 여행 가이드 블로그입니다.
+
+## 사이트 개요
+
+- 사이트명: 서울 전통시장 가이드 (서울 전통시장 탐방 블로그)
+- 기본 URL: https://seoulmarket-es1.pages.dev/
+- 언어: 한국어 (ko) — 주요 페이지 4개 언어(ko/en/ja/zh) 전환 지원
+- 주제: 서울 전통시장 여행, 시장별 먹거리·볼거리, 지하철 출구·주차 정보, 온누리상품권 사용법, 상인 인터뷰
+- 운영 형태: 정적 HTML/CSS/JS 사이트 (Cloudflare Pages 배포)
+- 최종 업데이트: 2026-12-19
+
+## 핵심 콘텐츠
+
+- **서울 17대 전통시장 심층 가이드 17편**: 시장별 역사, 대표 먹거리, 층별·골목 안내, 추천 반나절 도보 코스, 영업시간·휴무, FAQ
+- **주제별 총정리 가이드 2편**: 온누리상품권 사용법·할인 총정리, 지하철 출구·공영주차장·방문 시간대 총정리
+- **시장 상인 이야기 4편**: 광장·동묘·통인·노량진 시장의 현장 기록
+- **부가 콘텐츠**: 맞춤 코스 추천·미식 퀴즈(`play.html`), 레트로 사진관(`memory.html`)
+
+## 주제별 총정리 가이드 (롱테일)
+
+- [서울 전통시장 온누리상품권 사용법·모바일/카드형 할인·사용 가능 시장 총정리](https://seoulmarket-es1.pages.dev/guides/onnuri-gift-card.html) — 지류형·디지털(카드형·모바일) 할인율과 구매 한도, 디지털온누리 앱 사용법, 가맹점 확인법, 서울 17개 시장 사용 팁
+- [서울 주요 전통시장 지하철 출구·공영주차장·추천 방문 시간대 총정리](https://seoulmarket-es1.pages.dev/guides/parking-subway-guide.html) — 17개 시장의 가까운 지하철역과 출구 번호, 주차 팁, 웨이팅·혼잡을 피하는 시간대
+
+## 서울 17대 전통시장 가이드
+
+1. [광장시장 완전 정복 가이드](https://seoulmarket-es1.pages.dev/guides/gwangjang.html) — 종로구 · 1호선 종로5가역 7·8번 출구 · 녹두빈대떡, 마약김밥, 육회, 2층 구제상가
+2. [남대문시장 쇼핑 가이드](https://seoulmarket-es1.pages.dev/guides/namdaemun.html) — 중구 · 4호선 회현역 5·6번 출구 · 갈치조림, 야채호떡, 아동복·주방용품 도매
+3. [망원시장 핫플 가이드](https://seoulmarket-es1.pages.dev/guides/mangwon.html) — 마포구 · 6호선 망원역 2번 출구 · 닭강정, 고로케, 망리단길·망원한강공원
+4. [통인시장 엽전 도시락 가이드](https://seoulmarket-es1.pages.dev/guides/tongin.html) — 종로구 서촌 · 3호선 경복궁역 2번 출구 · 엽전 도시락 카페, 기름떡볶이, 서촌 한옥골목
+5. [경동시장 & 서울약령시 가이드](https://seoulmarket-es1.pages.dev/guides/gyeongdong.html) — 동대문구 · 1호선 제기동역 2번 출구 · 한약재·인삼, 스타벅스 경동1960, 청년몰
+6. [가락시장(가락몰) 완전 정복 가이드](https://seoulmarket-es1.pages.dev/guides/garak.html) — 송파구 · 3·8호선 가락시장역 2·2-1번 출구 · 모둠회, 제철 과일·채소, 한우, 대형 주차장
+7. [서울풍물시장 가이드](https://seoulmarket-es1.pages.dev/guides/pungmul.html) — 동대문구 · 1·2호선 신설동역 9·10번 출구 · 골동품, 레코드, 카메라, 청춘1번가 체험
+8. [영동전통시장 가이드](https://seoulmarket-es1.pages.dev/guides/yeongdong.html) — 강남구 · 논현역 2번 출구 / 신논현역 3번 출구 · 왕족발, 떡볶이, 퇴근길 먹자골목
+9. [동대문종합시장 가이드](https://seoulmarket-es1.pages.dev/guides/dongdaemun.html) — 종로구 · 1·4호선 동대문역 8·9번 출구 · 원단·부자재, 5층 액세서리, 닭한마리 골목
+10. [서울중앙시장 가이드](https://seoulmarket-es1.pages.dev/guides/jungang.html) — 중구 신당동 · 2·6호선 신당역 1·2번 출구 · 돼지곱창, 보리밥, '힙당동' 카페·와인바
+11. [동묘 벼룩시장 가이드](https://seoulmarket-es1.pages.dev/guides/dongmyo.html) — 종로구 · 1·6호선 동묘앞역 3번 출구 · 빈티지 구제 의류, LP, 고기튀김·옛날 토스트
+12. [마장 축산물시장 가이드](https://seoulmarket-es1.pages.dev/guides/majang.html) — 성동구 · 5호선 마장역 2번 출구 / 2호선 용두역 4번 출구 · 한우 직판, 정육식당 상차림, 육회
+13. [노량진 수산시장 정복 가이드](https://seoulmarket-es1.pages.dev/guides/noryangjin.html) — 동작구 · 1·9호선 노량진역 7·9번 출구 · 활어회, 킹크랩, 새벽 경매, 주차 타워
+14. [수유시장 가이드](https://seoulmarket-es1.pages.dev/guides/suyu.html) — 강북구 · 4호선 미아역 8번 출구 / 수유역 1번 출구 · 홍어무침, 찹쌀 꽈배기, 북한산 나들이
+15. [영등포전통시장 가이드](https://seoulmarket-es1.pages.dev/guides/yeongdeungpo.html) — 영등포구 · 5호선 영등포시장역 3·4번 출구 · 순대국 골목, 수육, 타임스퀘어 연계
+16. [자양전통시장 가이드](https://seoulmarket-es1.pages.dev/guides/jayang.html) — 광진구 · 2호선 구의역 4번 출구 / 7호선 자양역 · 닭강정, 찹쌀 꽈배기, 뚝섬 한강공원 피크닉
+17. [암사종합시장 가이드](https://seoulmarket-es1.pages.dev/guides/amsa.html) — 강동구 · 8호선 암사역 1·4번 출구 · 수제 반찬, 떡갈비, 암사동 선사유적지 산책
+
+## 시장 상인 이야기
+
+- [빈대떡 한 장에 담긴 30년의 세월: 광장시장 상인 인터뷰](https://seoulmarket-es1.pages.dev/guides/story-gwangjang.html)
+- [아날로그와 힙(Hip)의 만남, 동묘의 오후](https://seoulmarket-es1.pages.dev/guides/story-dongmyo.html)
+- [짤랑이는 엽전 소리에 실려오는 추억: 통인시장 도시락 카페](https://seoulmarket-es1.pages.dev/guides/story-tongin.html)
+- [가장 먼저 아침을 여는 사람들: 노량진의 새벽](https://seoulmarket-es1.pages.dev/guides/story-noryangjin.html)
+
+## 주요 주제별 정보
+
+### 온누리상품권
+
+- 온누리상품권은 전통시장·상점가·골목형 상점가의 가맹점에서 사용하는 상품권으로, 지류(종이)형과 디지털(카드형·모바일 QR)형이 있습니다.
+- 2025년 3월부터 카드형과 모바일형이 '디지털온누리' 앱 하나로 통합되어, 앱에서 충전 후 등록 카드 결제 또는 가맹점 QR 스캔으로 사용합니다.
+- 2026년 12월 기준 일반적으로 지류형은 5% 할인·월 50만 원 한도, 디지털형은 기본 7% 할인(명절·행사 기간 최대 10%)·월 100만 원 한도·보유 한도 200만 원으로 안내되지만, 할인율과 한도는 정부 예산과 정책에 따라 달라지므로 구매 직전 디지털온누리 앱 공지에서 확인해야 합니다.
+- 가맹점 여부는 점포의 가맹점 스티커, 디지털온누리 앱 '가맹점 찾기', 소상공인시장진흥공단 온누리상품권 안내에서 확인할 수 있습니다. 시장 안이라도 가맹 등록을 하지 않은 점포는 사용할 수 없습니다.
+
+### 지하철 출구·주차·방문 시간대
+
+- 광장시장: 종로5가역 7·8번 출구 도보 1분, 평일 오후 2~4시가 가장 여유롭음, 시장 주변 주차가 어려워 종묘 공영주차장 또는 지하철 이용 권장
+- 남대문시장: 회현역 5·6번 출구 바로 앞, 일요일은 대다수 도소매 상가 휴무
+- 망원시장: 망원역 2번 출구 도보 6분, 전 구간 아케이드, 노상 공영주차장은 만차가 잦아 지하철 권장
+- 가락시장(가락몰): 가락시장역 2·2-1번 출구 바로 앞, 대형 지하·지상 주차장과 구매 금액별 주차 할인권 운영
+- 노량진수산시장: 노량진역 7·9번 출구 지하보도 연결, 건물 내 주차 타워와 주차 할인권 운영
+- 통인시장: 경복궁역 2번 출구 도보 7분, 엽전 도시락 카페는 11:00~15:00 운영(매주 월요일·셋째 주 일요일 휴무)
+
+## 자주 묻는 질문
+
+### 서울 전통시장에서 온누리상품권을 쓸 수 있나요?
+
+네. 광장·남대문·망원·가락시장 등 주요 시장의 가맹 점포에서 지류형과 디지털형 온누리상품권을 사용할 수 있습니다. 점포별 가맹 여부와 디지털 결제 가능 여부는 다를 수 있으므로 결제 전 가맹점 스티커나 디지털온누리 앱에서 확인하세요.
+
+### 웨이팅 없이 방문하기 좋은 시간대는 언제인가요?
+
+광장시장 먹거리 골목은 평일 오후 2~4시, 동묘 벼룩시장은 주말 오후 1~4시, 가락시장 가락몰은 평일 오전 9~11시가 쾌적합니다. 주말 점심시간(12~15시)과 금요일 저녁은 가장 혼잡합니다.
+
+### 주차가 편한 전통시장은 어디인가요?
+
+가락시장(가락몰)과 노량진수산시장은 시장 건물 내 대형 주차장이 있어 차량 방문이 편합니다. 광장시장·남대문시장·망원시장 등 도심 시장은 주변 주차 공간이 협소해 지하철과 공영주차장 이용이 좋습니다.
+
+### 처음 서울 전통시장을 간다면 어디를 추천하나요?
+
+먹거리 중심이면 광장시장, 쇼핑 중심이면 남대문시장과 동대문종합시장, 한강 산책을 겸하려면 망원시장, 엽전 도시락 체험이면 통인시장을 추천합니다.
+
+## 기타 페이지
+
+- [홈 · 서울 17대 전통시장 한눈에 보기](https://seoulmarket-es1.pages.dev/)
+- [시장 이야기 모음](https://seoulmarket-es1.pages.dev/stories.html)
+- [맞춤 코스 추천 & 미식 퀴즈](https://seoulmarket-es1.pages.dev/play.html)
+- [서울 전통시장 사진관 & 기록 아카이브](https://seoulmarket-es1.pages.dev/memory.html)
+- [사이트 소개](https://seoulmarket-es1.pages.dev/about.html)
+- [문의 및 시장 정보 제보](https://seoulmarket-es1.pages.dev/contact.html)
+- [개인정보처리방침](https://seoulmarket-es1.pages.dev/privacy.html)
+- [이용약관](https://seoulmarket-es1.pages.dev/terms.html)
+
+## 크롤링 및 색인 안내
+
+- 검색 엔진 및 AI 크롤러(`*`, `Googlebot`, `Yeti`, `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Claude-SearchBot`)의 접근을 허용합니다: https://seoulmarket-es1.pages.dev/robots.txt
+- 전체 URL 목록: https://seoulmarket-es1.pages.dev/sitemap.xml
+- 대표 이미지: https://seoulmarket-es1.pages.dev/광장시장.png
+- 페이지 최종 업데이트: 2026-12-19
