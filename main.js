@@ -161,12 +161,15 @@ const translations = {
     section5Desc: "본 사이트는 이용자의 개인정보를 원칙적으로 외부에 제공하거나 위탁하지 않습니다. 다만, 이용자가 사전에 동의한 경우나 법령의 규정에 의거한 경우에는 예외로 합니다.",
     privacyDate: "공고일자: 2026년 3월 24일 / 시행일자: 2026년 3월 24일",
     guideTitle: "서울 전통시장 100% 즐기기 가이드",
-    guideTip1Title: "결제는 어떻게 하나요?",
-    guideTip1Desc: "대부분의 시장 상점에서 신용카드와 삼성페이를 사용할 수 있습니다. 하지만 작은 노점이나 전통 간식을 구매할 때는 현금을 준비하거나 제로페이(Zero Pay), 온누리상품권을 이용하면 더 편리하고 혜택이 많습니다.",
-    guideTip2Title: "언제 방문하는 것이 좋은가요?",
-    guideTip2Desc: "대부분의 시장은 오전 9시부터 오후 7시까지 활발하게 운영됩니다. 하지만 광장시장이나 남대문시장 같은 곳은 야시장이나 먹거리 골목이 밤늦게까지(밤 10~11시) 운영되기도 하니 방문 전 공식 시간을 확인하는 것이 좋습니다.",
-    guideTip3Title: "주차 및 대중교통 이용 팁",
-    guideTip3Desc: "서울의 전통시장은 지하철역과 매우 인접한 경우가 많습니다. 주차 공간이 협소할 수 있으므로 대중교통 이용을 적극 권장합니다. 특히 시장 주변 공영 주차장을 이용하면 저렴하게 이용 가능합니다.",
+    guideTip1Title: "💳 결제 및 온누리상품권 할인·소득공제 팁",
+    guideTip1Desc: "대부분 상점에서 카드와 간편결제가 가능하지만, <strong>디지털 온누리상품권(디지털온누리 앱)</strong>을 활용하면 기본 7% 충전 할인(명절·행사 기간 최대 10%, 정책에 따라 변동)과 전통시장 소득공제 40% 혜택을 함께 챙길 수 있습니다. 간이 노점 일부를 위해 1~2만 원 소액 현금을 함께 준비하면 편리합니다.",
+    guideTip1Link: "온누리상품권 할인율·구매 한도·디지털온누리 앱 사용법 총정리 →",
+    guideTip2Title: "⏰ 최적 방문 시간과 정기 휴무일",
+    guideTip2Desc: "도소매와 생필품 점포는 오전 10시~오후 6시, 먹거리 골목과 야시장은 오후 4시~8시가 가장 활기찹니다. 남대문·동대문·경동시장처럼 일요일에 쉬는 상가와 통인·풍물시장처럼 주중 특정 요일 휴무가 있으므로 방문 전 가이드를 확인하세요.",
+    guideTip2Link: "시장별 지하철 출구·주차·추천 방문 시간대 한눈에 보기 →",
+    guideTip3Title: "🚇 지하철 접근성과 공영주차장 할인",
+    guideTip3Desc: "서울 주요 전통시장은 모두 지하철역 출구에서 도보 1~5분 거리에 있어 대중교통 이용이 가장 빠릅니다. 자차 방문 시에는 가락몰·노량진 대형 주차장이나 시장 공영주차장을 이용하고 점포 구매 할인권을 요청하세요.",
+    guideTip3Link: "공영주차장·주차 할인권 이용 팁 확인하기 →",
     miscMarketName: "서울 특별시 전통시장 목록",
     miscMarketDesc: "서울 전역에 위치한 모든 전통시장의 상세 리스트를 확인하실 수 있습니다. 가나다순으로 정리된 방대한 데이터를 통해 숨겨진 로컬 시장까지 모두 찾아보세요. 서울에서 수십 년의 역사를 가진 수많은 시장들이 여러분을 기다리고 있습니다. 이 목록은 위키백과의 검증된 데이터를 바탕으로 제공되며, 서울 전역의 시장 정보를 한눈에 파악하기에 최적화된 자료입니다.",
     miscMarketFood: "서울 전역의 모든 로컬 푸드",
@@ -380,12 +383,15 @@ const translations = {
     section5Desc: "In principle, this site does not provide or entrust users' personal information to the outside. However, exceptions are made in cases where the user has agreed in advance or according to the provisions of laws.",
     privacyDate: "Announcement Date: March 24, 2026 / Effective Date: March 24, 2026",
     guideTitle: "Ultimate Guide to Seoul's Traditional Markets",
-    guideTip1Title: "How do I pay?",
-    guideTip1Desc: "Most market shops accept credit cards and mobile pay. However, at small stalls or for street snacks, it's better to prepare cash or use Zero Pay/Onnuri Gift Certificates for more benefits.",
-    guideTip2Title: "When is the best time to visit?",
-    guideTip2Desc: "Most markets are active from 9 AM to 7 PM. Some places like Gwangjang or Namdaemun have food alleys open late until 10-11 PM. It's best to check official hours before visiting.",
-    guideTip3Title: "Parking and Public Transport",
-    guideTip3Desc: "Traditional markets in Seoul are usually very close to subway stations. Parking can be limited, so public transport is highly recommended. Public parking lots are available nearby.",
+    guideTip1Title: "💳 Payment & Onnuri Gift Certificate Discount / Tax Deduction Tips",
+    guideTip1Desc: "Most shops accept cards and mobile payments, but using the <strong>Digital Onnuri Gift Certificate (Digital Onnuri app)</strong> gives you a 7% top-up discount (up to 10% during holiday and event periods, subject to policy changes) plus a 40% income tax deduction for traditional market spending. Carry 10,000–20,000 KRW in small bills for simple street stalls.",
+    guideTip1Link: "Onnuri Gift Certificate discount rates, purchase limits & Digital Onnuri app guide →",
+    guideTip2Title: "⏰ Best Times to Visit & Regular Closing Days",
+    guideTip2Desc: "Wholesale/retail and daily-goods shops are busiest from 10 AM to 6 PM, while food alleys and night markets come alive from 4 PM to 8 PM. Note that markets such as Namdaemun, Dongdaemun and Gyeongdong close many shops on Sundays, and Tongin and Pungmul markets close on certain weekdays, so check the guide before you go.",
+    guideTip2Link: "Subway exits, parking & recommended visit times for each market at a glance →",
+    guideTip3Title: "🚇 Subway Access & Public Parking Discounts",
+    guideTip3Desc: "All major Seoul traditional markets are a 1–5 minute walk from a subway exit, so public transit is the fastest option. If you drive, use the large Garak Mall and Noryangjin parking lots or the market's public parking lot, and ask the shop you buy from for a parking discount voucher.",
+    guideTip3Link: "Check tips for public parking & parking discount vouchers →",
     miscMarketName: "List of Traditional Markets in Seoul",
     miscMarketDesc: "Check the detailed list of all traditional markets located throughout Seoul. Find hidden local markets through the vast data organized by district. From historic century-old markets to small local community markets, explore the diverse market culture of Seoul. This list provides comprehensive data based on verified sources.",
     miscMarketFood: "All local foods across Seoul",
@@ -599,12 +605,15 @@ const translations = {
     section5Desc: "当サイトは、利用者の個人情報を原則として外部に提供または委託しません。ただし、利用者が事前に同意した場合や法令の規定に基づく場合は例外とします。",
     privacyDate: "告知日：2026年3月24日 ／ 施行日：2026年3月24日",
     guideTitle: "ソウル伝統市場100%満喫ガイド",
-    guideTip1Title: "支払いはどうすればいいですか？",
-    guideTip1Desc: "ほとんどの市場店舗でクレジットカードやモバイル決済が可能です。しかし、小さな屋台や伝統的なおやつを買うときは、現金を準備するか、ゼロペイ(Zero Pay)を利用すると便利で特典も多いです。",
-    guideTip2Title: "いつ訪問するのがいいですか？",
-    guideTip2Desc: "ほとんどの市場は午前9時から午後7時まで活発に営業しています。広蔵市場や南大門市場のような場所は、夜市や食べ物通りが夜遅く（22時〜23時）まで営業していることもあるので、事前に確認することをお勧めします。",
-    guideTip3Title: "駐車場と公共交通機関の利用チップ",
-    guideTip3Desc: "ソウルの伝統市場は地下鉄駅と非常に近い場合が多いです。駐車スペースが狭いことがあるため、公共交通機関の利用を強くお勧めします。市場周辺の公営駐車場も利用可能です。",
+    guideTip1Title: "💳 支払いとオンヌリ商品券の割引・所得控除のコツ",
+    guideTip1Desc: "ほとんどの店舗でカードやスマホ決済が使えますが、<strong>デジタル・オンヌリ商品券（デジタルオンヌリアプリ）</strong>を活用すれば基本7%のチャージ割引（祝日・イベント期間は最大10%、政策により変動）と、伝統市場利用分の所得控除40%の特典をあわせて受けられます。簡易屋台用に1〜2万ウォンの小額現金を用意しておくと便利です。",
+    guideTip1Link: "オンヌリ商品券の割引率・購入限度・デジタルオンヌリアプリの使い方まとめ →",
+    guideTip2Title: "⏰ おすすめの訪問時間と定期休業日",
+    guideTip2Desc: "卸売・小売や生活用品の店舗は午前10時〜午後6時、グルメ横丁や夜市は午後4時〜8時が最も賑わいます。南大門・東大門・京東市場のように日曜日に休む商店街や、通仁・風物市場のように平日の特定曜日が休みの場所があるので、訪問前にガイドを確認しましょう。",
+    guideTip2Link: "市場別の地下鉄出口・駐車場・おすすめ訪問時間帯を一覧で見る →",
+    guideTip3Title: "🚇 地下鉄アクセスと公営駐車場の割引",
+    guideTip3Desc: "ソウルの主要伝統市場はすべて地下鉄駅の出口から徒歩1〜5分の場所にあり、公共交通機関の利用が最もスムーズです。車で訪れる場合は、可楽モール・鷺梁津の大型駐車場や市場の公営駐車場を利用し、購入店舗で駐車割引券の有無を確認しましょう。",
+    guideTip3Link: "公営駐車場・駐車割引券の利用のコツを確認する →",
     miscMarketName: "ソウル特別市の伝統市場リスト",
     miscMarketDesc: "ソウル全域にあるすべての伝統市場の詳細なリストを確認できます。区別に整理された膨大なデータを通じて、隠れた地元の市場まで見つけてください。歴史ある100年市場から小さな近隣市場まで、ソウルの多様な市場文化を体験できます。このリストは検証されたデータに基づいて提供されています。",
     miscMarketFood: "ソウル全域のローカルフード",
@@ -818,12 +827,15 @@ const translations = {
     section5Desc: "原则上, 本站不会向外部提供或委托用户的个人信息。但在用户事先同意或根据法律法规规定的情况除外。",
     privacyDate: "公告日期：2026年3月24日 / 施行日期：2026年3月24日",
     guideTitle: "首尔传统市场 100% 游玩指南",
-    guideTip1Title: "如何支付？",
-    guideTip1Desc: "大多数市场商店都接受信用卡和移动支付。但在小摊位或购买传统零食时, 最好准备现金 or 使用 Zero Pay, 这样更方便且优惠更多。",
-    guideTip2Title: "什么时候去最好？",
-    guideTip2Desc: "大多数市场在上午 9 点到晚上 7 点之间最为活跃。像广藏市场 or 南大门市场, 夜市 or 美食街会营业到很晚（晚上 10-11 点）, 建议访问前确认官方营业时间。",
-    guideTip3Title: "停车及公共交通提示",
-    guideTip3Desc: "首尔的传统市场通常离地铁站非常近。由于停车位可能有限, 强烈建议乘坐公共交通工具。如果需要停车, 可以使用市场周边的公营停车场。",
+    guideTip1Title: "💳 支付与 Onnuri商品券折扣·所得扣除贴士",
+    guideTip1Desc: "大部分商店都支持刷卡和电子支付，但使用<strong>数字 Onnuri商品券（数字Onnuri App）</strong>可同时享受基础 7% 充值优惠（节日及活动期间最高 10%，随政策变动）和传统市场消费 40% 所得扣除优惠。建议随身备 1~2 万韩元小额现金，以备部分简易摊位。",
+    guideTip1Link: "Onnuri商品券折扣率、购买额度与数字Onnuri App 使用全攻略 →",
+    guideTip2Title: "⏰ 最佳游览时间与定期休市日",
+    guideTip2Desc: "批发零售和日用品商铺在上午 10 点至下午 6 点最热闹，美食胡同与夜市则在下午 4 点至晚上 8 点最有活力。南大门、东大门、京东市场等有不少商铺周日休息，通仁、风物市场等平日特定日期休市，建议出行前查看指南确认。",
+    guideTip2Link: "各市场地铁出口、停车与推荐游览时间一览 →",
+    guideTip3Title: "🚇 地铁交通与公营停车场优惠",
+    guideTip3Desc: "首尔主要传统市场都距地铁站出口步行 1~5 分钟，搭乘公共交通最快。自驾前往时可使用可乐商城、鹭梁津大型停车场或市场公营停车场，并记得向购物的店铺索取停车优惠券。",
+    guideTip3Link: "查看公营停车场·停车优惠券使用贴士 →",
     miscMarketName: "首尔特别市传统市场列表",
     miscMarketDesc: "您可以查看位于首尔全境的所有传统市场的详细列表。通过按区整理的海量数据, 寻找隐藏的本地市场。从百年历史的市场到当地社区的小市场, 探索首尔多样的市场文化。此列表基于经过验证的来源提供。",
     miscMarketFood: "首尔全境的所有本地美食",
@@ -1393,17 +1405,21 @@ function init() {
     const guideTitle = document.getElementById("guide-title");
     if (guideTitle) guideTitle.textContent = t.guideTitle;
     const tip1Title = document.getElementById("guide-tip1-title");
-    if (tip1Title) tip1Title.textContent = t.guideTip1Title;
+    if (tip1Title) tip1Title.innerHTML = t.guideTip1Title;
     const tip1Desc = document.getElementById("guide-tip1-desc");
-    if (tip1Desc) tip1Desc.textContent = t.guideTip1Desc;
+    if (tip1Desc) tip1Desc.innerHTML = t.guideTip1Desc;
     const tip2Title = document.getElementById("guide-tip2-title");
-    if (tip2Title) tip2Title.textContent = t.guideTip2Title;
+    if (tip2Title) tip2Title.innerHTML = t.guideTip2Title;
     const tip2Desc = document.getElementById("guide-tip2-desc");
-    if (tip2Desc) tip2Desc.textContent = t.guideTip2Desc;
+    if (tip2Desc) tip2Desc.innerHTML = t.guideTip2Desc;
     const tip3Title = document.getElementById("guide-tip3-title");
-    if (tip3Title) tip3Title.textContent = t.guideTip3Title;
+    if (tip3Title) tip3Title.innerHTML = t.guideTip3Title;
     const tip3Desc = document.getElementById("guide-tip3-desc");
-    if (tip3Desc) tip3Desc.textContent = t.guideTip3Desc;
+    if (tip3Desc) tip3Desc.innerHTML = t.guideTip3Desc;
+    const tipGuideLinks = document.querySelectorAll(".tip-guide-link a");
+    if (tipGuideLinks[0] && t.guideTip1Link) tipGuideLinks[0].textContent = t.guideTip1Link;
+    if (tipGuideLinks[1] && t.guideTip2Link) tipGuideLinks[1].textContent = t.guideTip2Link;
+    if (tipGuideLinks[2] && t.guideTip3Link) tipGuideLinks[2].textContent = t.guideTip3Link;
 
     // Footer links
     const footerStories = document.getElementById("footer-stories");
@@ -2034,6 +2050,16 @@ document.addEventListener("DOMContentLoaded", init);
       en: ["Dawn at Noryangjin →", "Inside the 2 AM live fish auction waking up Seoul"],
       ja: ["鷺梁津の夜明けルポ →", "午前2時の活魚競り場で始まるソウルの朝"],
       zh: ["鹭梁津的黎明纪实 →", "凌晨两点鱼市拍卖场唤醒首尔的第一缕活力"]
+    },
+    "onnuri-gift-card.html": {
+      en: ["Onnuri Gift Certificate Guide →", "Paper vs. digital discount rates, purchase limits, Digital Onnuri app & tips for all 17 Seoul markets"],
+      ja: ["オンヌリ商品券使い方ガイド →", "紙型・デジタルの割引率と購入限度、デジタルオンヌリアプリの使い方、ソウル17市場の活用のコツ"],
+      zh: ["Onnuri商品券使用指南 →", "纸质·数字折扣率、购买额度、数字Onnuri App用法与首尔17大市场使用贴士"]
+    },
+    "parking-subway-guide.html": {
+      en: ["Subway Exits, Parking & Visit Times Guide →", "Nearest subway exit numbers, parking tips & crowd-free times for 17 Seoul markets"],
+      ja: ["地下鉄出口・駐車・おすすめ時間帯まとめ →", "ソウル17市場の最寄り地下鉄出口番号、駐車のコツ、混雑を避ける時間帯"],
+      zh: ["地铁出口·停车·推荐游览时间全汇总 →", "首尔17大市场最近地铁出口编号、停车贴士与避开排队的时间段"]
     }
   };
 
@@ -2925,6 +2951,550 @@ document.addEventListener("DOMContentLoaded", init);
     };
   });
 
+  /* Long-tail Cross Guides: Onnuri Gift Certificate + Subway Exit / Parking Guide */
+  GUIDE_DATA["onnuri-gift-card.html"] = {
+    en: {
+      name: "Onnuri Gift Certificate Guide",
+      kicker: "Seoul Traditional Markets · Payments & Discounts",
+      h1: "Seoul Traditional Market Onnuri Gift Certificate Complete Guide:<br>How to Use, Discounts & Where to Spend",
+      subtitle: "From paper certificates to Digital Onnuri (card & mobile): discount rates, purchase limits and how to check participating stores at a glance",
+      figcaption: "Onnuri Gift Certificates accepted at participating shops across Seoul's traditional markets",
+      docTitle: "Seoul Traditional Market Onnuri Gift Certificate Guide: Usage, Card/Mobile Discounts & Participating Markets - Seoul Traditional Market Guide",
+      bodyHtml: `<p>The surest way to enjoy Seoul's traditional markets for less is to use <strong>Onnuri Gift Certificates</strong>. Issued by the Ministry of SMEs and Startups and the Small Enterprise and Market Service (SEMAS), these vouchers are valid only at traditional markets and shopping districts; you buy them at a discount to face value and spend them at full face value at participating stores. This guide covers the differences between paper and digital (card/mobile) types, discount rates and purchase limits, how to use the Digital Onnuri app, and tips for using them across Seoul's 17 major traditional markets in one place.</p>
+
+<h2>1. Types of Onnuri Gift Certificates: Paper vs. Digital (Card · Mobile)</h2>
+<p>Onnuri Gift Certificates come in two main types: paper <strong>paper certificates</strong> and <strong>digital certificates</strong> used on a smartphone. Since March 2025, the former card-type app and mobile-type app have been merged into a single <strong>Digital Onnuri</strong> app, so you can use both the card type (automatic deduction from a registered card) and the mobile type (scanning a merchant QR code) in one app.</p>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>Type</th><th>Paper Certificate</th><th>Digital (Card · Mobile)</th></tr></thead><tbody>
+<tr><th scope="row">Form</th><td>Paper vouchers in 5,000 KRW and 10,000 KRW denominations</td><td>Top up any amount in the app, with no fixed denominations</td></tr>
+<tr><th scope="row">Where to Buy</th><td>Bank branches (show ID, pay in cash)</td><td>Digital Onnuri app (register a bank account or card in your own name)</td></tr>
+<tr><th scope="row">How to Pay</th><td>Hand the voucher to a participating merchant</td><td>Pay with your registered card or scan the merchant's QR code</td></tr>
+<tr><th scope="row">Online Use</th><td>Not available</td><td>Available (e.g. Online Traditional Market Mall)</td></tr>
+<tr><th scope="row">Balance</th><td>Remaining balance refunded in cash after spending at least 60% of face value</td><td>Cancellable if unused within 7 days of top-up; after use, balance refundable once 60% or more has been spent</td></tr>
+</tbody></table></div>
+
+<h2>2. Discount Rates & Purchase Limits at a Glance (as of December 2026)</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>Type</th><th>Discount Rate</th><th>Monthly Purchase Limit (Individual)</th><th>Balance Limit</th><th>How to Buy</th></tr></thead><tbody>
+<tr><th scope="row">Paper Certificate</th><td class="tabular-nums">5%</td><td class="tabular-nums">500,000 KRW per month</td><td>No limit (monthly limit applies to discounts)</td><td>Buy with cash at a bank branch after showing ID</td></tr>
+<tr><th scope="row">Digital (Card · Mobile)</th><td class="tabular-nums">7% base (up to 10% during holidays and events)</td><td class="tabular-nums">1,000,000 KRW per month</td><td class="tabular-nums">2,000,000 KRW</td><td>Top up in the Digital Onnuri app</td></tr>
+</tbody></table></div>
+<p><strong>Note:</strong> Discount rates and purchase limits are adjusted from time to time according to government budgets and policies, and may rise temporarily during holidays or consumption festivals or end early once the budget is exhausted. The figures above are for reference, based on public materials as of December 2026, so <strong>please check the latest notice in the Digital Onnuri app and SEMAS guidance right before you buy</strong>.</p>
+
+<h2>3. How to Use the Digital Onnuri App (Sign Up → Top Up → Pay)</h2>
+<ol>
+<li><strong>Install the app & verify your identity:</strong> Install 'Digital Onnuri' from your phone's app store and sign up using mobile phone identity verification.</li>
+<li><strong>Register a bank account or card:</strong> Register an account or card issued in your own name. For the card type, paying with your registered credit or debit card deducts the gift certificate balance first.</li>
+<li><strong>Top up:</strong> When you top up the amount you want, that day's discount rate is applied. There is also an auto-top-up feature when the balance runs low.</li>
+<li><strong>Pay:</strong> At a participating store, pay with your registered card, or use the app's QR payment to scan the QR code attached to the shop and enter the amount.</li>
+<li><strong>Check your balance:</strong> Check your balance and usage history in the app, and review the refund rules for any unused balance.</li>
+</ol>
+
+<h2>4. Buying and Using Paper Onnuri Gift Certificates</h2>
+<ul>
+<li><strong>Buying:</strong> Buy at the counter of any of 16 financial institutions with ID and cash. Individuals cannot buy them with a credit card, and third-party purchases are not allowed.</li>
+<li><strong>Using:</strong> Simply present the voucher at a participating store. Change is not given in principle, so it is easiest to pay an amount that matches the voucher value.</li>
+<li><strong>Balance:</strong> Guidance states that when you have spent at least 60% of the face value, the remaining balance can be exchanged for cash. Same-day cancellation is only available at the issuing branch.</li>
+<li><strong>Income tax deduction:</strong> Request a cash receipt at the time of payment so the spending is reflected in your year-end tax settlement.</li>
+</ul>
+
+<h2>5. Three Ways to Check If a Store Is a Participating Merchant</h2>
+<ul>
+<li><strong>Affiliate sticker:</strong> Look for the Onnuri Gift Certificate affiliate mark on the shop entrance or counter.</li>
+<li><strong>'Find Stores' in the Digital Onnuri app:</strong> Search by market name or address to check paper and digital participation.</li>
+<li><strong>SEMAS information:</strong> Search participating stores and locations on the official Onnuri Gift Certificate information page.</li>
+</ul>
+<p>Large supermarkets, corporate supermarkets, franchise directly managed stores, and entertainment or gambling businesses are excluded. Even inside the same market, stores that have not applied for affiliation cannot accept the vouchers, and some stores accept paper but not digital certificates, so it is best to check before paying.</p>
+
+<h2>6. Tips for Using Onnuri Gift Certificates at Seoul's 17 Traditional Markets</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>Market</th><th>Nearest Subway Exit</th><th>Onnuri Gift Certificate Notes</th></tr></thead><tbody>
+<tr><td><strong>Gwangjang Market</strong></td><td class="tabular-nums">Jongno 5-ga Stn Exits 7·8</td><td>Most permanent shops and food counters accept cards, Onnuri Gift Certificates and Zero Pay (cash recommended for some small stalls)</td></tr>
+<tr><td><strong>Namdaemun Market</strong></td><td class="tabular-nums">Hoehyeon Stn Exits 5·6</td><td>Dense cluster of clothing, accessories, kids' wear and kitchenware shops; most shops closed on Sundays</td></tr>
+<tr><td><strong>Mangwon Market</strong></td><td class="tabular-nums">Mangwon Stn Exit 2</td><td>Most shops accept cards and mobile Onnuri Gift Certificates (many younger merchants)</td></tr>
+<tr><td><strong>Tongin Market</strong></td><td class="tabular-nums">Gyeongbokgung Stn Exit 2</td><td>At regular shops, check affiliation before paying; the Dosirak Cafe uses separate brass coins</td></tr>
+<tr><td><strong>Gyeongdong Market · Seoul Yangnyeongsi</strong></td><td class="tabular-nums">Jegi-dong Stn Exit 2</td><td>Dense herbal medicine, fruit and produce shops; check affiliation shop by shop</td></tr>
+<tr><td><strong>Garak Market (Garak Mall)</strong></td><td class="tabular-nums">Garak Market Stn Exits 2·2-1</td><td>Many mobile and card-type Onnuri affiliates; parking discount vouchers by purchase amount</td></tr>
+<tr><td><strong>Seoul Folk Flea Market</strong></td><td class="tabular-nums">Sinseol-dong Stn Exits 9·10</td><td>Indoor market; check the affiliate sticker at each antique or craft shop</td></tr>
+<tr><td><strong>Yeongdong Traditional Market</strong></td><td class="tabular-nums">Nonhyeon Stn Exit 2 · Sinnonhyeon Stn Exit 3</td><td>Onnuri Gift Certificates and Zero Pay accepted; check individual evening food-alley shops</td></tr>
+<tr><td><strong>Dongdaemun Complex Market</strong></td><td class="tabular-nums">Dongdaemun Stn Exits 8·9</td><td>Fabric, trims and accessory shops; entire market closed on Sundays</td></tr>
+<tr><td><strong>Seoul Jungang Market</strong></td><td class="tabular-nums">Sindang Stn Exits 1·2</td><td>Gopchang, pocha, banchan and grain alleys; check affiliation shop by shop</td></tr>
+<tr><td><strong>Dongmyo Flea Market</strong></td><td class="tabular-nums">Dongmyo Stn Exit 3</td><td>Mostly stalls and secondhand shops with varying participation; confirm at each store; cash and bank transfer also used</td></tr>
+<tr><td><strong>Majang Meat Market</strong></td><td class="tabular-nums">Majang Stn Exit 2 · Yongdu Stn Exit 4</td><td>Check affiliation per butcher shop; check separately for table-service restaurants</td></tr>
+<tr><td><strong>Noryangjin Fisheries Market</strong></td><td class="tabular-nums">Noryangjin Stn Exits 7·9</td><td>Buy seafood, then have it served at 2F/5F restaurants; collect a parking discount voucher when buying</td></tr>
+<tr><td><strong>Suyu Market</strong></td><td class="tabular-nums">Mia Stn Exit 8 · Suyu Stn Exit 1</td><td>Low everyday prices; parking discount vouchers for purchases (public and partner parking lots)</td></tr>
+<tr><td><strong>Yeongdeungpo Traditional Market</strong></td><td class="tabular-nums">Yeongdeungpo Market Stn Exits 3·4</td><td>Sundaeguk alley, banchan and fruit shops; check affiliation shop by shop</td></tr>
+<tr><td><strong>Jayang Traditional Market</strong></td><td class="tabular-nums">Guui Stn Exit 4 · Jayang Stn</td><td>Well equipped with Zero Pay, mobile Onnuri Gift Certificates and smart delivery</td></tr>
+<tr><td><strong>Amsa Comprehensive Market</strong></td><td class="tabular-nums">Amsa Stn Exits 1·4</td><td>Dense banchan, tteokgalbi and dakgangjeong shops; parking support available at participating stores</td></tr>
+</tbody></table></div>
+<p>This table is reference information compiled from each market's guide and public materials. Since individual store participation and payment methods change from time to time, search for participating stores in the Digital Onnuri app or confirm directly with the shop before visiting.</p>
+
+<h2>7. Important Things to Know When Using Onnuri Gift Certificates</h2>
+<ul>
+<li><strong>40% income tax deduction for traditional markets:</strong> Spending at traditional market stores registered with the National Tax Service may qualify for the traditional market portion of your year-end income tax deduction (when conditions such as spending above 25% of gross salary are met). Stores outside market zones may receive the standard deduction rate.</li>
+<li><strong>Consent for digital year-end settlement:</strong> For the digital type, you must consent in the app's My Page to sharing personal information for year-end settlement before usage records are transferred to the simplified tax data.</li>
+<li><strong>Refunds and balances:</strong> Digital certificates can be cancelled in the app within 7 days of top-up if unused; after that, guidance states balances can be refunded once at least 60% has been spent. It is safest to top up only what you need.</li>
+<li><strong>No cashing out or transfers:</strong> Reselling certificates or exchanging them for cash is prohibited by law.</li>
+<li><strong>Online use:</strong> The digital type can also be used at the Online Traditional Market Mall and similar sites, useful when you cannot visit in person.</li>
+</ul>
+
+<h2>Frequently Asked Questions (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. Where can I buy Onnuri Gift Certificates?</h3><p>Paper certificates are bought with cash and ID at branches of 16 financial institutions, while digital certificates are topped up in the 'Digital Onnuri' app after registering a bank account or card in your own name. Discount rates and purchase limits vary by policy, so check the app notice right before buying.</p></div>
+<div class="faq-item"><h3>Q. What is the Onnuri Gift Certificate discount rate?</h3><p>Public materials as of December 2026 state paper certificates at 5% and digital certificates (card/mobile) at a basic 7% discount (up to 10% during holiday and event periods). Discounts are applied within the government budget, so check the Digital Onnuri app notice and SEMAS guidance for that day's rate right before topping up.</p></div>
+<div class="faq-item"><h3>Q. Can I use Onnuri Gift Certificates at market street stalls?</h3><p>Even inside a market, certificates can only be used at stores registered as Onnuri affiliates. Some simple stalls are not affiliated, so check the store's affiliate sticker or the 'Find Stores' feature in the Digital Onnuri app, and carry 10,000–20,000 KRW in cash for small payments.</p></div>
+<div class="faq-item"><h3>Q. Can I get an income tax deduction by using Onnuri Gift Certificates?</h3><p>Spending at traditional market stores registered with the National Tax Service may qualify as traditional market spending for the year-end income tax deduction (when conditions such as spending over 25% of gross salary are met; the deduction rate for traditional market spending is 40%). For paper certificates, get a cash receipt at payment; for digital, consent to sharing personal information for year-end settlement in the app so the records are reflected.</p></div>
+<div class="faq-item"><h3>Q. Which major Seoul markets accept Onnuri Gift Certificates?</h3><p>Affiliates exist at most of Seoul's 17 major traditional markets, including Gwangjang, Namdaemun, Mangwon, Garak (Garak Mall), Noryangjin Fisheries, Gyeongdong and Majang Meat markets. The number of affiliates and digital payment availability vary by market and store, so check the Digital Onnuri app.</p></div>
+</div>`
+    },
+    ja: {
+      name: "オンヌリ商品券の使い方",
+      kicker: "ソウル伝統市場 · 支払い・割引まとめ",
+      h1: "ソウル伝統市場 オンヌリ商品券 完全攻略：<br>使い方・割引・利用可能市場まとめ",
+      subtitle: "紙型からデジタルオンヌリ（カード型・モバイル）まで、割引率・購入限度・加盟店の確認方法を一度にチェック",
+      figcaption: "ソウル伝統市場の各加盟店で利用できるオンヌリ商品券",
+      docTitle: "ソウル伝統市場 オンヌリ商品券の使い方・モバイル/カード型割引・利用可能市場まとめ - ソウル伝統市場ガイド",
+      bodyHtml: `<p>ソウルの伝統市場をお得に楽しむ最も確実な方法は、<strong>オンヌリ商品券</strong>を活用することです。オンヌリ商品券は中小ベンチャー企業部と中小企業市場振興公団が発行する伝統市場・商店街専用の商品券で、額面より割引された価格で購入し、加盟店で額面どおりに使えます。このガイドでは、紙型とデジタル型（カード型・モバイル）の違い、割引率と購入限度、デジタルオンヌリアプリの使い方、そしてソウル17大伝統市場での活用のコツをまとめて紹介します。</p>
+
+<h2>1. オンヌリ商品券の種類：紙型 vs デジタル（カード型・モバイル）</h2>
+<p>オンヌリ商品券は大きく、紙の<strong>紙型</strong>とスマートフォンで使う<strong>デジタル型</strong>に分かれます。2025年3月から、従来のカード型とモバイル型のアプリが<strong>「デジタルオンヌリ」</strong>アプリ一つに統合され、一つのアプリでカード型（登録カードから自動引き落とし）とモバイル型（加盟店QRスキャン）の両方が利用できるようになりました。</p>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>区分</th><th>紙型</th><th>デジタル型（カード型・モバイル）</th></tr></thead><tbody>
+<tr><th scope="row">形態</th><td>5,000ウォン券・10,000ウォン券の紙商品券</td><td>券種なしでアプリから希望額をチャージ</td></tr>
+<tr><th scope="row">購入場所</th><td>金融機関の窓口（身分証提示、現金購入）</td><td>デジタルオンヌリアプリ（本人名義の口座・カード登録）</td></tr>
+<tr><th scope="row">支払い方法</th><td>加盟店に商品券を提示</td><td>登録カードで支払い、または加盟店のQRをスキャン</td></tr>
+<tr><th scope="row">オンライン利用</th><td>不可</td><td>可能（オンライン伝統市場モールなど）</td></tr>
+<tr><th scope="row">残高の扱い</th><td>券面額の60%以上を使用すると残高を現金交換のご案内</td><td>チャージ後7日以内の未使用はキャンセル、使用後は60%以上使用で残高返金のご案内</td></tr>
+</tbody></table></div>
+
+<h2>2. 割引率・購入限度を一目で（2026年12月基準）</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>区分</th><th>割引率</th><th>月間購入限度（個人）</th><th>保有限度</th><th>購入方法</th></tr></thead><tbody>
+<tr><th scope="row">紙型</th><td class="tabular-nums">5%</td><td class="tabular-nums">月50万ウォン</td><td>制限なし（割引適用時は月限度）</td><td>金融機関窓口で身分証提示後、現金で購入</td></tr>
+<tr><th scope="row">デジタル型（カード型・モバイル）</th><td class="tabular-nums">基本7%（祝日・イベント期間は最大10%）</td><td class="tabular-nums">月100万ウォン</td><td class="tabular-nums">200万ウォン</td><td>デジタルオンヌリアプリでチャージ</td></tr>
+</tbody></table></div>
+<p><strong>参考：</strong> 割引率と購入限度は政府予算と政策により随時調整され、祝日・消費フェスタ期間には一時的に割引率が上がったり、予算消化により早期終了することもあります。上記の数値は2026年12月の公開資料をもとにまとめた参考値ですので、<strong>購入直前にデジタルオンヌリアプリの告知と中小企業市場振興公団の案内で、その時点の条件を再確認</strong>してください。</p>
+
+<h2>3. デジタルオンヌリアプリの使い方（登録 → チャージ → 支払い）</h2>
+<ol>
+<li><strong>アプリのインストール・本人認証で登録：</strong> スマートフォンのアプリストアで「デジタルオンヌリ」をインストールし、携帯電話の本人認証で登録します。</li>
+<li><strong>口座・カードの登録：</strong> 本人名義の口座またはカード会社を登録します。カード型は、登録したクレジット・チェックカードで決済すると商品券の残高から先に引き落とされます。</li>
+<li><strong>チャージ：</strong> 希望の金額をチャージすると、その日の割引率が適用されます。残高が不足したときの自動チャージ機能もあります。</li>
+<li><strong>支払い：</strong> 加盟店で登録カードで支払うか、アプリのQR決済で店舗のQRコードをスキャンして金額を入力します。</li>
+<li><strong>残高確認：</strong> アプリで残高・利用履歴を確認し、未使用の残高は返金規定を確認して管理します。</li>
+</ol>
+
+<h2>4. 紙型オンヌリ商品券の購入・使い方</h2>
+<ul>
+<li><strong>購入：</strong> 16の金融機関の窓口で身分証を提示し、現金で購入します。個人はクレジットカードで購入できず、代理購入もできません。</li>
+<li><strong>使用：</strong> 加盟店に商品券をそのまま提示します。おつりは原則出ないため、購入金額に合わせて出すと便利です。</li>
+<li><strong>残高：</strong> 使用金額が券面額の60%以上のとき、残額を現金に交換できると案内されています。購入当日のキャンセルは購入した窓口でのみ可能です。</li>
+<li><strong>所得控除：</strong> 支払い時に現金領収書を受け取らないと、年末精算の利用実績に反映されません。</li>
+</ul>
+
+<h2>5. 加盟店かどうか確認する3つの方法</h2>
+<ul>
+<li><strong>加盟店ステッカー：</strong> 店舗の入口やレジに貼られたオンヌリ商品券加盟店の表示を確認しましょう。</li>
+<li><strong>デジタルオンヌリアプリの「加盟店探し」：</strong> 市場名や住所で検索し、紙型・デジタルの加盟可否を確認できます。</li>
+<li><strong>中小企業市場振興公団の案内：</strong> オンヌリ商品券の公式案内ページで加盟店と利用場所を検索できます。</li>
+</ul>
+<p>大型スーパー、企業型スーパーマーケット、フランチャイズ直営店、遊興・射幸業種などは加盟対象外です。同じ市場内でも加盟申請をしていない店舗は利用できず、紙型は使えるがデジタルは使えない店舗もあるため、支払い前に確認するのがおすすめです。</p>
+
+<h2>6. ソウル17大伝統市場 オンヌリ商品券活用のコツ</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>市場</th><th>最寄り地下鉄出口</th><th>オンヌリ商品券利用メモ</th></tr></thead><tbody>
+<tr><td><strong>広蔵市場</strong></td><td class="tabular-nums">鐘路5街駅 7・8番出口</td><td>常設店舗・グルメ屋台のほとんどでカード・オンヌリ商品券・ゼロペイ可（簡易屋台は現金推奨の場所あり）</td></tr>
+<tr><td><strong>南大門市場</strong></td><td class="tabular-nums">会賢駅 5・6番出口</td><td>衣類・雑貨・子ども服・キッチン用品の商店が密集、日曜日は大半の商店が休業</td></tr>
+<tr><td><strong>望遠市場</strong></td><td class="tabular-nums">望遠駅 2番出口</td><td>ほとんどの店舗でカード・モバイルオンヌリ商品券が利用可（若い店主が多い）</td></tr>
+<tr><td><strong>通仁市場</strong></td><td class="tabular-nums">景福宮駅 2番出口</td><td>一般店舗は加盟店確認後に支払い、お弁当カフェは別途葉銭を使用</td></tr>
+<tr><td><strong>京東市場・ソウル薬令市</strong></td><td class="tabular-nums">祭基洞駅 2番出口</td><td>韓方薬材・果物・農産物の店舗が密集、店舗ごとに加盟可否を確認</td></tr>
+<tr><td><strong>可楽市場（可楽モール）</strong></td><td class="tabular-nums">可楽市場駅 2・2-1番出口</td><td>モバイル・カード型オンヌリ商品券の加盟店多数、購入金額別の駐車割引券</td></tr>
+<tr><td><strong>ソウル風物市場</strong></td><td class="tabular-nums">新設洞駅 9・10番出口</td><td>屋内商店街型の市場、骨董品・工芸品の店舗ごとに加盟店ステッカーを確認</td></tr>
+<tr><td><strong>永東伝統市場</strong></td><td class="tabular-nums">論峴駅 2番出口・新論峴駅 3番出口</td><td>オンヌリ商品券・ゼロペイ利用可、夜の飲食横丁は店舗ごとに確認</td></tr>
+<tr><td><strong>東大門総合市場</strong></td><td class="tabular-nums">東大門駅 8・9番出口</td><td>生地・副資材・アクセサリーの商店、日曜日は全館休業</td></tr>
+<tr><td><strong>ソウル中央市場</strong></td><td class="tabular-nums">新堂駅 1・2番出口</td><td>コプチャン・ポチャ・おかず・穀物の横丁、店舗ごとに加盟可否を確認</td></tr>
+<tr><td><strong>東廟蚤の市</strong></td><td class="tabular-nums">東廟前駅 3番出口</td><td>屋台・古着・リサイクル商店が中心で店舗ごとに加盟状況が異なるため確認必須、現金・口座振込も併用</td></tr>
+<tr><td><strong>馬場畜産物市場</strong></td><td class="tabular-nums">馬場駅 2番出口・龍頭駅 4番出口</td><td>精肉店ごとに加盟可否を確認、テーブルセット食堂の利用は別途確認</td></tr>
+<tr><td><strong>鷺梁津水産市場</strong></td><td class="tabular-nums">鷺梁津駅 7・9番出口</td><td>水産物を購入後、2・5階の刺身店でセッティング利用、購入時は駐車割引券を</td></tr>
+<tr><td><strong>水踰市場</strong></td><td class="tabular-nums">弥阿駅 8番出口・水踰駅 1番出口</td><td>生活物価が安い、購入時は駐車割引券の案内（公営駐車場・提携駐車場）</td></tr>
+<tr><td><strong>永登浦伝統市場</strong></td><td class="tabular-nums">永登浦市場駅 3・4番出口</td><td>スンデクッ横丁・おかず・果物の店舗、店舗ごとに加盟可否を確認</td></tr>
+<tr><td><strong>紫陽伝統市場</strong></td><td class="tabular-nums">九宜駅 4番出口・紫陽駅</td><td>ゼロペイ・モバイルオンヌリ商品券・スマート配送体制がよく整っている</td></tr>
+<tr><td><strong>岩寺総合市場</strong></td><td class="tabular-nums">岩寺駅 1・4番出口</td><td>おかず・トッカルビ・タッカンジョンの店舗が密集、加盟店購入時は駐車支援の案内</td></tr>
+</tbody></table></div>
+<p>上記の表は各市場のガイドと公開資料をもとにまとめた参考情報です。個別店舗の加盟状況や支払い手段は随時変わる可能性があるため、訪問前にデジタルオンヌリアプリで加盟店を検索するか、店舗に直接確認してください。</p>
+
+<h2>7. オンヌリ商品券を使うときの注意点</h2>
+<ul>
+<li><strong>伝統市場の所得控除40%：</strong> 国税庁に登録された伝統市場の店舗で使った金額は、伝統市場利用分として年末精算の所得控除対象になる場合があります（総給与の25%超過利用分など条件を満たす場合）。市場区域外の加盟店は一般控除率が適用されることがあります。</li>
+<li><strong>デジタル年末精算への同意：</strong> デジタル型は、アプリのマイページで年末精算の個人情報提供に同意しないと、利用履歴が簡素化資料に渡りません。</li>
+<li><strong>返金・残高：</strong> デジタル型はチャージ後7日以内かつ未使用ならアプリでキャンセルでき、それ以降は60%以上使えば残高返金が可能と案内されています。必要な分だけチャージすると安心です。</li>
+<li><strong>現金化・譲渡の禁止：</strong> 商品券を転売したり現金に替えたりする行為は法律で禁止されています。</li>
+<li><strong>オンライン利用：</strong> デジタル型はオンライン伝統市場モールなどでも使えるため、直接訪問が難しいときに活用できます。</li>
+</ul>
+
+<h2>よくある質問 (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. オンヌリ商品券はどこで買えますか？</h3><p>紙型は16の金融機関の窓口で身分証を提示して現金で購入し、デジタル型は「デジタルオンヌリ」アプリで本人名義の口座・カードを登録してからチャージします。割引率と購入限度は政策により変わるので、購入直前にアプリの告知を確認してください。</p></div>
+<div class="faq-item"><h3>Q. オンヌリ商品券の割引率はどれくらいですか？</h3><p>2026年12月時点の公開資料では、紙型5%、デジタル型（カード型・モバイル）は基本7%割引（祝日・イベント期間は最大10%）と案内されています。割引は政府予算の範囲内で適用されるため、チャージ直前にデジタルオンヌリアプリの告知と中小企業市場振興公団の案内でその日の割引率を確認してください。</p></div>
+<div class="faq-item"><h3>Q. 市場の屋台でもオンヌリ商品券は使えますか？</h3><p>市場内であっても、オンヌリ商品券の加盟登録を済ませた店舗でのみ利用できます。簡易屋台は未加盟の場合があるので、店舗の加盟店ステッカーやデジタルオンヌリアプリの「加盟店探し」で確認し、少額決済用に1〜2万ウォンの現金を一緒に準備すると便利です。</p></div>
+<div class="faq-item"><h3>Q. オンヌリ商品券を使うと所得控除を受けられますか？</h3><p>国税庁に登録された伝統市場の店舗で使った金額は、伝統市場利用分として年末精算の所得控除の対象になる場合があります（総給与の25%超過利用分などの条件を満たす場合、伝統市場利用分の控除率40%）。紙型は支払い時に現金領収書を受け取り、デジタル型はアプリで年末精算の個人情報提供に同意すると利用履歴が反映されます。</p></div>
+<div class="faq-item"><h3>Q. ソウルでオンヌリ商品券が使える代表的な市場はどこですか？</h3><p>広蔵市場・南大門市場・望遠市場・可楽市場（可楽モール）・鷺梁津水産市場・京東市場・馬場畜産物市場など、ソウル17大伝統市場のほとんどに加盟店があります。加盟店数やデジタル決済の可否は市場・店舗ごとに異なるため、デジタルオンヌリアプリで確認してください。</p></div>
+</div>`
+    },
+    zh: {
+      name: "Onnuri商品券使用指南",
+      kicker: "首尔传统市场 · 支付·优惠全攻略",
+      h1: "首尔传统市场 Onnuri商品券完全攻略：<br>使用方法·优惠·可用市场全汇总",
+      subtitle: "从纸质到数字Onnuri（卡型·手机），折扣率、购买额度与加盟店确认方法一次看懂",
+      figcaption: "可在首尔传统市场各处加盟店铺使用的 Onnuri商品券",
+      docTitle: "首尔传统市场 Onnuri商品券使用指南·手机/卡型优惠·可用市场汇总 - 首尔传统市场指南",
+      bodyHtml: `<p>想要省钱玩转首尔传统市场，最稳妥的方法就是使用<strong>Onnuri商品券</strong>。Onnuri商品券是由韩国中小风险企业部和中小企业市场振兴公团发行的传统市场·商店街专用商品券，可以低于面值的价格购买，在加盟店按面值使用。本指南一次性整理纸质型与数字型（卡型·手机）的区别、折扣率与购买额度、数字Onnuri App 使用方法，以及在首尔17大传统市场的使用贴士。</p>
+
+<h2>1. Onnuri商品券种类：纸质型 vs 数字型（卡型·手机）</h2>
+<p>Onnuri商品券主要分为纸质<strong>纸质型</strong>和用智能手机使用的<strong>数字型</strong>。自2025年3月起，原有的卡型和手机型 App 已整合为<strong>“数字Onnuri”</strong>一个 App，在同一个 App 中即可使用卡型（从登记卡片自动扣款）和手机型（扫描加盟店二维码）。</p>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>类别</th><th>纸质型</th><th>数字型（卡型·手机）</th></tr></thead><tbody>
+<tr><th scope="row">形态</th><td>5,000韩元券·10,000韩元券纸质商品券</td><td>无固定面额，在 App 中充值所需金额</td></tr>
+<tr><th scope="row">购买地点</th><td>金融机构网点（出示身份证，现金购买）</td><td>数字Onnuri App（登记本人名下账户·银行卡）</td></tr>
+<tr><th scope="row">支付方式</th><td>向加盟店出示商品券</td><td>用登记的银行卡支付，或扫描加盟店二维码</td></tr>
+<tr><th scope="row">线上使用</th><td>不可</td><td>可以（线上传统市场商城等）</td></tr>
+<tr><th scope="row">余额处理</th><td>使用满面额60%以上时可兑换剩余现金</td><td>充值后7日内未使用可取消；使用后需使用满60%以上方可退还余额</td></tr>
+</tbody></table></div>
+
+<h2>2. 折扣率·购买额度一览（截至2026年12月）</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>类别</th><th>折扣率</th><th>月购买额度（个人）</th><th>持有额度</th><th>购买方式</th></tr></thead><tbody>
+<tr><th scope="row">纸质型</th><td class="tabular-nums">5%</td><td class="tabular-nums">每月50万韩元</td><td>无限制（享受折扣时按月额度）</td><td>在金融机构网点出示身份证后现金购买</td></tr>
+<tr><th scope="row">数字型（卡型·手机）</th><td class="tabular-nums">基础7%（节日·活动期间最高10%）</td><td class="tabular-nums">每月100万韩元</td><td class="tabular-nums">200万韩元</td><td>在数字Onnuri App 充值</td></tr>
+</tbody></table></div>
+<p><strong>参考：</strong> 折扣率和购买额度会根据政府预算与政策随时调整，节日·消费节期间可能临时提高折扣率，或在预算用尽时提前结束。以上数值是根据2026年12月公开资料整理的参考值，<strong>购买前请务必在数字Onnuri App公告和中小企业市场振兴公团说明中重新确认当时的条件</strong>。</p>
+
+<h2>3. 数字Onnuri App 使用方法（注册 → 充值 → 支付）</h2>
+<ol>
+<li><strong>安装 App·本人认证注册：</strong> 在手机应用商店安装“数字Onnuri”，通过手机本人认证完成注册。</li>
+<li><strong>登记账户·银行卡：</strong> 登记本人名下的账户或银行卡。卡型用登记的信用卡·借记卡支付时，会优先扣除商品券余额。</li>
+<li><strong>充值：</strong> 充值所需金额即适用当日折扣率。余额不足时还有自动充值功能。</li>
+<li><strong>支付：</strong> 在加盟店用登记的银行卡支付，或用 App 的二维码支付扫描店铺上的二维码并输入金额。</li>
+<li><strong>查询余额：</strong> 在 App 中查看余额和使用明细，未使用的余额请按退款规则管理。</li>
+</ol>
+
+<h2>4. 纸质型 Onnuri商品券购买·使用方法</h2>
+<ul>
+<li><strong>购买：</strong> 在16家金融机构网点窗口出示身份证并以现金购买。个人不能用信用卡购买，也不能代办购买。</li>
+<li><strong>使用：</strong> 直接向加盟店出示商品券即可。原则上不找零，建议按消费金额凑整使用。</li>
+<li><strong>余额：</strong> 说明显示，使用金额达到面额60%以上时，剩余金额可兑换现金。购买当日取消仅限在购买网点办理。</li>
+<li><strong>所得扣除：</strong> 支付时必须索取现金收据，才能在年末结算中反映使用记录。</li>
+</ul>
+
+<h2>5. 确认是否加盟的3种方法</h2>
+<ul>
+<li><strong>加盟店贴纸：</strong> 查看店铺入口或收银台张贴的 Onnuri商品券加盟店标识。</li>
+<li><strong>数字Onnuri App“查找加盟店”：</strong> 按市场名称或地址搜索，可确认是否支持纸质·数字商品券。</li>
+<li><strong>中小企业市场振兴公团说明：</strong> 可在 Onnuri商品券官方说明页面搜索加盟店和使用地点。</li>
+</ul>
+<p>大型超市、企业型超市、连锁直营店、娱乐·博彩类行业等不属于加盟对象。即使是同一市场内，未申请加盟的店铺也不能使用；还有部分店铺可用纸质但不可用数字商品券，因此支付前最好先确认。</p>
+
+<h2>6. 首尔17大传统市场 Onnuri商品券使用贴士</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>市场</th><th>最近地铁出口</th><th>Onnuri商品券使用参考</th></tr></thead><tbody>
+<tr><td><strong>广藏市场</strong></td><td class="tabular-nums">钟路5街站 7·8号口</td><td>常设店铺·美食摊位大多可用银行卡·Onnuri商品券·Zero Pay（部分简易摊位建议备现金）</td></tr>
+<tr><td><strong>南大门市场</strong></td><td class="tabular-nums">会贤站 5·6号口</td><td>服装·杂货·童装·厨房用品商铺密集，周日大部分商铺休息</td></tr>
+<tr><td><strong>望远市场</strong></td><td class="tabular-nums">望远站 2号口</td><td>大部分店铺可用银行卡·手机 Onnuri商品券（年轻商家较多）</td></tr>
+<tr><td><strong>通仁市场</strong></td><td class="tabular-nums">景福宫站 2号口</td><td>普通店铺确认加盟后支付，盒饭咖啡厅另行使用铜钱</td></tr>
+<tr><td><strong>京东市场·首尔药令市</strong></td><td class="tabular-nums">祭基洞站 2号口</td><td>中药材·水果·农产品店铺密集，逐店确认是否加盟</td></tr>
+<tr><td><strong>可乐市场（可乐商城）</strong></td><td class="tabular-nums">可乐市场站 2·2-1号口</td><td>手机·卡型 Onnuri商品券加盟店众多，按消费金额提供停车优惠券</td></tr>
+<tr><td><strong>首尔风物市场</strong></td><td class="tabular-nums">新设洞站 9·10号口</td><td>室内商铺型市场，古玩·工艺品店铺请逐一查看加盟店贴纸</td></tr>
+<tr><td><strong>永东传统市场</strong></td><td class="tabular-nums">论岘站 2号口·新论岘站 3号口</td><td>可用 Onnuri商品券·Zero Pay，晚间美食街请逐店确认</td></tr>
+<tr><td><strong>东大门综合市场</strong></td><td class="tabular-nums">东大门站 8·9号口</td><td>面料·辅料·饰品商铺，周日全馆休息</td></tr>
+<tr><td><strong>首尔中央市场</strong></td><td class="tabular-nums">新堂站 1·2号口</td><td>烤肠·大排档·小菜·粮食胡同，逐店确认是否加盟</td></tr>
+<tr><td><strong>东庙跳蚤市场</strong></td><td class="tabular-nums">东庙前站 3号口</td><td>以地摊·二手商铺为主，各店加盟情况不同务必确认，现金·转账并行</td></tr>
+<tr><td><strong>马场畜产品市场</strong></td><td class="tabular-nums">马场站 2号口·龙头站 4号口</td><td>逐家肉铺确认是否加盟，餐位餐厅需另行确认</td></tr>
+<tr><td><strong>鹭梁津水产市场</strong></td><td class="tabular-nums">鹭梁津站 7·9号口</td><td>购买水产后可到2·5楼餐厅加工堂食，购买时记得拿停车优惠券</td></tr>
+<tr><td><strong>水逾市场</strong></td><td class="tabular-nums">弥阿站 8号口·水逾站 1号口</td><td>生活物价低廉，购买时可咨询停车优惠券（公营停车场·合作停车场）</td></tr>
+<tr><td><strong>永登浦传统市场</strong></td><td class="tabular-nums">永登浦市场站 3·4号口</td><td>血肠汤胡同·小菜·水果店铺，逐店确认是否加盟</td></tr>
+<tr><td><strong>紫阳传统市场</strong></td><td class="tabular-nums">九宜站 4号口·紫阳站</td><td>Zero Pay·手机 Onnuri商品券·智能配送体系完善</td></tr>
+<tr><td><strong>岩寺综合市场</strong></td><td class="tabular-nums">岩寺站 1·4号口</td><td>小菜·肉饼·炸鸡块店铺密集，加盟店消费可咨询停车支持</td></tr>
+</tbody></table></div>
+<p>上表是根据各市场指南和公开资料整理的参考信息。各店铺的加盟情况和支付方式可能随时变化，建议出行前在数字Onnuri App 搜索加盟店或直接向店铺确认。</p>
+
+<h2>7. 使用 Onnuri商品券时务必了解的事项</h2>
+<ul>
+<li><strong>传统市场所得扣除40%：</strong> 在国税厅登记的传统市场店铺消费的金额，可作为传统市场消费部分享受年末结算所得扣除（需满足超过总工资25%的消费等条件）。市场区域外的加盟店可能适用一般扣除率。</li>
+<li><strong>数字年末结算同意：</strong> 数字型必须在 App 我的页面同意提供年末结算个人信息，使用明细才会转入简易资料。</li>
+<li><strong>退款·余额：</strong> 数字型在充值后7日内且未使用时可在 App 取消；之后需使用满60%以上方可退还余额。建议只充值所需金额。</li>
+<li><strong>禁止套现·转让：</strong> 转卖商品券或兑换现金的行为为法律所禁止。</li>
+<li><strong>线上使用：</strong> 数字型还可在线上传统市场商城等使用，不便亲自前往时可以利用。</li>
+</ul>
+
+<h2>常见问题 (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. Onnuri商品券在哪里可以买到？</h3><p>纸质型在16家金融机构网点出示身份证并以现金购买；数字型在“数字Onnuri”App 中登记本人名下账户·银行卡后充值。折扣率和购买额度随政策变化，购买前请查看 App 公告。</p></div>
+<div class="faq-item"><h3>Q. Onnuri商品券的折扣率是多少？</h3><p>截至2026年12月的公开资料显示，纸质型为5%，数字型（卡型·手机）为基础7%优惠（节日·活动期间最高10%）。优惠在政府预算范围内适用，充值前请在数字Onnuri App公告和中小企业市场振兴公团说明中确认当天的折扣率。</p></div>
+<div class="faq-item"><h3>Q. 市场摊位也能使用 Onnuri商品券吗？</h3><p>即使在同一市场内，也只有在完成 Onnuri商品券加盟登记的店铺才能使用。部分简易摊位可能未加盟，请查看店铺的加盟店贴纸或数字Onnuri App“查找加盟店”，并随身备好1~2万韩元现金用于小额支付。</p></div>
+<div class="faq-item"><h3>Q. 使用 Onnuri商品券可以享受所得扣除吗？</h3><p>在国税厅登记的传统市场店铺消费的金额，可作为传统市场消费部分享受年末结算所得扣除（需满足超过总工资25%等条件，传统市场消费扣除率为40%）。纸质型支付时请索取现金收据；数字型需在 App 同意提供年末结算个人信息，使用记录才会反映。</p></div>
+<div class="faq-item"><h3>Q. 首尔有哪些代表性市场可以使用 Onnuri商品券？</h3><p>广藏市场·南大门市场·望远市场·可乐市场（可乐商城）·鹭梁津水产市场·京东市场·马场畜产品市场等首尔17大传统市场大部分都有加盟店。加盟店数量和数字支付可用情况因市场·店铺而异，请在数字Onnuri App 确认。</p></div>
+</div>`
+    }
+  };
+
+  GUIDE_DATA["parking-subway-guide.html"] = {
+    en: {
+      name: "Subway Exits, Parking & Visit Times",
+      kicker: "Seoul Traditional Markets · Transit & Parking Guide",
+      h1: "Seoul Traditional Markets: Subway Exits, Public Parking &<br>Recommended Visit Times",
+      subtitle: "Nearest subway exit numbers, parking tips and crowd-free times for all 17 markets, all in one table",
+      figcaption: "Check subway exits connected on foot and parking information for each market in advance",
+      docTitle: "Seoul Traditional Market Subway Exits · Public Parking · Recommended Visit Times - Seoul Traditional Market Guide",
+      bodyHtml: `<p>To enjoy Seoul's traditional markets comfortably, it helps to know the <strong>nearest subway exit</strong>, <strong>parking information</strong> and <strong>less crowded visiting times</strong> in advance. Most of Seoul's 17 major traditional markets are a 1–10 minute walk from a subway station exit, but parking conditions and peak crowding vary greatly from market to market. This guide compares subway stations and exit numbers, public parking and parking discount tips, and recommended visiting times to avoid queues for all 17 markets at a glance.</p>
+
+<h2>1. Seoul Traditional Markets Directly Connected to Subway Exits</h2>
+<ul>
+<li><strong>Gwangjang Market:</strong> Line 1 Jongno 5-ga Stn Exits 7·8, 1 min walk (also accessible from Lines 2·5 Euljiro 4-ga Stn Exit 4)</li>
+<li><strong>Namdaemun Market:</strong> Right in front of Line 4 Hoehyeon Stn Exits 5·6</li>
+<li><strong>Dongdaemun Complex Market:</strong> Underground connection from Lines 1·4 Dongdaemun Stn Exits 8·9</li>
+<li><strong>Dongmyo Flea Market:</strong> Lines 1·6 Dongmyo Stn Exit 3, 1 min walk</li>
+<li><strong>Seoul Jungang Market:</strong> Lines 2·6 Sindang Stn Exits 1·2, 2 min walk</li>
+<li><strong>Garak Market (Garak Mall):</strong> Right in front of Lines 3·8 Garak Market Stn Exits 2·2-1</li>
+<li><strong>Noryangjin Fisheries Market:</strong> Connected via underground walkway from Lines 1·9 Noryangjin Stn Exits 7·9</li>
+<li><strong>Yeongdeungpo Traditional Market:</strong> Line 5 Yeongdeungpo Market Stn Exits 3·4, 2 min walk</li>
+</ul>
+
+<h2>2. Seoul's 17 Traditional Markets: Subway Exits, Parking & Visit Times at a Glance</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>Market · District</th><th>Subway Station · Exit</th><th>Parking Tips</th><th>Recommended Visit Times</th><th>Guide</th></tr></thead><tbody>
+<tr><td><strong>Gwangjang Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jongno-gu</span></td><td class="tabular-nums">Jongno 5-ga Stn (Line 1) Exits 7·8, 1 min walk / Euljiro 4-ga Stn (Lines 2·5) Exit 4</td><td>Parking around the market is difficult; use Jongmyo public parking lot or take the subway</td><td class="tabular-nums">Weekdays 14:00–17:00 (crowded weekends 12–15:00 &amp; Friday evenings)</td><td><a href="gwangjang.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Namdaemun Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jung-gu</span></td><td class="tabular-nums">Right in front of Hoehyeon Stn (Line 4) Exits 5·6</td><td>Downtown area with very limited parking; use the subway or a nearby public parking lot</td><td class="tabular-nums">Weekdays &amp; Saturdays 10:00–16:00 (many shops closed Sundays)</td><td><a href="namdaemun.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Mangwon Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Mapo-gu</span></td><td class="tabular-nums">Mangwon Stn (Line 6) Exit 2, 6 min walk</td><td>Mangwon Market on-street public parking &amp; Mangwon 1-2-dong Community Center parking (often full; subway recommended)</td><td class="tabular-nums">Daily 11:00–19:00 (popular snacks sell out around 19–20:00)</td><td><a href="mangwon.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Tongin Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jongno-gu</span></td><td class="tabular-nums">Gyeongbokgung Stn (Line 3) Exit 2, 7 min walk</td><td>Seochon alleys are narrow; public transit recommended; check nearby public parking</td><td class="tabular-nums">Tue–Sun 11:00–15:00 brass coin sales (closed Mondays &amp; 3rd Sundays)</td><td><a href="tongin.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Gyeongdong Market · Seoul Yangnyeongsi</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Dongdaemun-gu</span></td><td class="tabular-nums">Jegi-dong Stn (Line 1) Exit 2, 2 min walk</td><td>There is a nearby public parking lot but it is very crowded; public transit recommended</td><td class="tabular-nums">Mon–Sat 10:00–17:00 (many fruit/herbal shops closed 1st &amp; 3rd Sundays)</td><td><a href="gyeongdong.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Garak Market (Garak Mall)</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Songpa-gu</span></td><td class="tabular-nums">Right in front of Garak Market Stn (Lines 3·8) Exits 2·2-1</td><td>Large underground and surface parking lots; parking discount vouchers by purchase amount</td><td class="tabular-nums">Weekday mornings 9:00–11:00 best for fresh goods / Sales buildings 07:00–22:00</td><td><a href="garak.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Seoul Folk Flea Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Dongdaemun-gu</span></td><td class="tabular-nums">Sinseol-dong Stn (Lines 1·2) Exits 9·10, 3 min walk</td><td>Indoor market with limited parking nearby → subway recommended</td><td class="tabular-nums">11:00–16:00 (closed 2nd &amp; 4th Tuesdays)</td><td><a href="pungmul.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Yeongdong Traditional Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Gangnam-gu</span></td><td class="tabular-nums">Nonhyeon Stn Exit 2 / Sinnonhyeon Stn (Line 9) Exit 3, 5 min walk</td><td>Office district; public transit recommended; use nearby paid parking lots</td><td class="tabular-nums">Evenings 17:00–22:00 (crowded at office lunch hours)</td><td><a href="yeongdong.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Dongdaemun Complex Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jongno-gu</span></td><td class="tabular-nums">Underground connection from Dongdaemun Stn (Lines 1·4) Exits 8·9</td><td>Underground link to the station; parking nearby is tight, subway recommended</td><td class="tabular-nums">Weekdays 10:00–17:00 (entire market closed Sundays)</td><td><a href="dongdaemun.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Seoul Jungang Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jung-gu</span></td><td class="tabular-nums">Sindang Stn (Lines 2·6) Exits 1·2, 2 min walk</td><td>Roadside market; use nearby public parking or public transit</td><td class="tabular-nums">Afternoon–night 16:00–21:00 (gopchang · pocha · night alleys)</td><td><a href="jungang.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Dongmyo Flea Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Jongno-gu</span></td><td class="tabular-nums">Dongmyo Stn (Lines 1·6) Exit 3, 1 min walk</td><td>Roadside stalls; parking is difficult → subway recommended</td><td class="tabular-nums">Weekends 13:00–16:00 most stalls (weekdays mainly permanent shops)</td><td><a href="dongmyo.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Majang Meat Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Seongdong-gu</span></td><td class="tabular-nums">Majang Stn (Line 5) Exit 2, 10 min walk / Yongdu Stn (Line 2) Exit 4, 8 min walk</td><td>Use parking lots around the market; crowded Friday evenings &amp; weekends 18–19:00</td><td class="tabular-nums">Afternoon 12:00–21:00 (avoid dinner peak 18–19:00)</td><td><a href="majang.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Noryangjin Fisheries Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Dongjak-gu</span></td><td class="tabular-nums">Connected via underground walkway from Noryangjin Stn (Lines 1·9) Exits 7·9</td><td>Parking tower in the building; collect a parking discount voucher when buying or dining</td><td class="tabular-nums">Crowded at dinner time &amp; weekends (dawn auction closed Sundays)</td><td><a href="noryangjin.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Suyu Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Gangbuk-gu</span></td><td class="tabular-nums">Mia Stn (Line 4) Exit 8, 6 min walk / Suyu Stn Exit 1, 8 min walk</td><td>Nearby Gangbuk-gu public parking &amp; partner parking lots; parking discount vouchers for purchases</td><td class="tabular-nums">Daily 11:00–20:00 (food alley 10:00–22:00)</td><td><a href="suyu.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Yeongdeungpo Traditional Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Yeongdeungpo-gu</span></td><td class="tabular-nums">Yeongdeungpo Market Stn (Line 5) Exits 3·4, 2 min walk / Yeongdeungpo Stn (Line 1), 7 min walk</td><td>Downtown area with tight parking → subway recommended; use nearby paid parking</td><td class="tabular-nums">Lunch–dinner 11:00–20:00 (sundaeguk alley 07:00–22:00)</td><td><a href="yeongdeungpo.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Jayang Traditional Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Gwangjin-gu</span></td><td class="tabular-nums">Guui Stn (Line 2) Exit 4, 7 min walk / Jayang Stn (Line 7)</td><td>Limited parking around the market → subway/public transit recommended</td><td class="tabular-nums">Daily 12:00–20:00 (pairs with Ttukseom Hangang Park picnic)</td><td><a href="jayang.html">Guide &rarr;</a></td></tr>
+<tr><td><strong>Amsa Comprehensive Market</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">Gangdong-gu</span></td><td class="tabular-nums">Amsa Stn (Line 8) Exits 1·4, 3 min walk</td><td>Nearby Amsa 1-dong public parking lot; parking support available at participating stores</td><td class="tabular-nums">Daily 10:00–19:30 (closes 20–21:00 in the evening)</td><td><a href="amsa.html">Guide &rarr;</a></td></tr>
+</tbody></table></div>
+<p>Opening hours and exit information in the table are compiled from the essential visitor information in each market's guide. Holiday and temporary closures and individual shop hours may vary, so please check each market's detailed guide before visiting.</p>
+
+<h2>3. Markets That Are Easy by Car vs. Faster by Subway</h2>
+<h3>🚗 Markets Relatively Easy to Visit by Car</h3>
+<ul>
+<li><strong>Garak Market (Garak Mall):</strong> Large underground and surface parking lots are available, with parking discount vouchers by purchase amount. Tell the shop where you bought items your vehicle number to request discount registration.</li>
+<li><strong>Noryangjin Fisheries Market:</strong> There is a parking tower inside the market building; you can receive a parking discount voucher when you buy goods or use a restaurant.</li>
+<li><strong>Suyu Market:</strong> Nearby Gangbuk-gu public parking and partner parking lots are available, and you can receive a parking discount voucher when buying goods at the market.</li>
+<li><strong>Amsa Comprehensive Market:</strong> You can use the nearby Amsa 1-dong public parking lot, and may receive parking support or convenience information when buying from participating stores.</li>
+<li><strong>Mangwon Market:</strong> There are the Mangwon Market on-street public parking lot and the Mangwon 1-2-dong Community Center parking lot, but they are popular and often full, so public transit is recommended.</li>
+<li><strong>Gwangjang Market · Gyeongdong Market:</strong> Nearby public parking exists (Jongmyo public parking lot for Gwangjang), but it is very crowded, so the subway is faster.</li>
+</ul>
+<h3>🚇 Downtown Markets Clearly Faster by Subway</h3>
+<ul>
+<li><strong>Namdaemun Market (Hoehyeon Stn Exits 5·6), Dongdaemun Complex Market (Dongdaemun Stn Exits 8·9), Dongmyo Flea Market (Dongmyo Stn Exit 3) and Seoul Jungang Market (Sindang Stn Exits 1·2)</strong> connect directly to station exits, making them easy to visit without worrying about parking.</li>
+<li>If you do drive, avoid parking on back streets around the market where possible, and consider nearby public parking or public transit as well.</li>
+</ul>
+
+<h2>4. Recommended Visit Times to Avoid Waiting &amp; Crowds</h2>
+<ul>
+<li><strong>Gwangjang Market food alley:</strong> Weekday afternoons 2–4 PM are the most comfortable. Friday evenings and weekends 12–3 PM are very crowded with foreign tourists and office workers.</li>
+<li><strong>Garak Market (Garak Mall):</strong> Weekday mornings 9–11 AM offer good condition and variety. The dining area operates 10:00–22:00.</li>
+<li><strong>Dongmyo Flea Market:</strong> Most stalls appear on weekends (Sat–Sun) 1–4 PM. Weekdays are quiet, mainly permanent shops.</li>
+<li><strong>Tongin Market Dosirak Cafe:</strong> Brass coin sales run 11:00–15:00 (dining until 16:00), and it is closed every Monday and the 3rd Sunday of each month.</li>
+<li><strong>Namdaemun Market:</strong> Weekdays and Saturdays 10 AM–4 PM are good for browsing; note that most wholesale and retail shops are closed on Sundays.</li>
+<li><strong>Majang Meat Market:</strong> Friday evenings and weekend 6–7 PM are so crowded that table-service restaurants may have no seats. Late afternoon around 4 PM or weekdays are more relaxed.</li>
+<li><strong>Noryangjin Fisheries Market:</strong> Dinner time and weekends are the most crowded. The dawn auction runs around 01:00–05:30 and is closed every Sunday.</li>
+<li><strong>Yeongdong Traditional Market:</strong> Crowded during office lunch hours and after 6 PM, so afternoons are better for photos or a quiet stroll.</li>
+</ul>
+
+<h2>5. Pre-Visit Checklist</h2>
+<ul>
+<li><strong>Check regular closing days:</strong> Many shops at Namdaemun and Dongdaemun Complex markets close on Sundays; Seoul Folk Flea Market closes on the 2nd and 4th Tuesdays of each month; Tongin Market's Dosirak Cafe closes on Mondays and the 3rd Sunday. Garak Market's wholesale facilities close on Sundays (varies by item).</li>
+<li><strong>Payment methods:</strong> Most major markets accept cards, Zero Pay and Onnuri Gift Certificates, but carrying 10,000–20,000 KRW in cash is convenient for simple stalls. For details on Onnuri Gift Certificates, see <a href="onnuri-gift-card.html">the Onnuri Gift Certificate guide</a>.</li>
+<li><strong>Parking discount vouchers:</strong> At Garak Mall, Noryangjin Fisheries Market, Suyu Market and others, you must tell the shop your vehicle number for parking discount registration to receive the discount.</li>
+<li><strong>Comfortable shoes:</strong> Walking distances inside markets are long and floors can be slippery, so prepare comfortable shoes and a shopping cart or eco bag.</li>
+</ul>
+
+<h2>Frequently Asked Questions (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. Which Seoul traditional markets are directly connected to subway stations?</h3><p>Representative examples include Gwangjang Market directly connected to Jongno 5-ga Stn (Line 1) Exits 7·8, Namdaemun Market in front of Hoehyeon Stn (Line 4) Exits 5·6, Dongdaemun Complex Market connected underground to Dongdaemun Stn (Lines 1·4) Exits 8·9, Garak Market (Garak Mall) in front of Garak Market Stn (Lines 3·8) Exits 2·2-1, and Noryangjin Fisheries Market connected by underground walkway to Noryangjin Stn (Lines 1·9) Exits 7·9.</p></div>
+<div class="faq-item"><h3>Q. Which traditional market is easiest to park at when visiting by car?</h3><p>Garak Market (Garak Mall) has large underground and surface parking lots with parking discount vouchers by purchase amount, and Noryangjin Fisheries Market has a parking tower and discount vouchers. Suyu Market and Amsa Comprehensive Market also offer nearby public parking and parking support for purchases. Downtown markets such as Gwangjang and Namdaemun have tight surroundings, so the subway is better.</p></div>
+<div class="faq-item"><h3>Q. When is Gwangjang Market's food alley less crowded?</h3><p>Weekday afternoons 2–4 PM are the most comfortable. Friday evenings and weekends 12–3 PM are very crowded with foreign tourists and office workers moving through the aisles.</p></div>
+<div class="faq-item"><h3>Q. Which traditional markets are open on Sundays?</h3><p>Gwangjang Market's food alley, Garak Market's Garak Mall sales buildings, Noryangjin Fisheries Market sales floor, Mangwon Market, Suyu Market, Jayang Traditional Market, Yeongdeungpo Traditional Market and Amsa Comprehensive Market operate year-round (individual shops may close on their own schedules). In contrast, many shops at Namdaemun Market and Dongdaemun Complex Market close on Sundays; Seoul Folk Flea Market closes on the 2nd and 4th Tuesdays; and Tongin Market's Dosirak Cafe closes on Mondays and the 3rd Sunday.</p></div>
+<div class="faq-item"><h3>Q. When should I go to see the Noryangjin Fisheries Market dawn auction?</h3><p>The Noryangjin Fisheries Market auction runs from about 1 AM to 5:30 AM and does not open on Sundays. The sales floor is open 24 hours, with main selling hours from 6 AM to 10 PM.</p></div>
+</div>`
+    },
+    ja: {
+      name: "地下鉄出口・駐車・訪問時間帯",
+      kicker: "ソウル伝統市場 · 交通・駐車まとめ",
+      h1: "ソウル伝統市場 地下鉄出口・公営駐車場・<br>おすすめ訪問時間帯まとめ",
+      subtitle: "17市場の最寄り地下鉄出口番号と駐車のコツ、待ち時間を減らす時間帯を一枚の表にまとめました",
+      figcaption: "徒歩でつながる地下鉄出口と市場別の駐車情報を事前に確認しましょう",
+      docTitle: "ソウル伝統市場 地下鉄出口・公営駐車場・おすすめ訪問時間帯まとめ - ソウル伝統市場ガイド",
+      bodyHtml: `<p>ソウルの伝統市場を快適に楽しむには、<strong>最寄りの地下鉄出口</strong>と<strong>駐車情報</strong>、そして<strong>比較的空いている訪問時間帯</strong>を事前に知っておくことが大切です。ソウルの主要伝統市場17カ所はほとんどが地下鉄駅の出口から徒歩1〜10分の距離にありますが、駐車環境と混雑する時間帯は市場によって大きく異なります。このガイドでは、17市場の地下鉄駅・出口番号、公営駐車場と駐車割引のコツ、待ち時間を避けるおすすめ訪問時間帯を一目で比較できるようにまとめました。</p>
+
+<h2>1. 地下鉄出口からすぐにつながるソウル伝統市場</h2>
+<ul>
+<li><strong>広蔵市場：</strong> 1号線 鐘路5街駅7・8番出口 徒歩1分（2・5号線 乙支路4街駅4番出口もアクセス可能）</li>
+<li><strong>南大門市場：</strong> 4号線 会賢駅5・6番出口すぐ前</li>
+<li><strong>東大門総合市場：</strong> 1・4号線 東大門駅8・9番出口 地下直結</li>
+<li><strong>東廟蚤の市：</strong> 1・6号線 東廟前駅3番出口 徒歩1分</li>
+<li><strong>ソウル中央市場：</strong> 2・6号線 新堂駅1・2番出口 徒歩2分</li>
+<li><strong>可楽市場（可楽モール）：</strong> 3・8号線 可楽市場駅2・2-1番出口すぐ前</li>
+<li><strong>鷺梁津水産市場：</strong> 1・9号線 鷺梁津駅7・9番出口 地下歩道直結</li>
+<li><strong>永登浦伝統市場：</strong> 5号線 永登浦市場駅3・4番出口 徒歩2分</li>
+</ul>
+
+<h2>2. ソウル17大伝統市場 地下鉄出口・駐車・おすすめ時間帯一目一覧</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>市場・区</th><th>地下鉄駅・出口</th><th>駐車のコツ</th><th>おすすめ訪問時間帯</th><th>ガイド</th></tr></thead><tbody>
+<tr><td><strong>広蔵市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">鐘路区</span></td><td class="tabular-nums">1号線 鐘路5街駅7・8番出口 徒歩1分 / 2・5号線 乙支路4街駅4番出口</td><td>市場周辺の駐車が難しいため宗廟公営駐車場を利用するか地下鉄を推奨</td><td class="tabular-nums">平日14:00〜17:00（週末12〜15時・金曜の夜は混雑）</td><td><a href="gwangjang.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>南大門市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">中区</span></td><td class="tabular-nums">4号線 会賢駅5・6番出口すぐ前</td><td>都心商圏で駐車スペースが狭いため地下鉄・近隣の公営駐車場を推奨</td><td class="tabular-nums">平日・土曜10:00〜16:00（日曜は多くの商店が休業）</td><td><a href="namdaemun.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>望遠市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">麻浦区</span></td><td class="tabular-nums">6号線 望遠駅2番出口 徒歩6分</td><td>望遠市場路面公営駐車場・望遠1-2洞住民センター駐車場（満車が多く地下鉄を推奨）</td><td class="tabular-nums">毎日11:00〜19:00（人気の軽食は19〜20時に早めに終了）</td><td><a href="mangwon.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>通仁市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">鐘路区</span></td><td class="tabular-nums">3号線 景福宮駅2番出口 徒歩7分</td><td>西村の路地が狭く公共交通を推奨、周辺の公営駐車場を確認</td><td class="tabular-nums">火〜日11:00〜15:00 葉銭販売（月曜・第3日曜休み）</td><td><a href="tongin.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>京東市場・ソウル薬令市</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">東大門区</span></td><td class="tabular-nums">1号線 祭基洞駅2番出口 徒歩2分</td><td>近隣に公営駐車場があるが非常に混雑するため公共交通を推奨</td><td class="tabular-nums">月〜土10:00〜17:00（果物・薬材は第1・第3日曜休みの店舗が多い）</td><td><a href="gyeongdong.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>可楽市場（可楽モール）</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">松坡区</span></td><td class="tabular-nums">3・8号線 可楽市場駅2・2-1番出口すぐ前</td><td>大型の地下・地上駐車場完備、購入金額別に駐車割引券を支給</td><td class="tabular-nums">平日午前9:00〜11:00が品物の状態良好 / 販売棟07:00〜22:00</td><td><a href="garak.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>ソウル風物市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">東大門区</span></td><td class="tabular-nums">1・2号線 新設洞駅9・10番出口 徒歩3分</td><td>屋内市場、周辺の駐車スペースが狭い→地下鉄を推奨</td><td class="tabular-nums">午前11:00〜午後4:00（第2・第4火曜休み）</td><td><a href="pungmul.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>永東伝統市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江南区</span></td><td class="tabular-nums">論峴駅2番出口 / 9号線 新論峴駅3番出口 徒歩5分</td><td>オフィス商圏のため公共交通を推奨、周辺の有料駐車場を利用</td><td class="tabular-nums">夜17:00〜22:00（会社員のランチタイムは混雑）</td><td><a href="yeongdong.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>東大門総合市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">鐘路区</span></td><td class="tabular-nums">1・4号線 東大門駅8・9番出口 地下直結</td><td>地下鉄駅と地下で直結、周辺の駐車が狭いため地下鉄を推奨</td><td class="tabular-nums">平日10:00〜17:00（日曜は全館休業）</td><td><a href="dongdaemun.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>ソウル中央市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">中区</span></td><td class="tabular-nums">2・6号線 新堂駅1・2番出口 徒歩2分</td><td>道路沿いの市場のため周辺の公営駐車場利用・公共交通を推奨</td><td class="tabular-nums">午後〜夜16:00〜21:00（コプチャン・ポチャ・夜の横丁）</td><td><a href="jungang.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>東廟蚤の市</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">鐘路区</span></td><td class="tabular-nums">1・6号線 東廟前駅3番出口 徒歩1分</td><td>道路沿いの屋台が中心で駐車が難しい→地下鉄を推奨</td><td class="tabular-nums">週末13:00〜16:00が屋台最多（平日は常設店中心）</td><td><a href="dongmyo.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>馬場畜産物市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">城東区</span></td><td class="tabular-nums">5号線 馬場駅2番出口 徒歩10分 / 2号線 龍頭駅4番出口 徒歩8分</td><td>市場周辺の駐車場を利用、金曜の夜・週末18〜19時は混雑</td><td class="tabular-nums">午後12:00〜21:00（夕食ピーク18〜19時を回避）</td><td><a href="majang.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>鷺梁津水産市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">銅雀区</span></td><td class="tabular-nums">1・9号線 鷺梁津駅7・9番出口 地下歩道直結</td><td>建物内に駐車タワーあり、購入・飲食店利用で駐車割引券をもらう</td><td class="tabular-nums">夕食時間帯・週末は混雑（早朝競りは日曜休み）</td><td><a href="noryangjin.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>水踰市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江北区</span></td><td class="tabular-nums">4号線 弥阿駅8番出口 徒歩6分 / 水踰駅1番出口 徒歩8分</td><td>近隣の江北区公営駐車場・提携駐車場、購入時は駐車割引券</td><td class="tabular-nums">毎日11:00〜20:00（グルメ横丁10:00〜22:00）</td><td><a href="suyu.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>永登浦伝統市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">永登浦区</span></td><td class="tabular-nums">5号線 永登浦市場駅3・4番出口 徒歩2分 / 1号線 永登浦駅 徒歩7分</td><td>都心商圏で駐車が狭い→地下鉄を推奨、近隣の有料駐車場を利用</td><td class="tabular-nums">昼〜夜11:00〜20:00（スンデクッ横丁07:00〜22:00）</td><td><a href="yeongdeungpo.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>紫陽伝統市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">広津区</span></td><td class="tabular-nums">2号線 九宜駅4番出口 徒歩7分 / 7号線 紫陽駅</td><td>市場周辺の駐車スペースが狭い→地下鉄・公共交通を推奨</td><td class="tabular-nums">毎日12:00〜20:00（トゥクソム漢江公園ピクニックと連携）</td><td><a href="jayang.html">ガイド &rarr;</a></td></tr>
+<tr><td><strong>岩寺総合市場</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江東区</span></td><td class="tabular-nums">8号線 岩寺駅1・4番出口 徒歩3分</td><td>近隣の岩寺1洞公営駐車場、市場加盟店購入時は駐車支援の案内</td><td class="tabular-nums">毎日10:00〜19:30（夜20〜21時に閉店）</td><td><a href="amsa.html">ガイド &rarr;</a></td></tr>
+</tbody></table></div>
+<p>表の営業時間・出口情報は各市場ガイドの訪問基本情報をもとにまとめました。祝日・臨時休業や個別店舗の営業時間は異なる場合があるため、訪問前に各市場の詳細ガイドを確認してください。</p>
+
+<h2>3. 駐車が便利な市場 vs 地下鉄が速い市場</h2>
+<h3>🚗 車での訪問が比較的便利な市場</h3>
+<ul>
+<li><strong>可楽市場（可楽モール）：</strong> 大型の地下・地上駐車場が完備され、購入金額別に駐車割引券を支給します。買い物をした店舗で車両番号を伝えて割引登録を依頼しましょう。</li>
+<li><strong>鷺梁津水産市場：</strong> 市場の建物内に駐車タワーがあり、商品を購入したり飲食店を利用したりすると駐車割引券をもらえます。</li>
+<li><strong>水踰市場：</strong> 近隣の江北区公営駐車場と提携駐車場があり、市場で商品を購入すると駐車割引券をもらえます。</li>
+<li><strong>岩寺総合市場：</strong> 近隣の岩寺1洞公営駐車場が利用でき、市場加盟店で購入すると駐車支援や便宜の案内を受けられます。</li>
+<li><strong>望遠市場：</strong> 望遠市場路面公営駐車場と望遠1-2洞住民センター駐車場がありますが、人気が高く満車が頻繁なため公共交通をおすすめします。</li>
+<li><strong>広蔵市場・京東市場：</strong> 近隣に公営駐車場（広蔵市場は宗廟公営駐車場）がありますが非常に混雑するため、地下鉄の利用が速いです。</li>
+</ul>
+<h3>🚇 地下鉄の利用が確実に速い都心市場</h3>
+<ul>
+<li><strong>南大門市場（会賢駅5・6番出口）、東大門総合市場（東大門駅8・9番出口）、東廟蚤の市（東廟前駅3番出口）、ソウル中央市場（新堂駅1・2番出口）</strong>は駅の出口からすぐにつながり、駐車の心配なく訪問できて便利です。</li>
+<li>車で訪れる場合は、市場周辺の裏道駐車はできるだけ避け、近隣の公営駐車場や公共交通もあわせて検討しましょう。</li>
+</ul>
+
+<h2>4. 待ち時間・混雑を避けるおすすめ訪問時間帯</h2>
+<ul>
+<li><strong>広蔵市場のグルメ横丁：</strong> 平日午後2時〜4時が最も快適です。金曜の夜と週末の昼12時〜午後3時は外国人観光客と会社員が押し寄せ非常に混み合います。</li>
+<li><strong>可楽市場（可楽モール）：</strong> 平日午前9時〜11時は品物の状態が良く種類も豊富です。食堂街は10:00〜22:00に営業します。</li>
+<li><strong>東廟蚤の市：</strong> 週末（土・日）午後1時〜4時に屋台が最も多く並びます。平日は常設店中心で比較的静かです。</li>
+<li><strong>通仁市場のお弁当カフェ：</strong> 葉銭販売は11:00〜15:00（飲食店利用〜16:00）に営業し、毎週月曜と毎月第3日曜は休業です。</li>
+<li><strong>南大門市場：</strong> 平日・土曜日の午前10時〜午後4時が見て回るのに良く、日曜日はほとんどの卸売・小売商店が休むので注意してください。</li>
+<li><strong>馬場畜産物市場：</strong> 金曜の夜と週末の午後6〜7時はセッティング食堂の席がないほど混み合います。午後4時前後や平日の訪問がゆったりしています。</li>
+<li><strong>鷺梁津水産市場：</strong> 夕食時間帯と週末が最も混雑します。早朝競りは01:00〜05:30ごろに開催され、毎週日曜は休みです。</li>
+<li><strong>永東伝統市場：</strong> 会社員のランチ時間と夜6時以降が混むため、写真撮影や静かな散策は午後の時間帯が良いです。</li>
+</ul>
+
+<h2>5. 訪問前チェックリスト</h2>
+<ul>
+<li><strong>定期休業日の確認：</strong> 南大門市場・東大門総合市場は日曜休みの商店が多く、ソウル風物市場は毎月第2・第4火曜日、通仁市場のお弁当カフェは月曜・第3日曜が休みです。可楽市場の卸売施設は日曜休み（品目により異なる）です。</li>
+<li><strong>支払い手段：</strong> 主要市場のほとんどでカード・ゼロペイ・オンヌリ商品券が使えますが、簡易屋台のために1〜2万ウォンの現金を準備すると便利です。オンヌリ商品券の詳細は<a href="onnuri-gift-card.html">オンヌリ商品券の使い方まとめ</a>をご覧ください。</li>
+<li><strong>駐車割引券：</strong> 可楽モール・鷺梁津水産市場・水踰市場などは、購入店舗に車両番号を伝えて駐車割引登録をしないと割引を受けられません。</li>
+<li><strong>歩きやすい靴：</strong> 市場内は歩く距離が長く床が滑りやすいため、履きやすい靴とショッピングカート・エコバッグを用意しましょう。</li>
+</ul>
+
+<h2>よくある質問 (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. ソウル伝統市場のうち地下鉄駅からすぐにつながる場所はどこですか？</h3><p>1号線 鐘路5街駅7・8番出口からすぐにつながる広蔵市場、4号線 会賢駅5・6番出口前の南大門市場、1・4号線 東大門駅8・9番出口と地下でつながる東大門総合市場、3・8号線 可楽市場駅2・2-1番出口前の可楽市場（可楽モール）、1・9号線 鷺梁津駅7・9番出口から地下歩道でつながる鷺梁津水産市場が代表的です。</p></div>
+<div class="faq-item"><h3>Q. 車で訪問するとき、駐車しやすい伝統市場はどこですか？</h3><p>可楽市場（可楽モール）は大型の地下・地上駐車場があり購入金額別の駐車割引券を受け取れます。鷺梁津水産市場は建物内に駐車タワーと駐車割引券があります。水踰市場・岩寺総合市場も近隣の公営駐車場と購入時の駐車支援を案内しています。広蔵市場・南大門市場など都心の市場は周辺が狭いため地下鉄を利用したほうが良いです。</p></div>
+<div class="faq-item"><h3>Q. 広蔵市場のグルメ横丁が比較的空いている時間帯はいつですか？</h3><p>平日午後2時〜4時が最も快適です。金曜の夜と週末の昼12時〜午後3時は外国人観光客と会社員が集まり、通路の移動が非常に混み合います。</p></div>
+<div class="faq-item"><h3>Q. 日曜日に営業している伝統市場はどこですか？</h3><p>広蔵市場のグルメ横丁、可楽市場の可楽モール販売棟、鷺梁津水産市場の販売場、望遠市場、水踰市場、紫陽伝統市場、永登浦伝統市場、岩寺総合市場などは年中無休で営業します（店舗ごとの自主休業あり）。一方、南大門市場と東大門総合市場は日曜休みの商店が多く、ソウル風物市場は第2・第4火曜日、通仁市場のお弁当カフェは月曜と第3日曜に休みます。</p></div>
+<div class="faq-item"><h3>Q. 鷺梁津水産市場の早朝競りを見るにはいつ行けばいいですか？</h3><p>鷺梁津水産市場の競りは早朝1時〜午前5時30分ごろに行われ、毎週日曜は競りがありません。販売場は24時間営業で、主な販売時間は午前6時〜午後10時です。</p></div>
+</div>`
+    },
+    zh: {
+      name: "地铁出口·停车·游览时间",
+      kicker: "首尔传统市场 · 交通·停车全攻略",
+      h1: "首尔传统市场 地铁出口·公营停车场·<br>推荐游览时间全攻略",
+      subtitle: "17大市场最近的地铁出口编号、停车贴士与减少排队的时间段，一张表看清",
+      figcaption: "提前确认步行可达的地铁出口与各市场停车信息",
+      docTitle: "首尔传统市场 地铁出口·公营停车场·推荐游览时间全攻略 - 首尔传统市场指南",
+      bodyHtml: `<p>想要轻松游览首尔传统市场，提前了解<strong>最近的地铁出口</strong>、<strong>停车信息</strong>以及<strong>相对不拥挤的游览时间</strong>很重要。首尔17大传统市场大多距地铁站出口步行1~10分钟，但停车条件和拥挤时段因市场而异。本指南对比整理了17大市场的地铁站·出口编号、公营停车场与停车优惠贴士，以及避开排队高峰的推荐游览时间。</p>
+
+<h2>1. 地铁出口即可直达的首尔传统市场</h2>
+<ul>
+<li><strong>广藏市场：</strong> 1号线钟路5街站7·8号口步行1分钟（2·5号线乙支路4街站4号口也可到达）</li>
+<li><strong>南大门市场：</strong> 4号线会贤站5·6号口正前方</li>
+<li><strong>东大门综合市场：</strong> 1·4号线东大门站8·9号口地下直通</li>
+<li><strong>东庙跳蚤市场：</strong> 1·6号线东庙前站3号口步行1分钟</li>
+<li><strong>首尔中央市场：</strong> 2·6号线新堂站1·2号口步行2分钟</li>
+<li><strong>可乐市场（可乐商城）：</strong> 3·8号线可乐市场站2·2-1号口正前方</li>
+<li><strong>鹭梁津水产市场：</strong> 1·9号线鹭梁津站7·9号口地下通道直通</li>
+<li><strong>永登浦传统市场：</strong> 5号线永登浦市场站3·4号口步行2分钟</li>
+</ul>
+
+<h2>2. 首尔17大传统市场 地铁出口·停车·推荐时间一览</h2>
+<div class="table-scroll"><table class="info-table"><thead><tr><th>市场·区</th><th>地铁站·出口</th><th>停车贴士</th><th>推荐游览时间</th><th>攻略</th></tr></thead><tbody>
+<tr><td><strong>广藏市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">钟路区</span></td><td class="tabular-nums">1号线钟路5街站7·8号口步行1分钟 / 2·5号线乙支路4街站4号口</td><td>市场周边停车困难，建议使用宗庙公营停车场或搭乘地铁</td><td class="tabular-nums">平日14:00~17:00（周末12~15点·周五晚上拥挤）</td><td><a href="gwangjang.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>南大门市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">中区</span></td><td class="tabular-nums">4号线会贤站5·6号口正前方</td><td>市中心商圈车位紧张，建议搭乘地铁或使用附近公营停车场</td><td class="tabular-nums">平日·周六10:00~16:00（周日大部分商铺休息）</td><td><a href="namdaemun.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>望远市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">麻浦区</span></td><td class="tabular-nums">6号线望远站2号口步行6分钟</td><td>望远市场路边公营停车场·望远1-2洞居民中心停车场（常满，建议地铁）</td><td class="tabular-nums">每日11:00~19:00（人气小吃19~20点提前售罄）</td><td><a href="mangwon.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>通仁市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">钟路区</span></td><td class="tabular-nums">3号线景福宫站2号口步行7分钟</td><td>西村胡同较窄，建议公共交通，请确认周边公营停车场</td><td class="tabular-nums">周二至日11:00~15:00 铜钱销售（周一·第三个周日休息）</td><td><a href="tongin.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>京东市场·首尔药令市</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">东大门区</span></td><td class="tabular-nums">1号线祭基洞站2号口步行2分钟</td><td>附近有公营停车场但十分拥挤，建议公共交通</td><td class="tabular-nums">周一至六10:00~17:00（水果·药材第一个·第三个周日休息的店铺较多）</td><td><a href="gyeongdong.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>可乐市场（可乐商城）</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">松坡区</span></td><td class="tabular-nums">3·8号线可乐市场站2·2-1号口正前方</td><td>大型地下·地上停车场齐全，按消费金额发放停车优惠券</td><td class="tabular-nums">平日早上9:00~11:00 货品状态最佳 / 销售楼07:00~22:00</td><td><a href="garak.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>首尔风物市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">东大门区</span></td><td class="tabular-nums">1·2号线新设洞站9·10号口步行3分钟</td><td>室内市场，周边车位紧张 → 建议地铁</td><td class="tabular-nums">上午11:00~下午4:00（第二·第四个周二休息）</td><td><a href="pungmul.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>永东传统市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江南区</span></td><td class="tabular-nums">论岘站2号口 / 9号线新论岘站3号口步行5分钟</td><td>办公商圈，建议公共交通，可使用周边收费停车场</td><td class="tabular-nums">晚间17:00~22:00（上班族午餐时间拥挤）</td><td><a href="yeongdong.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>东大门综合市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">钟路区</span></td><td class="tabular-nums">1·4号线东大门站8·9号口地下直通</td><td>与地铁站地下直通，周边车位紧张，建议地铁</td><td class="tabular-nums">平日10:00~17:00（周日全馆休息）</td><td><a href="dongdaemun.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>首尔中央市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">中区</span></td><td class="tabular-nums">2·6号线新堂站1·2号口步行2分钟</td><td>路边市场，建议使用周边公营停车场·公共交通</td><td class="tabular-nums">午后至夜16:00~21:00（烤肠·大排档·夜宵胡同）</td><td><a href="jungang.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>东庙跳蚤市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">钟路区</span></td><td class="tabular-nums">1·6号线东庙前站3号口步行1分钟</td><td>以路边地摊为主，停车困难 → 建议地铁</td><td class="tabular-nums">周末13:00~16:00 地摊最多（平日以实体店为主）</td><td><a href="dongmyo.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>马场畜产品市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">城东区</span></td><td class="tabular-nums">5号线马场站2号口步行10分钟 / 2号线龙头站4号口步行8分钟</td><td>使用市场周边停车场，周五晚上·周末18~19点拥挤</td><td class="tabular-nums">午后12:00~21:00（避开晚餐高峰18~19点）</td><td><a href="majang.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>鹭梁津水产市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">铜雀区</span></td><td class="tabular-nums">1·9号线鹭梁津站7·9号口地下通道直通</td><td>楼内有停车塔，购物·餐厅消费时记得领停车优惠券</td><td class="tabular-nums">晚餐时段·周末拥挤（凌晨拍卖周日休息）</td><td><a href="noryangjin.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>水逾市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江北区</span></td><td class="tabular-nums">4号线弥阿站8号口步行6分钟 / 水逾站1号口步行8分钟</td><td>附近江北区公营停车场·合作停车场，购物时提供停车优惠券</td><td class="tabular-nums">每日11:00~20:00（美食胡同10:00~22:00）</td><td><a href="suyu.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>永登浦传统市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">永登浦区</span></td><td class="tabular-nums">5号线永登浦市场站3·4号口步行2分钟 / 1号线永登浦站步行7分钟</td><td>市中心商圈车位紧张 → 建议地铁，可使用附近收费停车场</td><td class="tabular-nums">午餐至晚餐11:00~20:00（血肠汤胡同07:00~22:00）</td><td><a href="yeongdeungpo.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>紫阳传统市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">广津区</span></td><td class="tabular-nums">2号线九宜站4号口步行7分钟 / 7号线紫阳站</td><td>市场周边车位紧张 → 建议地铁·公共交通</td><td class="tabular-nums">每日12:00~20:00（可搭配纛岛汉江公园野餐）</td><td><a href="jayang.html">攻略 &rarr;</a></td></tr>
+<tr><td><strong>岩寺综合市场</strong><br><span style="font-size:0.82rem; color: var(--text-color-secondary);">江东区</span></td><td class="tabular-nums">8号线岩寺站1·4号口步行3分钟</td><td>附近岩寺1洞公营停车场，加盟店购物时可咨询停车支持</td><td class="tabular-nums">每日10:00~19:30（晚上20~21点关门）</td><td><a href="amsa.html">攻略 &rarr;</a></td></tr>
+</tbody></table></div>
+<p>表内营业时间·出口信息整理自各市场攻略的游览核心信息。节日·临时休市及个别店铺营业时间可能不同，出行前请查看各市场详细攻略。</p>
+
+<h2>3. 停车方便的市场 vs 地铁更快的市场</h2>
+<h3>🚗 自驾相对方便的市场</h3>
+<ul>
+<li><strong>可乐市场（可乐商城）：</strong> 大型地下·地上停车场齐全，按消费金额发放停车优惠券。请在购物的店铺告知车牌号并申请停车优惠登记。</li>
+<li><strong>鹭梁津水产市场：</strong> 市场楼内有停车塔，购买商品或在餐厅用餐后可领取停车优惠券。</li>
+<li><strong>水逾市场：</strong> 附近有江北区公营停车场和合作停车场，在市场购物后可领取停车优惠券。</li>
+<li><strong>岩寺综合市场：</strong> 可使用附近岩寺1洞公营停车场，在市场加盟店购物时可获停车支持或便利说明。</li>
+<li><strong>望远市场：</strong> 有望远市场路边公营停车场和望远1-2洞居民中心停车场，但人气旺常满，建议搭乘公共交通。</li>
+<li><strong>广藏市场·京东市场：</strong> 附近有公营停车场（广藏市场为宗庙公营停车场），但非常拥挤，搭地铁更快。</li>
+</ul>
+<h3>🚇 搭地铁明显更快的市中心市场</h3>
+<ul>
+<li><strong>南大门市场（会贤站5·6号口）、东大门综合市场（东大门站8·9号口）、东庙跳蚤市场（东庙前站3号口）、首尔中央市场（新堂站1·2号口）</strong>与地铁出口直接相连，无需担心停车，游览十分方便。</li>
+<li>自驾前往时，尽量避免在市场周边支路停车，请综合考虑附近公营停车场或公共交通。</li>
+</ul>
+
+<h2>4. 避开排队·拥挤的推荐游览时间</h2>
+<ul>
+<li><strong>广藏市场美食胡同：</strong> 平日午后2~4点最舒适。周五晚上和周末中午12点~下午3点外国游客和上班族云集，非常拥挤。</li>
+<li><strong>可乐市场（可乐商城）：</strong> 平日早上9~11点货品状态好、种类丰富。餐厅区营业时间为10:00~22:00。</li>
+<li><strong>东庙跳蚤市场：</strong> 周末（周六·周日）午后1~4点地摊最多。平日以实体店为主，较为清静。</li>
+<li><strong>通仁市场盒饭咖啡厅：</strong> 铜钱销售时间11:00~15:00（餐厅利用至16:00），每周一和每月第三个周日休息。</li>
+<li><strong>南大门市场：</strong> 平日·周六上午10点~下午4点适合逛街，周日大部分批发零售商铺休息，请留意。</li>
+<li><strong>马场畜产品市场：</strong> 周五晚上和周末下午6~7点餐位餐厅座无虚席。下午4点前后或平日前往更从容。</li>
+<li><strong>鹭梁津水产市场：</strong> 晚餐时段和周末最拥挤。凌晨拍卖约在01:00~05:30进行，每周日休市。</li>
+<li><strong>永东传统市场：</strong> 上班族午餐时间和晚上6点以后拥挤，拍照或悠闲散步建议选择午后时段。</li>
+</ul>
+
+<h2>5. 出行前检查清单</h2>
+<ul>
+<li><strong>确认定期休市日：</strong> 南大门市场·东大门综合市场周日休息的商铺较多；首尔风物市场每月第二·第四个周二休息；通仁市场盒饭咖啡厅周一·第三个周日休息；可乐市场批发设施周日休市（因品类而异）。</li>
+<li><strong>支付方式：</strong> 主要市场大多可使用银行卡·Zero Pay·Onnuri商品券，但为简易摊位准备1~2万韩元现金更方便。Onnuri商品券详情请查看<a href="onnuri-gift-card.html">Onnuri商品券使用全攻略</a>。</li>
+<li><strong>停车优惠券：</strong> 可乐商城·鹭梁津水产市场·水逾市场等需向购物店铺告知车牌号并登记停车优惠，才能享受折扣。</li>
+<li><strong>舒适的鞋子：</strong> 市场内步行距离较长且地面可能湿滑，请准备舒适的鞋子和购物袋·环保袋。</li>
+</ul>
+
+<h2>常见问题 (FAQ)</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Q. 首尔传统市场中哪些与地铁站直接相连？</h3><p>代表性有与1号线钟路5街站7·8号口直接相连的广藏市场、4号线会贤站5·6号口前的南大门市场、与1·4号线东大门站8·9号口地下相连的东大门综合市场、3·8号线可乐市场站2·2-1号口前的可乐市场（可乐商城），以及经地下通道连接1·9号线鹭梁津站7·9号口的鹭梁津水产市场。</p></div>
+<div class="faq-item"><h3>Q. 自驾前往时停车最方便的传统市场是哪里？</h3><p>可乐市场（可乐商城）有大型地下·地上停车场，可按消费金额领取停车优惠券；鹭梁津水产市场楼内有停车塔和停车优惠券。水逾市场·岩寺综合市场也提供附近公营停车场和购物停车支持。广藏市场·南大门市场等市中心市场周边车位紧张，建议搭乘地铁。</p></div>
+<div class="faq-item"><h3>Q. 广藏市场美食胡同相对不拥挤的时段是什么时候？</h3><p>平日午后2~4点最舒适。周五晚上和周末中午12点~下午3点外国游客和上班族聚集，通道通行非常拥挤。</p></div>
+<div class="faq-item"><h3>Q. 周日营业的传统市场有哪些？</h3><p>广藏市场美食胡同、可乐市场可乐商城销售楼、鹭梁津水产市场卖场、望远市场、水逾市场、紫阳传统市场、永登浦传统市场、岩寺综合市场等全年无休（个别店铺自主休息）。相反，南大门市场和东大门综合市场周日休息的商铺较多；首尔风物市场第二·第四个周二休息；通仁市场盒饭咖啡厅周一和第三个周日休息。</p></div>
+<div class="faq-item"><h3>Q. 想看鹭梁津水产市场凌晨拍卖应该什么时候去？</h3><p>鹭梁津水产市场拍卖在凌晨1点~上午5点30分左右进行，每周日不举行拍卖。卖场24小时营业，主要销售时间为上午6点~晚上10点。</p></div>
+</div>`
+    }
+  };
+
   const INDEX_EXTRA_I18N = {
     ko: null, // cached from original DOM
     en: {
@@ -2963,7 +3533,18 @@ document.addEventListener("DOMContentLoaded", init);
       ],
       cmpBtn: "View Guide →",
       guidesKicker: "IN-DEPTH MARKET GUIDES",
-      guidesSub: "Explore history, walking routes, hours, and FAQs in full guide articles for all 17 markets."
+      guidesSub: "Explore history, walking routes, hours, and FAQs in full guide articles for all 17 markets.",
+      crossTitle: "Seoul Traditional Markets: Onnuri Gift Certificates, Subway Exits & Parking Guide",
+      crossSub: "Everything to check before you go — how to use Onnuri Gift Certificates plus subway exits, public parking and recommended visit times for all 17 markets in one place.",
+      indexFaqTitle: "Seoul Traditional Markets FAQ",
+      indexFaqSub: "Check Onnuri Gift Certificates, subway exits, parking and the best crowd-free visit times at a glance.",
+      indexFaqs: [
+        ["Can I use Onnuri Gift Certificates at Seoul traditional markets?", "Yes. Most participating shops at major Seoul markets such as Gwangjang, Namdaemun, Mangwon and Garak accept both paper and digital (card/mobile) Onnuri Gift Certificates. Participation varies by store, so check the affiliate sticker or the 'Find Stores' feature in the Digital Onnuri app beforehand."],
+        ["Which subway exit should I take to Seoul traditional markets?", "Gwangjang Market is closest to Jongno 5-ga Stn (Line 1) Exits 7·8, Namdaemun Market to Hoehyeon Stn (Line 4) Exits 5·6, Mangwon Market to Mangwon Stn (Line 6) Exit 2, and Garak Market to Garak Market Stn (Lines 3·8) Exits 2·2-1. See the Subway Exits & Parking Guide for all 17 markets' exit numbers at a glance."],
+        ["Where should I park if I come by car?", "Garak Mall and Noryangjin Fisheries Market have large on-site parking lots, with parking discount vouchers available for purchases or restaurant use. Downtown markets such as Gwangjang and Namdaemun have very limited parking, so use a nearby public parking lot or take the subway."],
+        ["What time should I visit to avoid waiting in line?", "Gwangjang Market's food alley is calmest on weekday afternoons (2–4 PM), Dongmyo Flea Market on weekend afternoons (1–4 PM), and Namdaemun Market on weekdays and Saturdays (10 AM–4 PM). Weekend lunch hours (12–3 PM) and Friday evenings are the most crowded."],
+        ["Where should I go if it's my first time at a Seoul traditional market?", "For food, go to Gwangjang Market; for shopping, Namdaemun Market and Dongdaemun Complex Market; for a Han River walk, Mangwon Market; and for the brass-coin lunchbox experience, Tongin Market."]
+      ]
     },
     ja: {
       storyKicker: "LOCAL STORIES",
@@ -3001,7 +3582,18 @@ document.addEventListener("DOMContentLoaded", init);
       ],
       cmpBtn: "ガイドを見る →",
       guidesKicker: "IN-DEPTH MARKET GUIDES",
-      guidesSub: "各市場の歴史、おすすめ徒歩コース、営業時間やFAQを詳細記事でチェックできます。"
+      guidesSub: "各市場の歴史、おすすめ徒歩コース、営業時間やFAQを詳細記事でチェックできます。",
+      crossTitle: "ソウル伝統市場 オンヌリ商品券・地下鉄出口・駐車場まとめ",
+      crossSub: "訪問前に必ず確認したいオンヌリ商品券の使い方と、17市場の地下鉄出口・公営駐車場・おすすめ訪問時間帯を一度に整理しました。",
+      indexFaqTitle: "ソウル伝統市場 訪問前FAQ",
+      indexFaqSub: "オンヌリ商品券、地下鉄出口、駐車場、混雑を避ける訪問時間をまとめて確認しましょう。",
+      indexFaqs: [
+        ["ソウルの伝統市場でオンヌリ商品券は使えますか？", "はい。広蔵・南大門・望遠・可楽市場などソウルの主要伝統市場のほとんどの加盟店舗で、紙型とデジタル型（カード型・モバイル）のオンヌリ商品券が使えます。店舗ごとに加盟状況が異なるため、加盟店ステッカーやデジタルオンヌリアプリの「加盟店探し」で事前に確認しましょう。"],
+        ["ソウルの伝統市場は地下鉄の何番出口ですか？", "広蔵市場は1号線 鐘路5街駅7・8番出口、南大門市場は4号線 会賢駅5・6番出口、望遠市場は6号線 望遠駅2番出口、可楽市場は3・8号線 可楽市場駅2・2-1番出口が最も近いです。17市場の出口番号は「地下鉄出口・駐車場まとめガイド」で一目で確認できます。"],
+        ["車で行く場合、駐車はどこがいいですか？", "可楽モールと鷺梁津水産市場は市場の建物内に大型駐車場があり、購入レシートや飲食店利用で駐車割引券を受け取れます。広蔵市場・南大門市場など都心の市場は周辺の駐車スペースが狭いため、近隣の公営駐車場を利用するか地下鉄で訪れるのがおすすめです。"],
+        ["待ち時間を減らすには何時ごろ行くのがいいですか？", "広蔵市場のグルメ横丁は平日午後2〜4時、東廟蚤の市は週末午後1〜4時、南大門市場は平日・土曜日の午前10時〜午後4時が比較的空いています。週末のランチ時間（12〜15時）と金曜の夜が最も混雑します。"],
+        ["初めてソウルの伝統市場に行くならどこがおすすめですか？", "グルメ中心なら広蔵市場、ショッピング中心なら南大門市場と東大門総合市場、漢江散策も楽しみたいなら望遠市場、葉銭弁当を体験したいなら通仁市場がおすすめです。"]
+      ]
     },
     zh: {
       storyKicker: "LOCAL STORIES",
@@ -3039,7 +3631,18 @@ document.addEventListener("DOMContentLoaded", init);
       ],
       cmpBtn: "查看攻略 →",
       guidesKicker: "IN-DEPTH MARKET GUIDES",
-      guidesSub: "点击查看各市场的历史故事、推荐步行路线、营业时间与常见问题。"
+      guidesSub: "点击查看各市场的历史故事、推荐步行路线、营业时间与常见问题。",
+      crossTitle: "首尔传统市场 Onnuri商品券·地铁出口·停车全攻略",
+      crossSub: "出行前必看的 Onnuri商品券使用指南，以及17大市场的地铁出口、公营停车场与推荐游览时间一览。",
+      indexFaqTitle: "首尔传统市场游览常见问题 (FAQ)",
+      indexFaqSub: "Onnuri商品券、地铁出口、停车与避开排队的最佳时间，一次看清。",
+      indexFaqs: [
+        ["首尔传统市场可以使用 Onnuri商品券吗？", "可以。广藏、南大门、望远、可乐市场等首尔主要传统市场的大部分加盟店铺都支持纸质和数字（卡型·手机）Onnuri商品券。各店铺加盟情况不同，建议提前查看加盟店贴纸或数字Onnuri App的“查找加盟店”功能。"],
+        ["去首尔传统市场应该走哪个地铁出口？", "广藏市场最近的是1号线钟路5街站7·8号口，南大门市场是4号线会贤站5·6号口，望远市场是6号线望远站2号口，可乐市场是3·8号线可乐市场站2·2-1号口。17大市场的出口编号可在“地铁出口·停车全攻略”中一目了然。"],
+        ["自驾前往时应该停在哪里？", "可乐商城和鹭梁津水产市场内有大型停车场，凭购物小票或在餐厅消费可领取停车优惠券。广藏市场、南大门市场等市中心市场周边车位紧张，建议使用附近公营停车场或搭乘地铁前往。"],
+        ["想减少排队应该几点去比较好？", "广藏市场美食胡同平日午后2~4点、东庙跳蚤市场周末午后1~4点、南大门市场平日和周六上午10点至下午4点相对从容。周末午餐时段（12~15点）和周五晚上最为拥挤。"],
+        ["第一次去首尔传统市场，推荐哪里？", "以美食为主推荐广藏市场，以购物为主推荐南大门市场和东大门综合市场，想顺便逛汉江推荐望远市场，想体验铜钱盒饭推荐通仁市场。"]
+      ]
     }
   };
 
@@ -3088,13 +3691,15 @@ document.addEventListener("DOMContentLoaded", init);
         bcHtml: bcEl ? bcEl.innerHTML : "",
         headerHtml: headerEl ? headerEl.innerHTML : "",
         captionHtml: captionEl ? captionEl.innerHTML : "",
-        postFigureHtml: postFigureNodes.join("")
+        postFigureHtml: postFigureNodes.join(""),
+        docTitle: document.title
       };
     }
 
     const ui = UI_I18N[lang] || UI_I18N.ko;
 
     if (lang === "ko") {
+      if (koGuideSnapshot.docTitle) document.title = koGuideSnapshot.docTitle;
       if (bcEl) bcEl.innerHTML = koGuideSnapshot.bcHtml;
       if (headerEl) headerEl.innerHTML = koGuideSnapshot.headerHtml;
       if (captionEl) captionEl.innerHTML = koGuideSnapshot.captionHtml;
@@ -3115,6 +3720,7 @@ document.addEventListener("DOMContentLoaded", init);
 
     const tr = dataPack[lang] || dataPack.en;
     if (!tr) return;
+    if (tr.docTitle) document.title = tr.docTitle;
 
     if (bcEl) {
       const catLabel = dataPack.isStory ? ui.bcStory : ui.bcGuide;
@@ -3141,6 +3747,9 @@ document.addEventListener("DOMContentLoaded", init);
 
     // Build translated body after figure
     let bodyHtml = "";
+    if (tr.bodyHtml) {
+      bodyHtml = tr.bodyHtml;
+    } else {
     (tr.sections || []).forEach((sec) => {
       if (sec.h2) bodyHtml += "<h2>" + sec.h2 + "</h2>";
       if (sec.h3) bodyHtml += "<h3>" + sec.h3 + "</h3>";
@@ -3176,6 +3785,7 @@ document.addEventListener("DOMContentLoaded", init);
         bodyHtml += '<div class="faq-item"><h3>Q. ' + q + '</h3><p>' + a + '</p></div>';
       });
       bodyHtml += "</div>";
+    }
     }
 
     if (relatedOuter) {
@@ -3243,6 +3853,8 @@ document.addEventListener("DOMContentLoaded", init);
     const storySec = document.querySelectorAll("section.section-block")[1];
     const cmpSec = document.querySelectorAll("section.section-block")[2];
     const guidesSec = document.querySelectorAll("section.section-block")[3];
+    const crossSec = document.getElementById("cross-guides");
+    const faqSec = document.getElementById("index-faq");
 
     if (!koIndexSnapshot) {
       koIndexSnapshot = {
@@ -3251,7 +3863,10 @@ document.addEventListener("DOMContentLoaded", init);
         storyHtml: storySec ? storySec.innerHTML : "",
         cmpHtml: cmpSec ? cmpSec.innerHTML : "",
         guidesSub: guidesSec && guidesSec.querySelector(".section-subtitle") ? guidesSec.querySelector(".section-subtitle").textContent : "",
-        guidesGridHtml: guidesSec && guidesSec.querySelector(".related-guides-grid") ? guidesSec.querySelector(".related-guides-grid").innerHTML : ""
+        guidesGridHtml: guidesSec && guidesSec.querySelector(".related-guides-grid") ? guidesSec.querySelector(".related-guides-grid").innerHTML : "",
+        crossHtml: crossSec ? crossSec.innerHTML : "",
+        crossGridHtml: crossSec && crossSec.querySelector(".related-guides-grid") ? crossSec.querySelector(".related-guides-grid").innerHTML : "",
+        faqHtml: faqSec ? faqSec.innerHTML : ""
       };
     }
 
@@ -3270,6 +3885,8 @@ document.addEventListener("DOMContentLoaded", init);
         if (gs) gs.textContent = koIndexSnapshot.guidesSub;
         if (gg) gg.innerHTML = koIndexSnapshot.guidesGridHtml;
       }
+      if (crossSec) crossSec.innerHTML = koIndexSnapshot.crossHtml;
+      if (faqSec) faqSec.innerHTML = koIndexSnapshot.faqHtml;
       return;
     }
 
@@ -3338,6 +3955,33 @@ document.addEventListener("DOMContentLoaded", init);
         gg.innerHTML = koIndexSnapshot.guidesGridHtml;
         translateRelatedGrid(gg, lang);
       }
+    }
+
+    if (crossSec && extra) {
+      const ct = crossSec.querySelector(".section-title");
+      const cs = crossSec.querySelector(".section-subtitle");
+      if (ct) ct.textContent = extra.crossTitle;
+      if (cs) cs.textContent = extra.crossSub;
+      const cg = crossSec.querySelector(".related-guides-grid");
+      if (cg) {
+        cg.innerHTML = koIndexSnapshot.crossGridHtml;
+        translateRelatedGrid(cg, lang);
+      }
+    }
+
+    if (faqSec && extra) {
+      const ft = faqSec.querySelector(".section-title");
+      const fs = faqSec.querySelector(".section-subtitle");
+      if (ft) ft.textContent = extra.indexFaqTitle;
+      if (fs) fs.textContent = extra.indexFaqSub;
+      faqSec.querySelectorAll(".faq-item").forEach((item, idx) => {
+        const qa = extra.indexFaqs && extra.indexFaqs[idx];
+        if (!qa) return;
+        const h3 = item.querySelector("h3");
+        const p = item.querySelector("p");
+        if (h3) h3.textContent = "Q. " + qa[0];
+        if (p) p.textContent = qa[1];
+      });
     }
   }
 
