@@ -1674,6 +1674,13 @@ function init() {
       renderFilters();
       renderMarkets();
     }
+
+    // Let page-specific scripts (play.js, memory.js) re-render their dynamic content
+    try {
+      document.dispatchEvent(new CustomEvent("seoulmarket:langchange", { detail: { lang: lang } }));
+    } catch (err) {
+      // CustomEvent unsupported: page scripts will still read localStorage.lang on load
+    }
   }
 
   langInputs.forEach(input => {
@@ -1821,6 +1828,11 @@ document.addEventListener("DOMContentLoaded", init);
       allMenuTitle: "전체 메뉴",
       allMenuNavLabel: "페이지 이동",
       allMenuLangLabel: "언어 선택 (Language)",
+      menuOpenLabel: "메뉴 열기",
+      themeToggleTitle: "테마 변경",
+      mobileNavLabel: "모바일 하단 메뉴",
+      allMenuSheetLabel: "전체 메뉴 및 언어 선택",
+      closeMenuLabel: "메뉴 닫기",
       themeToDark: "🌙 다크 모드로 전환",
       themeToLight: "☀️ 라이트 모드로 전환",
       footerBrand: "🏮 서울 전통시장 탐방 블로그",
@@ -1853,6 +1865,11 @@ document.addEventListener("DOMContentLoaded", init);
       allMenuTitle: "All Menu",
       allMenuNavLabel: "Navigation",
       allMenuLangLabel: "Language (KO · EN · JP · CN)",
+      menuOpenLabel: "Open menu",
+      themeToggleTitle: "Toggle theme",
+      mobileNavLabel: "Mobile bottom menu",
+      allMenuSheetLabel: "All menu and language selection",
+      closeMenuLabel: "Close menu",
       themeToDark: "🌙 Switch to Dark Mode",
       themeToLight: "☀️ Switch to Light Mode",
       footerBrand: "🏮 Seoul Traditional Market Blog",
@@ -1885,6 +1902,11 @@ document.addEventListener("DOMContentLoaded", init);
       allMenuTitle: "全体メニュー",
       allMenuNavLabel: "ページ移動",
       allMenuLangLabel: "言語選択 (KO · EN · JP · CN)",
+      menuOpenLabel: "メニューを開く",
+      themeToggleTitle: "テーマ切替",
+      mobileNavLabel: "モバイル下部メニュー",
+      allMenuSheetLabel: "全体メニューと言語選択",
+      closeMenuLabel: "メニューを閉じる",
       themeToDark: "🌙 ダークモードに切替",
       themeToLight: "☀️ ライトモードに切替",
       footerBrand: "🏮 ソウル伝統市場探訪ブログ",
@@ -1917,6 +1939,11 @@ document.addEventListener("DOMContentLoaded", init);
       allMenuTitle: "全部菜单",
       allMenuNavLabel: "页面导航",
       allMenuLangLabel: "选择语言 (KO · EN · JP · CN)",
+      menuOpenLabel: "打开菜单",
+      themeToggleTitle: "切换主题",
+      mobileNavLabel: "移动端底部菜单",
+      allMenuSheetLabel: "全部菜单与语言选择",
+      closeMenuLabel: "关闭菜单",
       themeToDark: "🌙 切换深色模式",
       themeToLight: "☀️ 切换浅色模式",
       footerBrand: "🏮 首尔传统市场探访博客",
@@ -4027,6 +4054,22 @@ document.addEventListener("DOMContentLoaded", init);
     if (navLbl) navLbl.textContent = ui.allMenuNavLabel;
     const langLbl = document.getElementById("all-menu-lang-label");
     if (langLbl) langLbl.textContent = ui.allMenuLangLabel;
+
+    const menuToggleEl = document.querySelector(".mobile-menu-toggle");
+    if (menuToggleEl) menuToggleEl.setAttribute("aria-label", ui.menuOpenLabel);
+    const themeToggleEl = document.getElementById("theme-toggle");
+    if (themeToggleEl) {
+      themeToggleEl.setAttribute("title", ui.themeToggleTitle);
+      themeToggleEl.setAttribute("aria-label", ui.themeToggleTitle);
+    }
+    const mobileNavEl = document.getElementById("mobile-bottom-nav");
+    if (mobileNavEl) mobileNavEl.setAttribute("aria-label", ui.mobileNavLabel);
+    const allMenuSheetEl = document.getElementById("all-menu-sheet");
+    if (allMenuSheetEl) allMenuSheetEl.setAttribute("aria-label", ui.allMenuSheetLabel);
+    const allMenuCloseEl = document.getElementById("all-menu-close-btn");
+    if (allMenuCloseEl) allMenuCloseEl.setAttribute("aria-label", ui.closeMenuLabel);
+
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : (lang === "ja" ? "ja" : (lang === "en" ? "en" : "ko")));
 
     if (t) {
       const labelMap = {
